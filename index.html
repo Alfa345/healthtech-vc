@@ -1,1099 +1,517 @@
-
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" class="scroll-smooth">
+<html lang="en" data-theme="light" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ruben Legrandjacques | HealthTech & Healthcare VC</title>
+  <title>Ruben Legrandjacques — Healthcare VC & Biomedical Engineering</title>
+  <meta name="description" content="Biomedical Engineer (ISEP × Paris Cité / Arts et Métiers) & Commercial Operator. Healthcare VC Theses, IC Memos, Market Map & Sourcing.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Ctext x='14' y='42' font-family='Georgia,serif' font-style='italic' font-size='28' fill='%23fafafa'%3ERL%3C/text%3E%3Ccircle cx='51' cy='40' r='3.5' fill='%2310b981'/%3E%3C/svg%3E">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ruben Legrandjacques — Healthcare & HealthTech VC">
+  <meta property="og:description" content="Bridging the Valley of Death in Healthcare: Investment Memos, Market Map, Sourcing & Diligence Tools.">
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script defer src="/_vercel/insights/script.js"></script>
+
   <style>
-    :root[data-theme="dark"] {
-      --bg-page: #070b12;
-      --bg-card: rgba(15, 23, 42, 0.58);
-      --bg-card-solid: #0d131f;
-      --bg-subtle: rgba(2, 6, 23, 0.7);
-      --border-color: rgba(51, 65, 85, 0.65);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent: #10b981;
-      --accent-soft: rgba(16, 185, 129, 0.12);
-      --accent-text: #34d399;
-      --grid-line: rgba(255, 255, 255, 0.025);
-      --nav-bg: rgba(7, 11, 18, 0.88);
+    :root[data-theme="light"] {
+      --bg-page: #fafafa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f4f4f5;
+      --border-color: #e4e4e7;
+      --text-primary: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #a1a1aa;
+      --btn-primary-bg: #09090b;
+      --btn-primary-text: #fafafa;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --nav-bg: rgba(250, 250, 250, 0.86);
     }
 
-    :root[data-theme="light"] {
-      --bg-page: #f8fafc;
-      --bg-card: #ffffff;
-      --bg-card-solid: #ffffff;
-      --bg-subtle: #f1f5f9;
-      --border-color: #e2e8f0;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent: #059669;
-      --accent-soft: rgba(5, 150, 105, 0.1);
-      --accent-text: #047857;
-      --grid-line: rgba(15, 23, 42, 0.035);
-      --nav-bg: rgba(248, 250, 252, 0.92);
+    :root[data-theme="dark"] {
+      --bg-page: #09090b;
+      --bg-surface: #111113;
+      --bg-subtle: #18181b;
+      --border-color: #27272a;
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --btn-primary-bg: #fafafa;
+      --btn-primary-text: #09090b;
+      --accent: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.1);
+      --nav-bg: rgba(9, 9, 11, 0.86);
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-primary);
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
+    .font-serif-editorial { font-family: 'Instrument Serif', Georgia, serif; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
 
-    .bg-grid {
-      background-size: 44px 44px;
-      background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-                        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    }
-
-    .theme-card { background: var(--bg-card); border: 1px solid var(--border-color); }
-    .theme-card-solid { background: var(--bg-card-solid); border: 1px solid var(--border-color); }
-    .theme-subtle { background: var(--bg-subtle); border: 1px solid var(--border-color); }
+    .surface { background: var(--bg-surface); border: 1px solid var(--border-color); }
+    .subtle { background: var(--bg-subtle); border: 1px solid var(--border-color); }
+    .hairline { border-color: var(--border-color); }
     .text-sec { color: var(--text-secondary); }
     .text-mut { color: var(--text-muted); }
-    .text-acc { color: var(--accent-text); }
-    .bg-acc-soft { background-color: var(--accent-soft); }
+    .text-acc { color: var(--accent); }
+    .bg-acc-soft { background: var(--accent-soft); }
 
-    .page-view { display: none; animation: fadeIn 0.22s ease-out; }
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .page-view { display: none; animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
     .page-view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     input[type="range"] {
-      -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px;
+      -webkit-appearance: none; appearance: none; height: 2px;
       background: var(--border-color); outline: none;
     }
     input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
-      background: #10b981; cursor: pointer; border: 2px solid #fff;
+      -webkit-appearance: none; appearance: none; width: 14px; height: 14px;
+      border-radius: 50%; background: var(--text-primary); cursor: pointer;
+      border: 2px solid var(--bg-surface);
     }
 
     @media print {
       body > *:not(#print-container) { display: none !important; }
-      #print-container { display: block !important; background: #fff !important; color: #0f172a !important; padding: 24px !important; }
-      #print-container * { color: #0f172a !important; border-color: #cbd5e1 !important; background: transparent !important; box-shadow: none !important; }
+      #print-container { display: block !important; background: #fff !important; color: #09090b !important; padding: 28px !important; }
+      #print-container * { color: #09090b !important; border-color: #d4d4d8 !important; background: transparent !important; box-shadow: none !important; }
       .no-print { display: none !important; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-500 selection:text-black bg-grid min-h-screen flex flex-col">
+<body class="antialiased selection:bg-emerald-500 selection:text-white min-h-screen flex flex-col">
 
-  <!-- Ambient Top Glow -->
-  <div class="fixed inset-x-0 top-0 h-[380px] bg-gradient-to-b from-emerald-500/10 via-teal-500/5 to-transparent pointer-events-none -z-10"></div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 text-black font-bold text-sm shadow-xl">
-    <span>✓</span>
-    <span id="toast-msg">Copied!</span>
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 px-4 py-2.5 btn-primary text-xs font-mono shadow-xl">
+    <span>✓</span><span id="toast-msg">Copied</span>
   </div>
 
-  <!-- Hidden Print Container -->
+  <!-- Print Container -->
   <div id="print-container" class="hidden"></div>
 
-  <!-- ==================== STICKY HEADER ==================== -->
-  <header class="sticky top-0 z-40 border-b backdrop-blur-xl" style="background: var(--nav-bg); border-color: var(--border-color);">
-    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+  <!-- Command Palette (⌘K) -->
+  <div id="cmd-palette" class="fixed inset-0 z-50 hidden items-start justify-center pt-24 bg-black/50 backdrop-blur-sm p-4" onclick="if(event.target.id==='cmd-palette') closeCmd()">
+    <div class="surface w-full max-w-lg shadow-2xl overflow-hidden">
+      <div class="flex items-center border-b hairline px-4">
+        <span class="font-mono text-xs text-mut mr-3">⌘K</span>
+        <input id="cmd-input" onkeyup="filterCmd()" type="text" placeholder="Jump to Memo, CV, Sourcing, or Coffee..." class="w-full py-3.5 text-sm bg-transparent focus:outline-none">
+        <button onclick="closeCmd()" class="font-mono text-[10px] text-mut px-2 py-1 subtle">ESC</button>
+      </div>
+      <div class="p-2 max-h-80 overflow-y-auto divide-y hairline text-xs">
+        <button onclick="navigateTo('coffee'); closeCmd()" class="cmd-item w-full flex justify-between p-3 hover:opacity-70 text-left"><span class="font-semibold">☕ Grab a Coffee / Contact</span><span class="font-mono text-acc">/#coffee</span></button>
+        <button onclick="navigateTo('cv'); closeCmd()" class="cmd-item w-full flex justify-between p-3 hover:opacity-70 text-left"><span class="font-semibold">📄 View CV &amp; Save PDF</span><span class="font-mono text-mut">/#cv</span></button>
+        <button onclick="navigateTo('memos/annette'); closeCmd()" class="cmd-item w-full flex justify-between p-3 hover:opacity-70 text-left"><span class="font-semibold">📊 IC Memo: Annette (GLP-1)</span><span class="font-mono text-mut">/#memos/annette</span></button>
+        <button onclick="navigateTo('memos/encarta'); closeCmd()" class="cmd-item w-full flex justify-between p-3 hover:opacity-70 text-left"><span class="font-semibold">📊 IC Memo: En Carta Diagnostics</span><span class="font-mono text-mut">/#memos/encarta</span></button>
+        <button onclick="navigateTo('memos/oteo'); closeCmd()" class="cmd-item w-full flex justify-between p-3 hover:opacity-70 text-left"><span class="font-semibold">📊 IC Memo: OTEO Care</span><span class="font-mono text-mut">/#memos/oteo</span></button>
+        <button onclick="navigateTo('sourcing'); closeCmd()" class="cmd-item w-full flex justify-between p-3 hover:opacity-70 text-left"><span class="font-semibold">🎯 Sourcing Exercise (3 Deals)</span><span class="font-mono text-mut">/#sourcing</span></button>
+        <button onclick="navigateTo('blog'); closeCmd()" class="cmd-item w-full flex justify-between p-3 hover:opacity-70 text-left"><span class="font-semibold">✍️ Dispatches &amp; 2026 Market Map</span><span class="font-mono text-mut">/#blog</span></button>
+        <button onclick="navigateTo('beliefs'); closeCmd()" class="cmd-item w-full flex justify-between p-3 hover:opacity-70 text-left"><span class="font-semibold">🧠 Core Beliefs &amp; Scorecard</span><span class="font-mono text-mut">/#beliefs</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimalist Sticky Header -->
+  <header class="sticky top-0 z-40 border-b hairline backdrop-blur-md" style="background: var(--nav-bg);">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
       <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-2.5 shrink-0">
-        <span class="font-extrabold tracking-tight text-lg">Ruben Legrandjacques<span class="text-emerald-500">.</span></span>
-        <span class="hidden xl:inline-block text-[11px] font-mono px-2 py-0.5 rounded theme-subtle text-sec">HealthTech VC</span>
+        <span class="font-semibold tracking-tight text-base">Ruben Legrandjacques</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold">
-        <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3 py-1.5 rounded-lg transition">Home</button>
-        <button onclick="navigateTo('beliefs')" data-nav="beliefs" class="nav-btn px-3 py-1.5 rounded-lg transition">Core Beliefs</button>
-        <button onclick="navigateTo('cv')" data-nav="cv" class="nav-btn px-3 py-1.5 rounded-lg transition">CV</button>
-        <button onclick="navigateTo('memos')" data-nav="memos" class="nav-btn px-3 py-1.5 rounded-lg transition">IC Memos</button>
-        <button onclick="navigateTo('blog')" data-nav="blog" class="nav-btn px-3 py-1.5 rounded-lg transition">Newsletter / Blog</button>
-        <button onclick="navigateTo('sourcing')" data-nav="sourcing" class="nav-btn px-3 py-1.5 rounded-lg transition">Sourcing</button>
+      <nav class="hidden lg:flex items-center space-x-6 text-xs font-medium">
+        <button onclick="navigateTo('beliefs')" data-nav="beliefs" class="nav-btn text-sec hover:opacity-70 transition">Beliefs</button>
+        <button onclick="navigateTo('cv')" data-nav="cv" class="nav-btn text-sec hover:opacity-70 transition">CV</button>
+        <button onclick="navigateTo('memos')" data-nav="memos" class="nav-btn text-sec hover:opacity-70 transition">IC Memos</button>
+        <button onclick="navigateTo('blog')" data-nav="blog" class="nav-btn text-sec hover:opacity-70 transition">Dispatches</button>
+        <button onclick="navigateTo('sourcing')" data-nav="sourcing" class="nav-btn text-sec hover:opacity-70 transition">Sourcing</button>
       </nav>
 
       <div class="flex items-center gap-2.5 shrink-0">
-        <button onclick="toggleTheme()" id="theme-btn" title="Light / Dark Mode" class="p-2 rounded-lg theme-subtle text-xs font-mono hover:border-emerald-400 transition">☀️</button>
-        <button onclick="navigateTo('coffee')" class="px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold transition shadow-md shadow-emerald-500/20">
-          ☕ Grab a Coffee
+        <button onclick="openCmd()" class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 subtle text-[11px] font-mono text-mut hover:opacity-80 transition">
+          <span>Jump</span><span class="px-1 border hairline">⌘K</span>
         </button>
-        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg theme-subtle text-sm">☰</button>
+        <button onclick="navigateTo('coffee')" class="px-4 py-2 btn-primary text-xs font-semibold">Grab a Coffee →</button>
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 subtle text-xs font-mono">MENU</button>
       </div>
     </div>
 
-    <!-- Mobile Menu Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t px-5 py-3 space-y-1.5 text-sm font-semibold" style="border-color: var(--border-color); background: var(--bg-card-solid);">
-      <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left py-2">Home</button>
-      <button onclick="navigateTo('beliefs'); toggleMobileMenu()" class="block w-full text-left py-2">Core Beliefs & Theses</button>
-      <button onclick="navigateTo('cv'); toggleMobileMenu()" class="block w-full text-left py-2">My CV</button>
-      <button onclick="navigateTo('memos'); toggleMobileMenu()" class="block w-full text-left py-2">Investment Memos</button>
-      <button onclick="navigateTo('blog'); toggleMobileMenu()" class="block w-full text-left py-2">Newsletter / Blog</button>
-      <button onclick="navigateTo('sourcing'); toggleMobileMenu()" class="block w-full text-left py-2">Sourcing Exercise</button>
-      <button onclick="navigateTo('coffee'); toggleMobileMenu()" class="block w-full text-left py-2 text-acc">☕ Grab a Coffee / Contact</button>
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t hairline px-6 py-4 space-y-2.5 text-sm font-medium surface">
+      <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left py-1">Home</button>
+      <button onclick="navigateTo('beliefs'); toggleMobileMenu()" class="block w-full text-left py-1">Core Beliefs &amp; Tools</button>
+      <button onclick="navigateTo('cv'); toggleMobileMenu()" class="block w-full text-left py-1">CV</button>
+      <button onclick="navigateTo('memos'); toggleMobileMenu()" class="block w-full text-left py-1">IC Memos</button>
+      <button onclick="navigateTo('blog'); toggleMobileMenu()" class="block w-full text-left py-1">Dispatches &amp; Map</button>
+      <button onclick="navigateTo('sourcing'); toggleMobileMenu()" class="block w-full text-left py-1">Sourcing Exercise</button>
+      <button onclick="navigateTo('coffee'); toggleMobileMenu()" class="block w-full text-left py-1 text-acc font-semibold">☕ Grab a Coffee</button>
     </div>
   </header>
 
-  <!-- ==================== MAIN ROUTER CONTAINER ==================== -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-5 py-10">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-12">
 
-    <!-- ================================================================
-         PAGE 1: HOME (EXECUTIVE WELCOME + HUB)
-         ================================================================ -->
-    <section id="page-home" class="page-view active space-y-14">
-      <div class="space-y-6 pt-4">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-acc-soft text-acc text-xs font-semibold uppercase tracking-wide">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Open to Healthcare VC Analyst Roles (Paris / Europe)
-          </span>
-          <span class="text-xs font-mono text-mut px-3 py-1.5 rounded-full theme-subtle">
-            Biomedical Engineer (ISEP × Paris Cité / Arts et Métiers)
-          </span>
-        </div>
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-view active space-y-20">
 
-        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08]">
-          Bridging the "Valley of Death" in Healthcare: <br>
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300">From Lab Discovery to Clinical Reality.</span>
-        </h1>
+      <!-- ?fund= Outreach Personalization -->
+      <div id="fund-banner" class="hidden items-center justify-between flex-wrap gap-3 p-4 border border-emerald-600/30 bg-acc-soft text-xs">
+        <div><span class="font-mono text-acc uppercase font-bold">Tailored View</span> · Prepared for <strong id="fund-name-target"></strong></div>
+        <button onclick="navigateTo('memos/encarta')" class="font-mono font-bold text-acc hover:underline">Open Relevant Memos →</button>
+      </div>
 
-        <p class="text-lg text-sec max-w-3xl leading-relaxed">
-          I combine translational biomedical engineering with B2B commercial execution (<strong>Junior ISEP</strong> €245k turnover, <strong>Vigie AI</strong> at Station F). I evaluate clinical defensibility, MDR/FDA pathways, and reimbursement economics across European digital health and techbio.
-        </p>
+      <!-- Bold Editorial Hero with Generative Bio-Lattice -->
+      <div class="relative py-8 sm:py-12 border-b hairline overflow-hidden">
+        <canvas id="bio-lattice" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
-        <div class="flex flex-wrap gap-3 pt-1">
-          <button onclick="navigateTo('coffee')" class="px-6 py-3 rounded-xl bg-emerald-500 text-black font-bold hover:bg-emerald-400 transition text-sm shadow-lg shadow-emerald-500/20">
-            ☕ Grab a Coffee or Video Call
-          </button>
-          <button onclick="navigateTo('cv')" class="px-6 py-3 rounded-xl theme-card font-semibold hover:border-emerald-400 transition text-sm">
-            📄 View My CV
-          </button>
-          <button onclick="navigateTo('memos')" class="px-6 py-3 rounded-xl theme-subtle font-semibold hover:border-emerald-400 transition text-sm">
-            📊 Read Investment Memos
-          </button>
+        <div class="relative z-10 grid lg:grid-cols-12 gap-10 items-end">
+          <div class="lg:col-span-8 space-y-7">
+            <div class="inline-flex items-center gap-2.5 eyebrow">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Healthcare &amp; TechBio Venture Capital · Paris</span>
+            </div>
+
+            <h1 class="text-5xl sm:text-7xl font-semibold tracking-[-0.04em] leading-[0.98]">
+              Bridging biology,<br>
+              capital, &amp; <span class="font-serif-editorial italic font-normal">clinical reality.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-sec max-w-2xl leading-relaxed font-normal">
+              Dual-degree engineer in <strong style="color: var(--text-primary);">Biomedical Engineering &amp; e-Health</strong> (ISEP × Université Paris Cité / Arts et Métiers) with B2B sales execution at <strong style="color: var(--text-primary);">Junior ISEP</strong> (€245k turnover) and <strong style="color: var(--text-primary);">Station F</strong>. I underwrite technical feasibility, regulatory moats, and European reimbursement.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="navigateTo('coffee')" class="px-6 py-3 btn-primary text-xs font-semibold tracking-wide">☕ Grab a Coffee</button>
+              <button onclick="navigateTo('memos')" class="px-6 py-3 surface text-xs font-semibold hover:opacity-75 transition">Read 3 IC Memos</button>
+              <button onclick="navigateTo('cv')" class="px-5 py-3 text-xs font-mono text-sec hover:opacity-70 underline underline-offset-4">View CV / PDF</button>
+            </div>
+          </div>
+
+          <!-- NanoCorp-Style Interactive Index Card -->
+          <div class="lg:col-span-4 surface p-5 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between border-b pb-2.5 hairline">
+              <span class="eyebrow">00 / Dossier Index</span>
+              <span class="text-[10px] font-mono text-acc">LIVE 2026</span>
+            </div>
+            <div class="divide-y hairline text-xs">
+              <button onclick="navigateTo('beliefs')" class="w-full py-2.5 flex justify-between items-center hover:translate-x-1 transition text-left"><span>01 · Core Beliefs &amp; Scorecard</span><span class="font-mono text-mut">→</span></button>
+              <button onclick="navigateTo('memos')" class="w-full py-2.5 flex justify-between items-center hover:translate-x-1 transition text-left"><span>02 · Investment Memos (3)</span><span class="font-mono text-mut">→</span></button>
+              <button onclick="navigateTo('blog')" class="w-full py-2.5 flex justify-between items-center hover:translate-x-1 transition text-left"><span>03 · Dispatches &amp; Market Map</span><span class="font-mono text-mut">→</span></button>
+              <button onclick="navigateTo('sourcing')" class="w-full py-2.5 flex justify-between items-center hover:translate-x-1 transition text-left"><span>04 · Sourcing Radar (3 Deals)</span><span class="font-mono text-mut">→</span></button>
+              <button onclick="navigateTo('cv')" class="w-full py-2.5 flex justify-between items-center hover:translate-x-1 transition text-left"><span>05 · Executive CV (PDF)</span><span class="font-mono text-mut">→</span></button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Choose Where to Explore (6-Card Hub) -->
-      <div class="space-y-5">
-        <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-color);">
-          <h2 class="text-lg font-bold tracking-tight">Explore My Portfolio</h2>
-          <span class="text-xs font-mono text-mut">Click any section to open</span>
+      <!-- Isomorphic-Style Editorial Quote -->
+      <div class="grid md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-4 eyebrow">0 1 / M I S S I O N</div>
+        <div class="md:col-span-8 space-y-5">
+          <blockquote class="text-2xl sm:text-3xl font-light tracking-tight leading-snug">
+            “In early-stage HealthTech, the first failure point is never market size—it is <span class="font-serif-editorial italic">technical feasibility</span>, <span class="font-serif-editorial italic">regulatory drag</span>, and whether a clinician actually adopts the tool.”
+          </blockquote>
+          <p class="text-xs font-mono text-mut">RUBEN LEGRANDJACQUES · ISEP × PARIS CITÉ / ARTS ET MÉTIERS · 12 YEARS US / JP / KR / PRAGUE</p>
+        </div>
+      </div>
+
+      <!-- Proof-of-Work Journal Table -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between border-b pb-3 hairline">
+          <span class="eyebrow">0 2 / S E L E C T E D &nbsp; P R O O F &nbsp; O F &nbsp; W O R K</span>
+          <button onclick="navigateTo('memos')" class="text-xs font-mono text-acc hover:underline">View All Memos →</button>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div onclick="navigateTo('beliefs')" class="cursor-pointer group p-6 rounded-2xl theme-card hover:border-emerald-400/70 transition space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-2xl">🧠</span>
-              <span class="text-xs font-mono text-acc group-hover:translate-x-1 transition">Open →</span>
-            </div>
-            <h3 class="text-lg font-bold">Core Beliefs & Diligence Rubric</h3>
-            <p class="text-xs text-sec leading-relaxed">My story across 4 countries, 4 core theses on European HealthTech, and an interactive Seed Scorecard tool.</p>
+        <div class="divide-y hairline border-b hairline">
+          <div onclick="navigateTo('memos/annette')" class="cursor-pointer py-5 grid md:grid-cols-12 gap-3 items-baseline hover:opacity-70 transition">
+            <span class="md:col-span-2 font-mono text-xs text-mut">IC MEMO 01</span>
+            <span class="md:col-span-4 font-semibold">Annette (annette.care)</span>
+            <span class="md:col-span-4 text-xs text-sec">GLP-1 clinical companion &amp; June 2026 French reimbursement dynamics</span>
+            <span class="md:col-span-2 md:text-right font-mono text-xs text-acc">Read →</span>
           </div>
-
-          <div onclick="navigateTo('memos')" class="cursor-pointer group p-6 rounded-2xl theme-card hover:border-emerald-400/70 transition space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-2xl">📊</span>
-              <span class="text-xs font-mono text-acc group-hover:translate-x-1 transition">3 Memos →</span>
-            </div>
-            <h3 class="text-lg font-bold">Mock Investment Memos</h3>
-            <p class="text-xs text-sec leading-relaxed">Full 2–3 page IC memos (Problem, Tech, Regulatory, TAM, Comps, Risks) on Annette, En Carta Diagnostics & OTEO Care.</p>
+          <div onclick="navigateTo('memos/encarta')" class="cursor-pointer py-5 grid md:grid-cols-12 gap-3 items-baseline hover:opacity-70 transition">
+            <span class="md:col-span-2 font-mono text-xs text-mut">IC MEMO 02</span>
+            <span class="md:col-span-4 font-semibold">En Carta Diagnostics</span>
+            <span class="md:col-span-4 text-xs text-sec">Translational synthetic biology, FDA Breakthrough &amp; €13M AAZ deal</span>
+            <span class="md:col-span-2 md:text-right font-mono text-xs text-acc">Read →</span>
           </div>
-
-          <div onclick="navigateTo('blog')" class="cursor-pointer group p-6 rounded-2xl theme-card hover:border-emerald-400/70 transition space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-2xl">✍️</span>
-              <span class="text-xs font-mono text-acc group-hover:translate-x-1 transition">Read Blog →</span>
-            </div>
-            <h3 class="text-lg font-bold">Newsletter & Market Map</h3>
-            <p class="text-xs text-sec leading-relaxed">Dispatches analyzing FDA approvals, Vocca's $20M Series A, 2026 reimbursement wins, and a searchable 12-startup Radar.</p>
-          </div>
-
-          <div onclick="navigateTo('sourcing')" class="cursor-pointer group p-6 rounded-2xl theme-card hover:border-emerald-400/70 transition space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-2xl">🎯</span>
-              <span class="text-xs font-mono text-acc group-hover:translate-x-1 transition">3 Deals →</span>
-            </div>
-            <h3 class="text-lg font-bold">Sourcing Exercise</h3>
-            <p class="text-xs text-sec leading-relaxed">Three early-stage/pre-seed assets (Astremiha, Huvy, OTEO) matched to specific European funds with why-invest-now briefs.</p>
-          </div>
-
-          <div onclick="navigateTo('cv')" class="cursor-pointer group p-6 rounded-2xl theme-card hover:border-emerald-400/70 transition space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-2xl">📄</span>
-              <span class="text-xs font-mono text-acc group-hover:translate-x-1 transition">View / PDF →</span>
-            </div>
-            <h3 class="text-lg font-bold">Interactive CV & Track Record</h3>
-            <p class="text-xs text-sec leading-relaxed">Education (ISEP × Paris Cité), Station F B2B sales, Junior ISEP leadership, awards, and print-to-PDF export.</p>
-          </div>
-
-          <div onclick="navigateTo('coffee')" class="cursor-pointer group p-6 rounded-2xl border border-emerald-500/40 bg-acc-soft hover:border-emerald-400 transition space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-2xl">☕</span>
-              <span class="text-xs font-mono text-acc group-hover:translate-x-1 transition">Connect →</span>
-            </div>
-            <h3 class="text-lg font-bold text-acc">Grab a Coffee or Contact Me</h3>
-            <p class="text-xs text-sec leading-relaxed">In Paris (Station F / 8e / Sentier) or via quick 20-min video call. Send an invite or message in 2 clicks.</p>
+          <div onclick="navigateTo('sourcing')" class="cursor-pointer py-5 grid md:grid-cols-12 gap-3 items-baseline hover:opacity-70 transition">
+            <span class="md:col-span-2 font-mono text-xs text-mut">SOURCING</span>
+            <span class="md:col-span-4 font-semibold">Astremiha · Huvy · OTEO Care</span>
+            <span class="md:col-span-4 text-xs text-sec">Three pre-seed/early deals matched to Kurma, Karista &amp; Heal Capital</span>
+            <span class="md:col-span-2 md:text-right font-mono text-xs text-acc">Inspect →</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================================================================
-         PAGE 2: CORE BELIEFS & INTERACTIVE DILIGENCE SCORECARD
-         ================================================================ -->
-    <section id="page-beliefs" class="page-view space-y-14">
-      <div class="border-b pb-5 space-y-2" style="border-color: var(--border-color);">
-        <span class="font-mono text-xs text-acc uppercase tracking-widest">Philosophy & Theses</span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">My Story & Core Beliefs in Healthcare VC</h1>
+    <!-- ==================== PAGE 2: BELIEFS & DILIGENCE TOOLS ==================== -->
+    <section id="page-beliefs" class="page-view space-y-20">
+      <div class="border-b pb-6 space-y-3 hairline">
+        <div class="eyebrow">0 1 / P H I L O S O P H Y &nbsp; &amp; &nbsp; T H E S E S</div>
+        <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em]">Core Beliefs in <span class="font-serif-editorial italic font-normal">Translational</span> Venture</h1>
       </div>
 
-      <!-- Personal Narrative & 2-Sided Edge -->
-      <div class="grid lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-7 space-y-4 text-sm text-sec leading-relaxed p-6 sm:p-8 rounded-2xl theme-card">
-          <h2 class="text-xl font-bold" style="color: var(--text-primary);">Why Translational Science + Analytical Humility</h2>
-          <p>
-            Growing up for 12 years across the <strong>United States, Japan, and South Korea</strong> before studying in <strong>Prague and Paris</strong> gave me immediate adaptability across international ecosystems. Today, as I finish a dual engineering degree in <strong>Biomedical Engineering & e-Health (ISEP × Université Paris Cité / Arts et Métiers)</strong>, one problem obsesses me: <em>translational science</em>—taking breakthroughs out of university labs and turning them into viable clinical care.
-          </p>
-          <p>
-            Too many academic discoveries die in the <strong>"Valley of Death"</strong> because the skills required to publish research are completely different from the skills required to ship a regulated medical product, close hospital buyers, and win reimbursement.
-          </p>
-          <p>
-            At the beginning of my mandate on the board of <strong>Junior ISEP</strong> (Top 3 French Junior-Enterprise, €245k turnover, 27 project managers), I thought credibility in front of a CEO meant knowing everything about their sector. I quickly learned that was unrealistic—nobody knows a startup better than its founder. <strong>The real job of an analyst is not to pretend to have all the answers, but to listen deeply and ask the surgical questions across the value chain</strong> ("why, how, who") that expose operational bottlenecks.
-          </p>
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+          <div class="eyebrow">The Analyst Edge</div>
+          <h2 class="text-2xl font-semibold tracking-tight">Asking the right questions across the value chain.</h2>
+          <p class="text-xs text-sec leading-relaxed">12 years raised across the US, Japan, and South Korea; engineered in Prague &amp; Paris; battle-tested in tournament chess, climbing, and MMA/Jiu-Jitsu.</p>
         </div>
 
-        <div class="lg:col-span-5 space-y-4">
-          <div class="p-6 rounded-2xl theme-card space-y-3">
-            <div class="text-xs font-mono text-acc uppercase">Asymmetric Technical Edge</div>
-            <p class="text-xs text-sec leading-relaxed">
-              A business-school analyst evaluates TAM and pitch decks well. In early-stage HealthTech, the first failure mode is technical feasibility, MDR/CE regulatory risk, and clinician rejection. My engineering background lets me speak peer-to-peer with CNRS researchers, physicians, and CTOs.
-            </p>
-          </div>
-          <div class="p-6 rounded-2xl theme-card space-y-3">
-            <div class="text-xs font-mono text-teal-400 uppercase">Outside the Lab & Office</div>
-            <p class="text-xs text-sec leading-relaxed">
-              Former departmental <strong>climbing champion</strong>, tournament <strong>chess player</strong>, and President of my school's <strong>MMA / Jiu-Jitsu club</strong>. Combat sports and chess teach strategic composure, fast pattern recognition, and ego-free learning under pressure.
-            </p>
+        <div class="lg:col-span-8 space-y-6 text-sm text-sec leading-relaxed">
+          <p>Finishing my dual engineering degree in <strong>Biomedical Engineering &amp; e-Health (ISEP × Université Paris Cité / Arts et Métiers)</strong>, one problem obsesses me: crossing the <em>"Valley of Death"</em> between laboratory discoveries and viable clinical care.</p>
+          <p>While leading commercial execution on the board of <strong>Junior ISEP</strong> (Top 3 French JE, €245k turnover, 27 PMs) and running B2B sales at <strong>Station F (Vigie AI)</strong>, I realized credibility doesn't come from pretending to know everything in front of a founder. <strong>An analyst's superpower is deep listening and surgical questioning</strong>—talking peer-to-peer with CNRS researchers, clinicians, and CTOs to diagnose technical and regulatory failure modes before writing a check.</p>
+
+          <div class="grid sm:grid-cols-2 gap-4 pt-4">
+            <div class="p-6 surface space-y-2"><span class="eyebrow">01 · Clinical Reality</span><h3 class="font-bold text-base" style="color:var(--text-primary);">Clinical Adhesion &gt; TAM</h3><p class="text-xs leading-relaxed">Three extra clicks kill hospital adoption faster than any competitor. Workflow fit and MDR clarity beat top-down market slides.</p></div>
+            <div class="p-6 surface space-y-2"><span class="eyebrow">02 · Operational AI</span><h3 class="font-bold text-base" style="color:var(--text-primary);">Ops ROI Over AI Demos</h3><p class="text-xs leading-relaxed">Front-desk voice agents (Vocca) and bed-flow arbitrage (OTEO) win fast budgets with far lower liability than black-box diagnostics.</p></div>
+            <div class="p-6 surface space-y-2"><span class="eyebrow">03 · TechBio</span><h3 class="font-bold text-base" style="color:var(--text-primary);">Bridging Lab to Clinic</h3><p class="text-xs leading-relaxed">Inserm, CNRS, and ESPCI generate world-class IP; specialized Seed funds provide the missing GTM and regulatory architecture.</p></div>
+            <div class="p-6 surface space-y-2"><span class="eyebrow">04 · Payer Engineering</span><h3 class="font-bold text-base" style="color:var(--text-primary);">Reimbursement &amp; GLP-1</h3><p class="text-xs leading-relaxed">From Art. 51 (Ensweet) and HTNM (OTEO) to care wrappers around restricted GLP-1 coverage (Annette), payer strategy starts Day 1.</p></div>
           </div>
         </div>
       </div>
 
-      <!-- 4 Core Convictions -->
-      <div class="space-y-6">
-        <h2 class="text-2xl font-bold">Four Core Convictions (2026–2027)</h2>
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="p-6 rounded-2xl theme-card space-y-2.5">
-            <span class="text-xs font-mono text-acc uppercase">Belief #1 · Clinical Reality</span>
-            <h3 class="text-lg font-bold">Clinical Adhesion &gt; Market Size (TAM) at Seed</h3>
-            <p class="text-sm text-sec leading-relaxed">Startups with multi-billion-euro TAMs routinely die in pilot purgatory because they add three extra clicks to a nurse's or doctor's workflow. Zero cognitive friction and MDR clarity beat top-down market slides.</p>
-          </div>
-          <div class="p-6 rounded-2xl theme-card space-y-2.5">
-            <span class="text-xs font-mono text-acc uppercase">Belief #2 · Operational AI</span>
-            <h3 class="text-lg font-bold">From "Demo AI" to Administrative & Bed-Flow ROI</h3>
-            <p class="text-sm text-sec leading-relaxed">Hospitals facing tightening public deficits are buying measurable productivity: front-desk voice agents (Vocca), bed-flow arbitrage (OTEO), and automated triage deliver faster ROI with lower liability than black-box diagnostics.</p>
-          </div>
-          <div class="p-6 rounded-2xl theme-card space-y-2.5">
-            <span class="text-xs font-mono text-acc uppercase">Belief #3 · Translational TechBio</span>
-            <h3 class="text-lg font-bold">Bridging the Academic "Valley of Death"</h3>
-            <p class="text-sm text-sec leading-relaxed">Labs like Inserm, CNRS, ESPCI, and AP-HP produce world-class IP. Operator-backed funds and specialized Seed investors act as the GTM catalyst turning lab science into commercial clinical products.</p>
-          </div>
-          <div class="p-6 rounded-2xl theme-card space-y-2.5">
-            <span class="text-xs font-mono text-acc uppercase">Belief #4 · Payer Engineering</span>
-            <h3 class="text-lg font-bold">Reimbursement & GLP-1 Care Infrastructure</h3>
-            <p class="text-sm text-sec leading-relaxed">Whether scaling via Article 51 / statutory Sécu coverage (Ensweet), HTNM (OTEO), or building chronic companion care around restricted GLP-1 reimbursement (Annette), payer engineering must start on Day 1.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Diligence Scorecard -->
-      <div class="space-y-6 pt-4">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b pb-4" style="border-color: var(--border-color);">
-          <div>
-            <span class="font-mono text-xs text-acc uppercase">Interactive Framework</span>
-            <h2 class="text-2xl font-bold mt-1">HealthTech Seed Diligence Scorecard</h2>
-          </div>
+      <!-- Tool 1: Seed Scorecard -->
+      <div class="pt-12 border-t hairline space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div><div class="eyebrow">Interactive Tool 01</div><h2 class="text-2xl font-semibold tracking-tight mt-1">HealthTech Seed Diligence Scorecard</h2></div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="loadPreset('annette')" class="px-3 py-1.5 rounded-lg text-xs font-mono theme-subtle hover:border-emerald-400">Annette</button>
-            <button onclick="loadPreset('encarta')" class="px-3 py-1.5 rounded-lg text-xs font-mono theme-subtle hover:border-emerald-400">En Carta</button>
-            <button onclick="loadPreset('oteo')" class="px-3 py-1.5 rounded-lg text-xs font-mono theme-subtle hover:border-emerald-400">OTEO Care</button>
-            <button onclick="loadPreset('trap')" class="px-3 py-1.5 rounded-lg text-xs font-mono theme-subtle hover:border-rose-400">Pilot Trap</button>
+            <button onclick="loadPreset('annette')" class="px-3 py-1.5 text-xs font-mono subtle hover:opacity-80">Annette</button>
+            <button onclick="loadPreset('encarta')" class="px-3 py-1.5 text-xs font-mono subtle hover:opacity-80">En Carta</button>
+            <button onclick="loadPreset('oteo')" class="px-3 py-1.5 text-xs font-mono subtle hover:opacity-80">OTEO Care</button>
+            <button onclick="loadPreset('trap')" class="px-3 py-1.5 text-xs font-mono subtle hover:opacity-80">Pilot Trap</button>
           </div>
         </div>
-
         <div class="grid lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-7 p-6 rounded-2xl theme-card space-y-4">
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1.5"><span>1. Clinical Workflow Friction & Integration (0–20)</span><span class="font-mono text-acc" id="val-w1">16 / 20</span></div>
-              <input type="range" id="s-w1" min="0" max="20" value="16" class="w-full" oninput="updateScorecard()">
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1.5"><span>2. Regulatory & MDR / FDA Clarity (0–20)</span><span class="font-mono text-acc" id="val-w2">18 / 20</span></div>
-              <input type="range" id="s-w2" min="0" max="20" value="18" class="w-full" oninput="updateScorecard()">
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1.5"><span>3. Payer / Reimbursement Mechanism (0–25)</span><span class="font-mono text-acc" id="val-w3">19 / 25</span></div>
-              <input type="range" id="s-w3" min="0" max="25" value="19" class="w-full" oninput="updateScorecard()">
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1.5"><span>4. Technical / Scientific / IP Moat (0–20)</span><span class="font-mono text-acc" id="val-w4">19 / 20</span></div>
-              <input type="range" id="s-w4" min="0" max="20" value="19" class="w-full" oninput="updateScorecard()">
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1.5"><span>5. GTM & Distribution Wedge (0–15)</span><span class="font-mono text-acc" id="val-w5">14 / 15</span></div>
-              <input type="range" id="s-w5" min="0" max="15" value="14" class="w-full" oninput="updateScorecard()">
-            </div>
+          <div class="lg:col-span-7 p-6 surface space-y-4">
+            <div><div class="flex justify-between text-xs font-medium mb-2"><span>1. Clinical Workflow Friction (0–20)</span><span class="font-mono text-acc" id="val-w1">16/20</span></div><input type="range" id="s-w1" min="0" max="20" value="16" class="w-full" oninput="updateScorecard()"></div>
+            <div><div class="flex justify-between text-xs font-medium mb-2"><span>2. Regulatory &amp; MDR/FDA Clarity (0–20)</span><span class="font-mono text-acc" id="val-w2">18/20</span></div><input type="range" id="s-w2" min="0" max="20" value="18" class="w-full" oninput="updateScorecard()"></div>
+            <div><div class="flex justify-between text-xs font-medium mb-2"><span>3. Payer / Reimbursement Mechanism (0–25)</span><span class="font-mono text-acc" id="val-w3">19/25</span></div><input type="range" id="s-w3" min="0" max="25" value="19" class="w-full" oninput="updateScorecard()"></div>
+            <div><div class="flex justify-between text-xs font-medium mb-2"><span>4. Technical / Scientific Moat (0–20)</span><span class="font-mono text-acc" id="val-w4">19/20</span></div><input type="range" id="s-w4" min="0" max="20" value="19" class="w-full" oninput="updateScorecard()"></div>
+            <div><div class="flex justify-between text-xs font-medium mb-2"><span>5. GTM &amp; Distribution Wedge (0–15)</span><span class="font-mono text-acc" id="val-w5">14/15</span></div><input type="range" id="s-w5" min="0" max="15" value="14" class="w-full" oninput="updateScorecard()"></div>
           </div>
+          <div class="lg:col-span-5 p-6 surface space-y-5">
+            <div class="flex items-center justify-between border-b pb-4 hairline">
+              <div><div class="eyebrow">Score</div><div class="text-5xl font-semibold tracking-tight mt-1" id="total-score">86</div></div>
+              <span id="verdict-badge" class="px-3 py-1 text-xs font-mono">Strong Conviction</span>
+            </div>
+            <div><div class="eyebrow" id="preset-title">En Carta Diagnostics</div><p class="text-xs text-sec mt-1.5 leading-relaxed" id="verdict-summary"></p></div>
+            <div class="p-3.5 subtle"><div class="eyebrow mb-1">Primary Red Flag / Focus</div><p class="text-xs font-medium" id="verdict-flag"></p></div>
+          </div>
+        </div>
+      </div>
 
-          <div class="lg:col-span-5 p-6 rounded-2xl theme-card space-y-5">
-            <div class="flex items-center justify-between border-b pb-4" style="border-color: var(--border-color);">
-              <div>
-                <div class="text-xs font-mono text-mut uppercase">Composite IC Score</div>
-                <div class="text-5xl font-extrabold mt-1" id="total-score">86<span class="text-xl text-mut">/100</span></div>
-              </div>
-              <span id="verdict-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Strong IC Conviction</span>
-            </div>
-            <div class="space-y-1.5">
-              <div class="text-xs font-mono text-acc uppercase" id="preset-title">Active: En Carta Diagnostics</div>
-              <p class="text-xs text-sec leading-relaxed" id="verdict-summary">High alignment across clinical workflow, regulatory path, and payer economics. Worth advancing directly to Partner IC.</p>
-            </div>
-            <div class="p-3.5 rounded-xl theme-subtle space-y-1">
-              <div class="text-[10px] font-mono text-mut uppercase">Primary Diligence Focus</div>
-              <p class="text-xs font-medium" id="verdict-flag">Workflow Friction Warning: Verify number of clicks added to MD/nurse routine and EHR API readiness.</p>
-            </div>
+      <!-- Tool 2: Unit Economics -->
+      <div class="pt-12 border-t hairline space-y-6">
+        <div><div class="eyebrow">Interactive Tool 02</div><h2 class="text-2xl font-semibold tracking-tight mt-1">HealthTech Unit Economics &amp; SOM Simulator</h2></div>
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 p-6 surface grid sm:grid-cols-2 gap-4 text-xs">
+            <div><label class="font-mono text-mut block mb-1.5">ACV (€/yr)</label><input type="number" id="ue-acv" value="12000" oninput="updateUnitEcon()" class="w-full px-3 py-2 subtle font-mono"></div>
+            <div><label class="font-mono text-mut block mb-1.5">Gross Margin (%)</label><input type="number" id="ue-gm" value="78" oninput="updateUnitEcon()" class="w-full px-3 py-2 subtle font-mono"></div>
+            <div><label class="font-mono text-mut block mb-1.5">Monthly Churn (%)</label><input type="number" id="ue-churn" value="1.5" step="0.1" oninput="updateUnitEcon()" class="w-full px-3 py-2 subtle font-mono"></div>
+            <div><label class="font-mono text-mut block mb-1.5">Blended CAC (€)</label><input type="number" id="ue-cac" value="9500" oninput="updateUnitEcon()" class="w-full px-3 py-2 subtle font-mono"></div>
+            <div class="sm:col-span-2"><label class="font-mono text-mut block mb-1.5">Target 4-Yr Captured Accounts (SOM Volume)</label><input type="number" id="ue-clients" value="850" oninput="updateUnitEcon()" class="w-full px-3 py-2 subtle font-mono"></div>
+          </div>
+          <div class="lg:col-span-5 p-6 surface grid grid-cols-2 gap-4">
+            <div class="p-3 subtle"><div class="eyebrow">Gross LTV</div><div class="text-2xl font-semibold mt-1" id="out-ltv">€52,000</div></div>
+            <div class="p-3 subtle"><div class="eyebrow">LTV : CAC</div><div class="text-2xl font-semibold text-acc mt-1" id="out-ratio">5.5x</div></div>
+            <div class="p-3 subtle"><div class="eyebrow">Payback</div><div class="text-2xl font-semibold mt-1" id="out-payback">12.2 mo</div></div>
+            <div class="p-3 subtle"><div class="eyebrow">4-Yr SOM</div><div class="text-2xl font-semibold mt-1" id="out-som">€10.2M</div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================================================================
-         PAGE 3: INTERACTIVE CV (PRINTABLE TO PDF)
-         ================================================================ -->
+    <!-- ==================== PAGE 3: CV ==================== -->
     <section id="page-cv" class="page-view space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-5" style="border-color: var(--border-color);">
-        <div>
-          <span class="font-mono text-xs text-acc uppercase tracking-widest">Curriculum Vitae</span>
-          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Ruben Legrandjacques</h1>
-          <p class="text-sm text-sec mt-1">Biomedical & e-Health Engineer · B2B Commercial Operator · Aspiring Healthcare VC Analyst</p>
-        </div>
-        <div class="flex flex-wrap gap-2.5 no-print">
-          <button onclick="printElement('cv-printable')" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-black font-bold text-xs hover:bg-emerald-400 transition">
-            🖨️ Print / Save CV as PDF
-          </button>
-          <button onclick="navigateTo('coffee')" class="px-4 py-2.5 rounded-xl theme-card font-semibold text-xs hover:border-emerald-400 transition">
-            ☕ Schedule Interview
-          </button>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b pb-6 hairline">
+        <div><div class="eyebrow">C u r r i c u l u m &nbsp; V i t a e</div><h1 class="text-4xl font-semibold tracking-[-0.03em] mt-1">Ruben Legrandjacques</h1></div>
+        <div class="flex gap-2.5 no-print">
+          <button onclick="printElement('cv-printable')" class="px-5 py-2.5 btn-primary text-xs font-semibold">Print / Save PDF</button>
+          <button onclick="navigateTo('coffee')" class="px-5 py-2.5 surface text-xs font-semibold">Schedule Coffee</button>
         </div>
       </div>
 
-      <div id="cv-printable" class="p-6 sm:p-10 rounded-2xl theme-card space-y-8">
-        <!-- Print Header (Visible cleanly on print) -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-5" style="border-color: var(--border-color);">
+      <div id="cv-printable" class="p-6 sm:p-12 surface space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-6 hairline">
           <div>
-            <h2 class="text-2xl font-extrabold">Ruben Legrandjacques</h2>
-            <p class="text-sm text-sec">Paris, France · Dual Degree Biomedical Engineering & e-Health · Healthcare VC Analyst Candidate</p>
+            <h2 class="text-2xl font-semibold tracking-tight">Ruben Legrandjacques</h2>
+            <p class="text-sm text-sec">Paris, France · Biomedical &amp; e-Health Engineer · Healthcare VC Analyst</p>
           </div>
-          <div class="text-xs font-mono text-sec sm:text-right space-y-0.5">
+          <div class="text-xs font-mono text-sec sm:text-right space-y-1">
             <div>linkedin.com/in/legrandjacques-ruben</div>
-            <div>legrandjacques.ruben@gmail.com</div>
+            <div id="cv-email"></div>
           </div>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-8">
-          <!-- Left Column (2/3) -->
-          <div class="md:col-span-2 space-y-7">
-            <!-- Experience -->
-            <div class="space-y-4">
-              <h3 class="text-xs font-mono text-acc uppercase tracking-widest border-b pb-1.5" style="border-color: var(--border-color);">Professional & Leadership Experience</h3>
-
+        <div class="grid md:grid-cols-3 gap-10">
+          <div class="md:col-span-2 space-y-8">
+            <div class="space-y-5">
+              <div class="eyebrow border-b pb-2 hairline">Experience</div>
               <div class="space-y-1.5">
-                <div class="flex justify-between items-baseline">
-                  <h4 class="font-bold text-base">Vigie AI — Business Development (B2B Sales)</h4>
-                  <span class="text-xs font-mono text-mut">Station F, Paris</span>
-                </div>
+                <div class="flex justify-between items-baseline"><h4 class="font-semibold text-base">Vigie AI — Business Development (B2B Sales)</h4><span class="text-xs font-mono text-mut">Station F, Paris</span></div>
                 <ul class="list-disc pl-5 text-xs text-sec space-y-1 leading-relaxed">
-                  <li>Managed the full end-to-end B2B SaaS sales cycle inside Station F, from outbound sourcing and technical discovery calls to contract closure.</li>
-                  <li>Translated complex AI product architecture into concrete operational ROI for enterprise decision-makers.</li>
+                  <li>Managed full end-to-end B2B SaaS sales cycles from outbound sourcing and technical discovery to contract closure.</li>
+                  <li>Translated technical AI capabilities into concrete operational ROI for enterprise buyers.</li>
                 </ul>
               </div>
-
               <div class="space-y-1.5">
-                <div class="flex justify-between items-baseline">
-                  <h4 class="font-bold text-base">Junior ISEP — Executive Board & Commercial Leadership</h4>
-                  <span class="text-xs font-mono text-mut">Top 3 Junior-Entreprise in France</span>
-                </div>
+                <div class="flex justify-between items-baseline"><h4 class="font-semibold text-base">Junior ISEP — Executive Board &amp; Commercial Leadership</h4><span class="text-xs font-mono text-mut">Top 3 JE in France</span></div>
                 <ul class="list-disc pl-5 text-xs text-sec space-y-1 leading-relaxed">
-                  <li>Directed commercial & operational execution across a <strong>€245k annual turnover</strong> structure, managing <strong>27 project managers</strong>.</li>
-                  <li>Personally sourced, scoped, and signed <strong>€18k in client contracts</strong> across digital and engineering engagements.</li>
-                  <li><strong>Awards:</strong> Finalist, <em>Prix de l'Innovation & IA Saint-Gobain</em> and <em>Prix Alten du Meilleur Développement Commercial</em>.</li>
-                  <li>Co-hosted the <strong>Chronix Podcast</strong>, interviewing founders and tech leaders on innovation and entrepreneurship.</li>
+                  <li>Directed operations across a <strong>€245k annual turnover</strong> Junior-Enterprise, managing <strong>27 project managers</strong>.</li>
+                  <li>Personally sourced and closed <strong>€18k in client contracts</strong>; co-hosted the <strong>Chronix Podcast</strong>.</li>
+                  <li><strong>Awards:</strong> Finalist, <em>Prix Innovation &amp; IA Saint-Gobain</em> &amp; <em>Prix Alten Meilleur Développement Commercial</em>.</li>
                 </ul>
               </div>
             </div>
 
-            <!-- Education -->
             <div class="space-y-4">
-              <h3 class="text-xs font-mono text-acc uppercase tracking-widest border-b pb-1.5" style="border-color: var(--border-color);">Education</h3>
-
+              <div class="eyebrow border-b pb-2 hairline">Education</div>
               <div class="space-y-1">
-                <div class="flex justify-between items-baseline">
-                  <h4 class="font-bold text-base">Dual Engineering Degree — Biomedical & e-Health</h4>
-                  <span class="text-xs font-mono text-mut">Paris</span>
-                </div>
+                <div class="flex justify-between items-baseline"><h4 class="font-semibold text-base">Dual Engineering Degree — Biomedical &amp; e-Health</h4><span class="text-xs font-mono text-mut">Paris</span></div>
                 <p class="text-xs font-semibold text-acc">ISEP × Université Paris Cité / Arts et Métiers</p>
-                <p class="text-xs text-sec leading-relaxed">
-                  Translational biomedical engineering, clinical systems integration, health data architectures, AI/ML modeling, and medical device regulatory fundamentals.
-                </p>
+                <p class="text-xs text-sec leading-relaxed">Translational biomedical engineering, clinical workflows, health data architectures, AI/ML modeling, and MedTech regulatory strategy.</p>
               </div>
-
               <div class="space-y-1">
-                <div class="flex justify-between items-baseline">
-                  <h4 class="font-bold text-sm">International Academic Exchange & Upbringing</h4>
-                  <span class="text-xs font-mono text-mut">Prague · USA · Japan · South Korea</span>
-                </div>
-                <p class="text-xs text-sec">12 years raised internationally (US, Japan, South Korea) followed by engineering studies in Prague and Paris.</p>
+                <div class="flex justify-between items-baseline"><h4 class="font-semibold text-sm">International Upbringing &amp; Studies</h4><span class="text-xs font-mono text-mut">Prague · USA · Japan · S. Korea</span></div>
+                <p class="text-xs text-sec">12 years raised abroad (US, Japan, South Korea) followed by engineering studies in Prague and Paris.</p>
               </div>
             </div>
           </div>
 
-          <!-- Right Column (1/3) -->
-          <div class="space-y-7">
-            <div class="space-y-2.5">
-              <h3 class="text-xs font-mono text-acc uppercase tracking-widest border-b pb-1.5" style="border-color: var(--border-color);">VC & Sector Toolkit</h3>
-              <ul class="text-xs text-sec space-y-1.5">
-                <li>• <strong>Diligence:</strong> Technical feasibility, clinical workflow friction, MDR Class IIa/IIb & FDA Breakthrough paths</li>
-                <li>• <strong>Market Access:</strong> Article 51, PECAN, HTNM, HDS/GDPR compliance, Pharma PSPs</li>
-                <li>• <strong>Financial:</strong> Bottom-up TAM/SAM/SOM, Unit Economics, Deal Sourcing</li>
-              </ul>
-            </div>
-
-            <div class="space-y-2.5">
-              <h3 class="text-xs font-mono text-acc uppercase tracking-widest border-b pb-1.5" style="border-color: var(--border-color);">Languages</h3>
-              <ul class="text-xs text-sec space-y-1">
-                <li>• <strong>French:</strong> Native</li>
-                <li>• <strong>English:</strong> Bilingual / Native fluency (12 yrs abroad)</li>
-              </ul>
-            </div>
-
-            <div class="space-y-2.5">
-              <h3 class="text-xs font-mono text-acc uppercase tracking-widest border-b pb-1.5" style="border-color: var(--border-color);">Athletics & Discipline</h3>
-              <ul class="text-xs text-sec space-y-1.5">
-                <li>• <strong>President:</strong> School Combat Sports Club (MMA / Jiu-Jitsu)</li>
-                <li>• <strong>Climbing:</strong> Former Departmental Champion</li>
-                <li>• <strong>Chess:</strong> Competitive Tournament Player</li>
-              </ul>
-            </div>
+          <div class="space-y-8">
+            <div class="space-y-2.5"><div class="eyebrow border-b pb-2 hairline">VC Toolkit</div><ul class="text-xs text-sec space-y-1.5"><li>• Technical &amp; clinical diligence</li><li>• MDR Class IIa/IIb &amp; FDA Breakthrough</li><li>• Art. 51, PECAN, HTNM, HDS/GDPR</li><li>• Bottom-up TAM &amp; Unit Economics</li></ul></div>
+            <div class="space-y-2.5"><div class="eyebrow border-b pb-2 hairline">Languages</div><ul class="text-xs text-sec space-y-1"><li>• <strong>French:</strong> Native</li><li>• <strong>English:</strong> Bilingual (12 yrs abroad)</li></ul></div>
+            <div class="space-y-2.5"><div class="eyebrow border-b pb-2 hairline">Athletics</div><ul class="text-xs text-sec space-y-1.5"><li>• President: MMA / Jiu-Jitsu Club</li><li>• Departmental Climbing Champion</li><li>• Tournament Chess Player</li></ul></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================================================================
-         PAGE 4: MOCK INVESTMENT MEMOS (FULL 2–3 PAGE DEPTH READER)
-         ================================================================ -->
+    <!-- ==================== PAGE 4: INVESTMENT MEMOS ==================== -->
     <section id="page-memos" class="page-view space-y-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b pb-5" style="border-color: var(--border-color);">
-        <div>
-          <span class="font-mono text-xs text-acc uppercase tracking-widest">Proof of Work · Investment Committee Memos</span>
-          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Deep-Dive Investment Memos</h1>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b pb-6 hairline">
+        <div><div class="eyebrow">P r o o f &nbsp; o f &nbsp; W o r k</div><h1 class="text-4xl font-semibold tracking-[-0.03em] mt-1">Investment Committee <span class="font-serif-editorial italic font-normal">Memos</span></h1></div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="copyDirectLink('memos/' + activeMemoId)" class="px-3.5 py-2 subtle text-xs font-mono hover:opacity-80">🔗 Copy Direct Link</button>
+          <button onclick="printElement('memo-container')" class="px-4 py-2 btn-primary text-xs font-mono">Print / PDF</button>
         </div>
-        <button onclick="printActiveMemo()" class="px-4 py-2 rounded-xl theme-card text-xs font-mono hover:border-emerald-400 transition shrink-0">
-          🖨️ Print / Save Active Memo as PDF
-        </button>
       </div>
-
-      <!-- Memo Selector Tabs -->
-      <div class="flex flex-wrap gap-2.5">
-        <button onclick="switchMemo('memo-1', this)" class="memo-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500 text-black transition">
-          Memo #1: Annette (Seed · GLP-1)
-        </button>
-        <button onclick="switchMemo('memo-2', this)" class="memo-tab px-4 py-2.5 rounded-xl text-xs font-bold theme-card text-sec hover:border-emerald-400 transition">
-          Memo #2: En Carta Diagnostics (Seed+ · TechBio)
-        </button>
-        <button onclick="switchMemo('memo-3', this)" class="memo-tab px-4 py-2.5 rounded-xl text-xs font-bold theme-card text-sec hover:border-emerald-400 transition">
-          Memo #3: OTEO Care (Seed · Hospital Ops)
-        </button>
-      </div>
-
-      <!-- MEMO 1 CONTENT: ANNETTE (FULL 2-3 PAGE DEPTH) -->
-      <article id="memo-1" class="memo-article p-6 sm:p-12 rounded-2xl theme-card space-y-8 max-w-4xl">
-        <header class="border-b pb-6 space-y-3" style="border-color: var(--border-color);">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-acc uppercase">
-            <span>Mock Investment Committee Memo · Metabolic Health & GLP-1 Care</span>
-            <span>Recommendation: Strong Seed Watch / Proceed to Diligence</span>
-          </div>
-          <h2 class="text-3xl font-extrabold">Annette (`annette.care`) — Building Europe's Clinical Wrapper Around GLP-1 Therapies</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs font-mono">
-            <div class="p-2.5 rounded-lg theme-subtle"><span class="text-mut block">Location</span>Paris (Hexa HX24)</div>
-            <div class="p-2.5 rounded-lg theme-subtle"><span class="text-mut block">Stage / Round</span>€2M Seed (Dec 2025)</div>
-            <div class="p-2.5 rounded-lg theme-subtle"><span class="text-mut block">Lead Backers</span>Ring, Redstone, AFI, Clover</div>
-            <div class="p-2.5 rounded-lg theme-subtle"><span class="text-mut block">Author</span>Ruben Legrandjacques</div>
-          </div>
-        </header>
-
-        <section class="space-y-2.5 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">1. Executive Summary & The "Why Now"</h3>
-          <p>Annette is a Paris-based digital care platform delivering structured medical, nutritional, and behavioral follow-up for patients undergoing GLP-1 obesity treatment (Wegovy, Mounjaro). Incubated inside Hexa's HX24 cohort alongside CPTO Gwen Le Calvez and CEO FX Trancart (co-founder of Artsper), Annette targets Europe's fastest-growing chronic-care inflection point.</p>
-          <p>Why now? GLP-1 prescriptions across France and Europe are entering hypergrowth, yet molecules alone fail in real-world practice. Longitudinal real-world evidence shows <strong>84.4% of non-diabetic patients discontinue GLP-1 therapy within 24 months</strong>, resulting in rebound weight regain, muscle-mass loss, and wasted healthcare spend. At launch, Annette reached <strong>1,000+ active patients with 90% 3-month retention and a +70 NPS</strong>.</p>
-        </section>
-
-        <section class="space-y-2.5 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">2. The Problem</h3>
-          <p>Obesity affects ~18% of French adults (~10M people, with 48.8% overweight or obese per the 2024 OFÉO study). Yet France suffers from severe endocrinology and nutritionist bottlenecks: primary care physicians lack 45 minutes per consultation to monitor titration side effects (nausea, GI distress), protein intake, resistance-training adherence, and psychological relationship with food. Without continuous clinical scaffolding, patients either quit early due to side effects or regain weight immediately after stopping the drug.</p>
-        </section>
-
-        <section class="space-y-2.5 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">3. The Science, Technology & Product Moat</h3>
-          <p>Unlike US telehealth "prescription mills" that act primarily as asynchronous e-commerce pharmacies, Annette builds a high-touch digital care engine:</p>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Multimodal Telemetry:</strong> Captures both physiological trends (weight trajectory, lean-mass proxies, side-effect intensity) and subjective signals (satiety, energy, craving curves).</li>
-            <li><strong>Multidisciplinary Asynchronous Routing:</strong> Coordinates obesity-trained physicians, registered dietitians, and behavioral coaches inside one unified triage dashboard—enabling high patient-to-clinician leverage.</li>
-            <li><strong>Longitudinal Real-World Data (RWD) Moat:</strong> Every week of adherence data creates a proprietary European dataset on titration tolerance and post-GLP-1 maintenance protocols—valuable directly to pharma manufacturers.</li>
-          </ul>
-        </section>
-
-        <section class="space-y-2.5 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">4. Regulatory & Reimbursement Path</h3>
-          <p>France maintains strict barriers against direct-to-consumer prescription advertising, and on <strong>June 15, 2026</strong>, French authorities restricted statutory Wegovy/Mounjaro reimbursement strictly to patients with <strong>BMI ≥ 40 (or ≥ 35 with comorbidities)</strong> initiated inside specialized CSO/CHU hospital centers. This creates a strategic two-step path:</p>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Phase 1 (Near-Term — Out-of-Pocket & Non-Rx):</strong> Annette deliberately avoids operating as a grey-market prescriber, partnering cleanly with independent MDs under French telemedicine/HDS data rules while capturing private willingness-to-pay from out-of-pocket patients.</li>
-            <li><strong>Phase 2 (Scale — B2B2C Payers & Pharma PSPs):</strong> Converting clinical outcomes (sustained weight loss + lower dropout) into Patient Support Program (PSP) contracts with Novo Nordisk / Eli Lilly and complementary <em>mutuelle</em> prevention packages.</li>
-          </ul>
-        </section>
-
-        <section class="space-y-3 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">5. Bottom-Up Market Size (TAM / SAM / SOM — France & EU5)</h3>
-          <div class="grid sm:grid-cols-3 gap-4">
-            <div class="p-4 rounded-xl theme-subtle">
-              <div class="text-xs font-mono text-acc uppercase">TAM (EU5 Chronic Obesity)</div>
-              <div class="text-lg font-bold mt-1" style="color: var(--text-primary);">€18B+ / yr</div>
-              <p class="text-xs mt-1">~45M obese adults across FR, DE, UK, IT, ES × ~€400/yr average digital care benchmark.</p>
-            </div>
-            <div class="p-4 rounded-xl theme-subtle">
-              <div class="text-xs font-mono text-acc uppercase">SAM (France GLP-1 Eligible)</div>
-              <div class="text-lg font-bold mt-1" style="color: var(--text-primary);">~€450M / yr</div>
-              <p class="text-xs mt-1">~750k–1M active French GLP-1 / medical weight-loss patients by 2028 × €50/mo ACV (€600/yr).</p>
-            </div>
-            <div class="p-4 rounded-xl theme-subtle">
-              <div class="text-xs font-mono text-acc uppercase">SOM (3–4 Yr Target)</div>
-              <div class="text-lg font-bold mt-1" style="color: var(--text-primary);">€15M–€20M ARR</div>
-              <p class="text-xs mt-1">3.5%–4.5% of French SAM (~25k–33k active patients via DTC + first mutuelle/PSP contracts).</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="space-y-3 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">6. Competitive Landscape</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs text-left border-collapse">
-              <thead>
-                <tr class="border-b font-mono text-mut" style="border-color: var(--border-color);">
-                  <th class="py-2 pr-4">Company</th>
-                  <th class="py-2 pr-4">Geography</th>
-                  <th class="py-2 pr-4">Business Model</th>
-                  <th class="py-2">Key Differentiation vs. Annette</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y" style="border-color: var(--border-color);">
-                <tr>
-                  <td class="py-2.5 pr-4 font-bold" style="color: var(--text-primary);">Oviva</td>
-                  <td class="py-2.5 pr-4">CH / DE / UK</td>
-                  <td class="py-2.5 pr-4">DiGA / NHS Reimbursed</td>
-                  <td class="py-2.5">Late-stage incumbent focused on broad payer-reimbursed diabetes/obesity; slower UX iteration.</td>
-                </tr>
-                <tr>
-                  <td class="py-2.5 pr-4 font-bold" style="color: var(--text-primary);">Yazen</td>
-                  <td class="py-2.5 pr-4">Nordics / EU</td>
-                  <td class="py-2.5 pr-4">Subscription + Rx</td>
-                  <td class="py-2.5">Strong Nordic foothold; entering Southern/Western EU without local French medical network density.</td>
-                </tr>
-                <tr>
-                  <td class="py-2.5 pr-4 font-bold" style="color: var(--text-primary);">Holi</td>
-                  <td class="py-2.5 pr-4">Poland (€3M Seed)</td>
-                  <td class="py-2.5 pr-4">GLP-1 Hybrid Clinic</td>
-                  <td class="py-2.5">Similar early-stage playbook in CEE; proves pan-European fragmented regulatory moats by country.</td>
-                </tr>
-                <tr>
-                  <td class="py-2.5 pr-4 font-bold text-acc">Annette</td>
-                  <td class="py-2.5 pr-4">France</td>
-                  <td class="py-2.5 pr-4">Clinical Companion</td>
-                  <td class="py-2.5">Built specifically for French ethics/HDS compliance, rapid Hexa product velocity, 90% 3-mo retention.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="space-y-3 text-sm text-sec leading-relaxed p-5 rounded-2xl bg-acc-soft border border-emerald-500/30">
-          <h3 class="text-base font-bold text-acc">7. Key Risks, Mitigations & IC Verdict</h3>
-          <ul class="list-disc pl-5 space-y-1.5 text-xs">
-            <li><strong>Gross Margin Compression Risk:</strong> High-touch human coaching limits SaaS multiples unless AI-assisted triage raises clinician-to-patient ratios above 150:1.</li>
-            <li><strong>Churn Post-Medication Risk:</strong> If supply shortages or €200–€300/mo out-of-pocket drug costs cause patients to stop GLP-1s, Annette's retention must pivot into a lower-cost maintenance tier.</li>
-            <li><strong>3 Diligence Questions for Founders:</strong> (1) What is month-12 cohort retention once patients hit weight plateau? (2) What share of revenue is consumed by clinical labor vs. software? (3) Status of commercial discussions with Novo Nordisk / Eli Lilly France PSP teams?</li>
-          </ul>
-        </section>
-      </article>
-
-      <!-- MEMO 2 CONTENT: EN CARTA DIAGNOSTICS (FULL 2-3 PAGE DEPTH) -->
-      <article id="memo-2" class="memo-article hidden p-6 sm:p-12 rounded-2xl theme-card space-y-8 max-w-4xl">
-        <header class="border-b pb-6 space-y-3" style="border-color: var(--border-color);">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-teal-400 uppercase">
-            <span>Mock Investment Committee Memo · Translational TechBio & Diagnostics</span>
-            <span>Recommendation: High-Conviction Translational Asset</span>
-          </div>
-          <h2 class="text-3xl font-extrabold">En Carta Diagnostics — Decentralizing PCR-Grade Diagnostics via Synthetic Biology</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs font-mono">
-            <div class="p-2.5 rounded-lg theme-subtle"><span class="text-mut block">Location</span>Paris Biotech Santé (Cochin)</div>
-            <div class="p-2.5 rounded-lg theme-subtle"><span class="text-mut block">Round</span>€5M Financing (July 2026)</div>
-            <div class="p-2.5 rounded-lg theme-subtle"><span class="text-mut block">Backers</span>Blue Forest, Ring, 50 Partners</div>
-            <div class="p-2.5 rounded-lg theme-subtle"><span class="text-mut block">Author</span>Ruben Legrandjacques</div>
-          </div>
-        </header>
-
-        <section class="space-y-2.5 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">1. Executive Summary & The "Why Now"</h3>
-          <p>En Carta Diagnostics bridges one of the sharpest pain points in translational science: bringing central-lab PCR accuracy directly into 30-minute point-of-need and home tests using programmable synthetic biology. Founded in 2022 by Margot Karlikow (PhD, CTO) and Guillaume Horréard (CEO) based on DARPA-funded research from Alex Green and Keith Pardee (and incubated at ESPCI PC'UP & 50 Partners Santé), En Carta closed <strong>€5M in July 2026</strong> (€3M equity + €2M Bpifrance non-dilutive) following two transformative milestones: <strong>FDA Breakthrough Device Designation (Jan 2026)</strong> for Lyme disease and a <strong>€13M commercial partnership with AAZ-LMB (May 2026)</strong>.</p>
-        </section>
-
-        <section class="space-y-2.5 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">2. The Problem</h3>
-          <p>Infectious disease diagnostics remain trapped in a binary tradeoff: fast lateral-flow antigen tests suffer from poor sensitivity, while accurate PCR assays require lab cold-chains, multi-day turnaround, and high lab fees. For acute Lyme disease (<em>Borrelia</em>), standard antibody serology misses up to 50% of early infections because antibodies take weeks to appear—leading to delayed treatment and chronic complications. Similarly, STI screening faces high stigma and clinic-access friction.</p>
-        </section>
-
-        <section class="space-y-2.5 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">3. The Science, Technology & Industrial Moat</h3>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Cell-Free Freeze-Dried Synthetic Biology:</strong> En Carta embeds programmable RNA-sensing circuitry onto shelf-stable matrices—detecting pathogen genetic material directly without thermal cyclers or cold-chain logistics.</li>
-            <li><strong>Fabless Industrialization via Circum Medical:</strong> Rather than burning equity building proprietary factories, En Carta partnered with Circum Medical to scale hardware-light cartridges under ISO 13485 quality standards.</li>
-            <li><strong>Reprogrammable Pipeline:</strong> Once the core reader/cartridge workflow clears regulatory hurdles for Lyme and STIs, swapping target RNA sequences unlocks rapid expansion into respiratory and tropical pathogens.</li>
-          </ul>
-        </section>
-
-        <section class="space-y-2.5 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">4. Regulatory & Commercialization Path</h3>
-          <p>Under EU IVDR (2017/746), European notified-body delays have crippled early-stage diagnostic timelines. En Carta countered this brilliantly with a dual-track regulatory and GTM strategy:</p>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>US Fast-Track:</strong> Secured FDA Breakthrough Device Designation in Jan 2026, providing prioritized sprint reviews with FDA reviewers alongside clinical trials in Boston (US) and Bialystok (Poland).</li>
-            <li><strong>Pre-Wired European Distribution (€13M AAZ-LMB Deal):</strong> Partnering with AAZ-LMB (pioneer of French pharmacy HIV/COVID self-tests) guarantees multi-million-unit commercial reach into European pharmacies without building an expensive direct salesforce.</li>
-          </ul>
-        </section>
-
-        <section class="space-y-3 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">5. Bottom-Up Market Size (TAM / SAM / SOM)</h3>
-          <div class="grid sm:grid-cols-3 gap-4">
-            <div class="p-4 rounded-xl theme-subtle">
-              <div class="text-xs font-mono text-teal-400 uppercase">TAM (Decentralized POC/Home DX)</div>
-              <div class="text-lg font-bold mt-1" style="color: var(--text-primary);">$12B+ / yr</div>
-              <p class="text-xs mt-1">Global point-of-care molecular infectious disease testing (STI, tick-borne, respiratory).</p>
-            </div>
-            <div class="p-4 rounded-xl theme-subtle">
-              <div class="text-xs font-mono text-teal-400 uppercase">SAM (US + EU Lyme & STI)</div>
-              <div class="text-lg font-bold mt-1" style="color: var(--text-primary);">~€1.4B / yr</div>
-              <p class="text-xs mt-1">~35M annual Lyme & STI molecular screenings across US/EU5 × €40 avg reimbursed/retail ASP.</p>
-            </div>
-            <div class="p-4 rounded-xl theme-subtle">
-              <div class="text-xs font-mono text-teal-400 uppercase">SOM (Contracted + 4-Yr Ramp)</div>
-              <div class="text-lg font-bold mt-1" style="color: var(--text-primary);">€25M–€40M Rev</div>
-              <p class="text-xs mt-1">Anchored by €13M AAZ-LMB STI contract + US Lyme rollout post-FDA clearance.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="space-y-3 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">6. Competitive Landscape</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs text-left border-collapse">
-              <thead>
-                <tr class="border-b font-mono text-mut" style="border-color: var(--border-color);">
-                  <th class="py-2 pr-4">Player</th>
-                  <th class="py-2 pr-4">Mechanism</th>
-                  <th class="py-2 pr-4">Setting</th>
-                  <th class="py-2">Key Limitation vs. En Carta</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y" style="border-color: var(--border-color);">
-                <tr>
-                  <td class="py-2.5 pr-4 font-bold" style="color: var(--text-primary);">Cepheid / BioMérieux</td>
-                  <td class="py-2.5 pr-4">Cartridge PCR</td>
-                  <td class="py-2.5 pr-4">Hospital / Lab</td>
-                  <td class="py-2.5">Expensive benchtop capital equipment ($20k+); unsuitable for home or community pharmacy.</td>
-                </tr>
-                <tr>
-                  <td class="py-2.5 pr-4 font-bold" style="color: var(--text-primary);">Visby Medical</td>
-                  <td class="py-2.5 pr-4">Single-use PCR</td>
-                  <td class="py-2.5 pr-4">US Urgent Care</td>
-                  <td class="py-2.5">Higher device BOM/COGS; US-only focus without European pharmacy partner like AAZ.</td>
-                </tr>
-                <tr>
-                  <td class="py-2.5 pr-4 font-bold text-teal-400">En Carta Diagnostics</td>
-                  <td class="py-2.5 pr-4">Cell-free SynBio</td>
-                  <td class="py-2.5 pr-4">Home / Pharmacy</td>
-                  <td class="py-2.5">Low-cost freeze-dried cartridges, FDA Breakthrough Lyme wedge, €13M AAZ-LMB distribution.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="space-y-3 text-sm text-sec leading-relaxed p-5 rounded-2xl bg-teal-500/10 border border-teal-500/30">
-          <h3 class="text-base font-bold text-teal-400">7. Key Risks & IC Verdict</h3>
-          <ul class="list-disc pl-5 space-y-1.5 text-xs">
-            <li><strong>COGS Compression at Mass Volume:</strong> Freeze-dried synthetic enzyme reagents can carry steep initial BOM costs; scaling below €6/unit COGS with Circum Medical is mandatory for consumer pharmacy margins.</li>
-            <li><strong>Clinical Sensitivity Thresholds:</strong> Lyme spirochetes circulate at ultra-low copy numbers in blood—proving consistent sensitivity in Boston/Poland trials is the make-or-break binary catalyst.</li>
-          </ul>
-        </section>
-      </article>
-
-      <!-- MEMO 3 CONTENT: OTEO CARE (FULL 2-3 PAGE DEPTH) -->
-      <article id="memo-3" class="memo-article hidden p-6 sm:p-12 rounded-2xl theme-card space-y-8 max-w-4xl">
-        <header class="border-b pb-6 space-y-3" style="border-color: var(--border-color);">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-cyan-400 uppercase">
-            <span>Mock Investment Committee Memo · Hospital Operations & HTNM</span>
-            <span>Recommendation: High-ROI Infrastructure Play</span>
-          </div>
-          <h2 class="text-3xl font-extrabold">OTEO Care — Unlocking Surgical Bed Capacity via Hospital-to-Hotel Software</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs font-mono">
-            <div class="p-2.5 rounded-lg theme-subtle"><span class="text-mut block">Location</span>Annecy, France</div>
-            <div class="p-2.5 rounded-lg theme-subtle"><span class="text-mut block">Stage</span>€1.2M Seed (Sept 2026)</div>
-            <div class="p-2.5 rounded-lg theme-subtle"><span class="text-mut block">Backers</span>makesense, 50 Partners Santé</div>
-            <div class="p-2.5 rounded-lg theme-subtle"><span class="text-mut block">Author</span>Ruben Legrandjacques</div>
-          </div>
-        </header>
-
-        <section class="space-y-2.5 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">1. Executive Summary & The "Why Now"</h3>
-          <p>Founded by Léa Jakubowicz and Elsa Kiefer, OTEO Care digitizes France's <em>Hébergement Temporaire Non Médicalisé (HTNM)</em>—moving stable, low-acuity pre- and post-operative patients out of €500–€5,000/night acute hospital beds into ~€80/night partner hotels. Backed by makesense seed II and <strong>50 Partners Santé</strong> (€1.2M Seed, Sept 2026), OTEO attacks hospital bed congestion without requiring hardware or years of clinical trials.</p>
-        </section>
-
-        <section class="space-y-2.5 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">2. The Problem</h3>
-          <p>French public CHUs and private clinic groups routinely cancel high-margin surgeries because inpatient recovery beds are occupied by medically stable patients awaiting morning procedures or minor follow-ups—particularly those living far from specialized centers. Today, nursing coordinators and hospital social workers spend hours manually calling local hotels, negotiating invoices, and verifying eligibility on spreadsheets—causing statutory HTNM capacity to sit severely underutilized.</p>
-        </section>
-
-        <section class="space-y-2.5 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">3. Product, Tech & Operational Moat</h3>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Automated Eligibility & Patient Triage:</strong> Rules engine verifying clinical/geographic HTNM eligibility inside hospital administrative workflows in &lt;2 minutes.</li>
-            <li><strong>Two-Sided Hotel Inventory & Billing Layer:</strong> Aggregates compliant local hotel rooms near hospitals, automates patient transport/companion notifications, and generates audit-ready Assurance Maladie billing bundles.</li>
-            <li><strong>Zero Physician Friction:</strong> Offloads work from ward nurses rather than adding clinical charting burden.</li>
-          </ul>
-        </section>
-
-        <section class="space-y-2.5 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">4. Regulatory & Reimbursement Path</h3>
-          <p>Because OTEO Care orchestrates administrative accommodation rather than making clinical diagnoses, it faces <strong>zero MDR Class IIa/IIb regulatory risk</strong> (requiring only strict HDS/GDPR health-data compliance). Better yet, France's Assurance Maladie provides statutory HTNM reimbursement tariffs—meaning hospitals avoid out-of-pocket strain while boosting operating-room throughput.</p>
-        </section>
-
-        <section class="space-y-3 text-sm text-sec leading-relaxed">
-          <h3 class="text-lg font-bold" style="color: var(--text-primary);">5. Bottom-Up Market Size (France & EU)</h3>
-          <div class="grid sm:grid-cols-3 gap-4">
-            <div class="p-4 rounded-xl theme-subtle">
-              <div class="text-xs font-mono text-cyan-400 uppercase">TAM (French Hospital Bed Nights)</div>
-              <div class="text-lg font-bold mt-1" style="color: var(--text-primary);">~€320M / yr</div>
-              <p class="text-xs mt-1">~4M eligible ambulatory/pre-post-op nights/yr across French MCO clinics & CHUs × €80 HTNM rate.</p>
-            </div>
-            <div class="p-4 rounded-xl theme-subtle">
-              <div class="text-xs font-mono text-cyan-400 uppercase">SAM (Digitizable Private + CHU)</div>
-              <div class="text-lg font-bold mt-1" style="color: var(--text-primary);">~€60M / yr</div>
-              <p class="text-xs mt-1">High-volume surgical centers (AP-HP, Ramsay, Elsan) via SaaS licenses + booking take-rate.</p>
-            </div>
-            <div class="p-4 rounded-xl theme-subtle">
-              <div class="text-xs font-mono text-cyan-400 uppercase">SOM (3–4 Yr Target)</div>
-              <div class="text-lg font-bold mt-1" style="color: var(--text-primary);">€6M–€10M ARR</div>
-              <p class="text-xs mt-1">10%–15% penetration of major surgical hospital networks across France and Benelux.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="space-y-3 text-sm text-sec leading-relaxed p-5 rounded-2xl bg-cyan-500/10 border border-cyan-500/30">
-          <h3 class="text-base font-bold text-cyan-400">6. Risks & IC Verdict</h3>
-          <ul class="list-disc pl-5 space-y-1.5 text-xs">
-            <li><strong>Public Procurement Velocity:</strong> Selling to public CHUs via public tenders takes 9–15 months; targeting private clinic groups (Ramsay Santé, Elsan) provides faster near-term ARR.</li>
-            <li><strong>Margin Quality Risk:</strong> VCs must ensure OTEO prices as high-margin SaaS workflow infrastructure rather than a low-margin travel-agency concierge pass-through.</li>
-          </ul>
-        </section>
-      </article>
+      <div id="memo-tabs" class="flex flex-wrap gap-2"></div>
+      <article id="memo-container" class="p-6 sm:p-12 surface space-y-8 max-w-4xl"></article>
     </section>
 
-    <!-- ================================================================
-         PAGE 5: NEWSLETTER / BLOG + SEARCHABLE MARKET MAP
-         ================================================================ -->
-    <section id="page-blog" class="page-view space-y-12">
-      <div class="border-b pb-5 space-y-2" style="border-color: var(--border-color);">
-        <span class="font-mono text-xs text-acc uppercase tracking-widest">HealthTech Dispatches & Market Intelligence</span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Newsletter, FDA / Mega-Round Breakdowns & Market Map</h1>
+    <!-- ==================== PAGE 5: DISPATCHES & MARKET MAP ==================== -->
+    <section id="page-blog" class="page-view space-y-14">
+      <div class="border-b pb-6 space-y-2 hairline">
+        <div class="eyebrow">R e s e a r c h &nbsp; &amp; &nbsp; M a r k e t &nbsp; I n t e l l i g e n c e</div>
+        <h1 class="text-4xl font-semibold tracking-[-0.03em]">Dispatches &amp; 2026 <span class="font-serif-editorial italic font-normal">Landscape</span></h1>
       </div>
 
-      <!-- Editorial List View vs Article Reader -->
-      <div id="blog-list-view" class="grid md:grid-cols-3 gap-6">
-        <article onclick="openBlogPost(1)" class="cursor-pointer group p-6 rounded-2xl theme-card hover:border-emerald-400/60 transition flex flex-col justify-between space-y-4">
-          <div class="space-y-2.5">
-            <span class="text-[11px] font-mono text-acc uppercase">Hospital Software & Reimbursement</span>
-            <h2 class="text-xl font-bold group-hover:text-emerald-400 transition">France's 2026 Reimbursement Inflection: Art. 51, HTNM & GLP-1</h2>
-            <p class="text-xs text-sec leading-relaxed">What Ensweet's statutory Sécu win (Feb 2026), OTEO's HTNM ramp, and June 2026 GLP-1 limits teach founders about European GTM.</p>
-          </div>
-          <div class="text-xs font-bold text-acc">Read Full Essay (4 min) →</div>
-        </article>
+      <div id="blog-list-view" class="border-t hairline"></div>
 
-        <article onclick="openBlogPost(2)" class="cursor-pointer group p-6 rounded-2xl theme-card hover:border-teal-400/60 transition flex flex-col justify-between space-y-4">
-          <div class="space-y-2.5">
-            <span class="text-[11px] font-mono text-teal-400 uppercase">Mega-Rounds & AI Architecture</span>
-            <h2 class="text-xl font-bold group-hover:text-teal-400 transition">Deconstructing Vocca's $20M Series A: Why Voice Agents Beat Scribes</h2>
-            <p class="text-xs text-sec leading-relaxed">How deterministic scheduling guardrails unlocked 300-physician deployment at Rothschild Hospital and 1M+ calls/month.</p>
-          </div>
-          <div class="text-xs font-bold text-teal-400">Read Full Essay (4 min) →</div>
-        </article>
-
-        <article onclick="openBlogPost(3)" class="cursor-pointer group p-6 rounded-2xl theme-card hover:border-cyan-400/60 transition flex flex-col justify-between space-y-4">
-          <div class="space-y-2.5">
-            <span class="text-[11px] font-mono text-cyan-400 uppercase">FDA Approvals & EU MDR</span>
-            <h2 class="text-xl font-bold group-hover:text-cyan-400 transition">FDA Breakthrough vs. EU MDR Class IIa/IIb: 2026 Regulatory Playbook</h2>
-            <p class="text-xs text-sec leading-relaxed">Comparing Pixacare's 4-year CE IIa climb, Huvy's pharmacy triage wedge, and En Carta's FDA Breakthrough sprint.</p>
-          </div>
-          <div class="text-xs font-bold text-cyan-400">Read Full Essay (4 min) →</div>
-        </article>
-      </div>
-
-      <!-- Single Blog Article Reader (Hidden by default) -->
-      <div id="blog-reader-view" class="hidden p-6 sm:p-10 rounded-2xl theme-card max-w-3xl space-y-6">
-        <button onclick="closeBlogPost()" class="text-xs font-mono text-acc hover:underline">← Back to All Dispatches</button>
+      <div id="blog-reader-view" class="hidden p-6 sm:p-12 surface max-w-3xl space-y-6">
+        <button onclick="closeBlogPost()" class="text-xs font-mono text-acc hover:underline">← Back to Dispatches</button>
         <div id="blog-reader-content" class="space-y-4 text-sm text-sec leading-relaxed"></div>
       </div>
 
-      <!-- Searchable 2026 Market Map -->
-      <div class="space-y-6 pt-6 border-t" style="border-color: var(--border-color);">
+      <div class="space-y-6 pt-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <span class="font-mono text-xs text-acc uppercase">Ecosystem Radar</span>
-            <h2 class="text-2xl font-bold mt-1">Interactive 2026 French HealthTech Market Map</h2>
-          </div>
-          <input type="text" id="map-search" onkeyup="filterMap()" placeholder="Search startup, investor, or tag..." class="px-4 py-2 rounded-xl theme-subtle text-xs w-full md:w-72 focus:outline-none focus:border-emerald-400">
+          <div><div class="eyebrow">Ecosystem Radar</div><h2 class="text-2xl font-semibold tracking-tight mt-1">French HealthTech Market Map (2026)</h2></div>
+          <input type="text" id="map-search" onkeyup="filterMap()" placeholder="Filter startup, investor, or tag..." class="px-4 py-2 subtle text-xs w-full md:w-72 focus:outline-none">
         </div>
-
         <div class="flex flex-wrap gap-2">
-          <button onclick="setMapCat('all', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-emerald-500 text-black font-bold">All (12)</button>
-          <button onclick="setMapCat('ops', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono theme-subtle text-sec">Ops & Voice AI</button>
-          <button onclick="setMapCat('diag', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono theme-subtle text-sec">Diagnostics & TechBio</button>
-          <button onclick="setMapCat('prev', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono theme-subtle text-sec">GLP-1 & Prevention</button>
-          <button onclick="setMapCat('reimb', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono theme-subtle text-sec">Reimbursement & Art. 51</button>
+          <button onclick="setMapCat('all', this)" class="filter-btn px-3 py-1.5 text-xs font-mono btn-primary font-bold">All (12)</button>
+          <button onclick="setMapCat('ops', this)" class="filter-btn px-3 py-1.5 text-xs font-mono subtle text-sec">Ops &amp; Voice AI</button>
+          <button onclick="setMapCat('diag', this)" class="filter-btn px-3 py-1.5 text-xs font-mono subtle text-sec">Diagnostics &amp; TechBio</button>
+          <button onclick="setMapCat('prev', this)" class="filter-btn px-3 py-1.5 text-xs font-mono subtle text-sec">GLP-1 &amp; Prevention</button>
+          <button onclick="setMapCat('reimb', this)" class="filter-btn px-3 py-1.5 text-xs font-mono subtle text-sec">Reimbursement &amp; Art. 51</button>
         </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="map-card p-4 rounded-xl theme-card" data-cat="ops"><div class="flex justify-between text-[10px] font-mono text-acc uppercase"><span>Ambient AI</span><span>Series B+</span></div><div class="font-bold mt-1">Nabla</div><p class="text-xs text-sec mt-1">Ambient AI copilot structuring clinical notes inside EHRs.</p></div>
-          <div class="map-card p-4 rounded-xl theme-card" data-cat="ops"><div class="flex justify-between text-[10px] font-mono text-acc uppercase"><span>Voice Agent</span><span>$20M Series A</span></div><div class="font-bold mt-1">Vocca</div><p class="text-xs text-sec mt-1">1M+ patient phone calls/mo across Rothschild Hospital & 15k MDs (Norrsken, Heal, Speedinvest).</p></div>
-          <div class="map-card p-4 rounded-xl theme-card" data-cat="ops"><div class="flex justify-between text-[10px] font-mono text-acc uppercase"><span>Hospital Ops</span><span>€1.2M Seed</span></div><div class="font-bold mt-1">OTEO Care</div><p class="text-xs text-sec mt-1">HTNM hospital-hotel software backed by 50 Partners Santé & makesense.</p></div>
-          <div class="map-card p-4 rounded-xl theme-card" data-cat="diag"><div class="flex justify-between text-[10px] font-mono text-teal-400 uppercase"><span>Surgical AI</span><span>50 Partners</span></div><div class="font-bold mt-1">Surge (PreCyte)</div><p class="text-xs text-sec mt-1">Immune profiling predicting post-operative surgical complications.</p></div>
-          <div class="map-card p-4 rounded-xl theme-card" data-cat="diag"><div class="flex justify-between text-[10px] font-mono text-teal-400 uppercase"><span>Home Molecular DX</span><span>€5M · FDA</span></div><div class="font-bold mt-1">En Carta Diagnostics</div><p class="text-xs text-sec mt-1">30-min synthetic biology home PCR tests; FDA Breakthrough & 50 Partners backed.</p></div>
-          <div class="map-card p-4 rounded-xl theme-card" data-cat="diag"><div class="flex justify-between text-[10px] font-mono text-teal-400 uppercase"><span>Dermatology AI</span><span>CE IIb</span></div><div class="font-bold mt-1">Huvy</div><p class="text-xs text-sec mt-1">Melanoma risk-triage AI in pharmacies (14k+ patients, 96% sensitivity).</p></div>
-          <div class="map-card p-4 rounded-xl theme-card" data-cat="diag"><div class="flex justify-between text-[10px] font-mono text-teal-400 uppercase"><span>Neuro Digital Twin</span><span>$5.5M Early</span></div><div class="font-bold mt-1">GeodAIsics</div><p class="text-xs text-sec mt-1">BrainGML-AD 3D MRI screening deployed with Vidi radiology network.</p></div>
-          <div class="map-card p-4 rounded-xl theme-card" data-cat="diag"><div class="flex justify-between text-[10px] font-mono text-teal-400 uppercase"><span>Antivirals Bio</span><span>€500k Pre-Seed</span></div><div class="font-bold mt-1">Astremiha Therapeutics</div><p class="text-xs text-sec mt-1">Inserm / Cochin spinout developing host-directed broad-spectrum antivirals.</p></div>
-          <div class="map-card p-4 rounded-xl theme-card" data-cat="prev"><div class="flex justify-between text-[10px] font-mono text-cyan-400 uppercase"><span>GLP-1 Companion</span><span>€2M Seed</span></div><div class="font-bold mt-1">Annette</div><p class="text-xs text-sec mt-1">Hexa-born medical & nutritional GLP-1 care platform (Ring, Redstone, AFI).</p></div>
-          <div class="map-card p-4 rounded-xl theme-card" data-cat="prev"><div class="flex justify-between text-[10px] font-mono text-cyan-400 uppercase"><span>Biomarkers</span><span>Seed</span></div><div class="font-bold mt-1">Lucis</div><p class="text-xs text-sec mt-1">110+ preventive blood biomarkers reviewed by AI and physicians.</p></div>
-          <div class="map-card p-4 rounded-xl theme-card" data-cat="reimb"><div class="flex justify-between text-[10px] font-mono text-purple-400 uppercase"><span>Telerehab</span><span>Stat. Reimb.</span></div><div class="font-bold mt-1">Ensweet</div><p class="text-xs text-sec mt-1">Graduated from Article 51 pilots into statutory Assurance Maladie coverage (Feb 2026).</p></div>
-          <div class="map-card p-4 rounded-xl theme-card" data-cat="reimb"><div class="flex justify-between text-[10px] font-mono text-purple-400 uppercase"><span>Wound AI</span><span>CE IIa · Elaia</span></div><div class="font-bold mt-1">Pixacare</div><p class="text-xs text-sec mt-1">WoundTrack II deployed across 70+ hospitals; backed by Elaia, Bpifrance & 50 Partners.</p></div>
-        </div>
+        <div id="market-map-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
       </div>
     </section>
 
-    <!-- ================================================================
-         PAGE 6: SOURCING EXERCISE (3 EARLY / PRE-SEED STARTUPS)
-         ================================================================ -->
-    <section id="page-sourcing" class="page-view space-y-8">
-      <div class="border-b pb-5 space-y-2" style="border-color: var(--border-color);">
-        <span class="font-mono text-xs text-acc uppercase tracking-widest">Sourcing Exercise · Pre-Seed & Early Stage</span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">3 Under-Radar Startups & Why Specific Funds Should Invest Today</h1>
+    <!-- ==================== PAGE 6: SOURCING ==================== -->
+    <section id="page-sourcing" class="page-view space-y-6">
+      <div class="border-b pb-6 space-y-2 hairline">
+        <div class="eyebrow">D e a l &nbsp; F l o w &nbsp; E x e r c i s e</div>
+        <h1 class="text-4xl font-semibold tracking-[-0.03em]">Three Pre-Seed &amp; Early <span class="font-serif-editorial italic font-normal">Convictions</span></h1>
       </div>
-
-      <div class="space-y-6">
-        <!-- Target 1: Astremiha -->
-        <div class="p-6 sm:p-8 rounded-2xl theme-card grid lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-8 space-y-3">
-            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
-              <span class="px-2.5 py-0.5 rounded bg-acc-soft text-acc font-bold">Startup #1 · €500k Pre-Seed</span>
-              <span class="text-mut">Paris Biotech Santé (Inserm Spinout)</span>
-            </div>
-            <h2 class="text-2xl font-bold">Astremiha Therapeutics</h2>
-            <p class="text-sm text-sec leading-relaxed">
-              <strong>What They Build:</strong> Built on 15 years of Inserm academic research (Mireille Laforge, Pierre Gressens) and 3 patents, Astremiha develops host-directed, broad-spectrum antiviral small molecules designed to block viral replication and penetrate deep tissue reservoirs—targeting HIV persistence and viral persistence drivers in Long COVID.
-            </p>
-            <p class="text-sm text-sec leading-relaxed">
-              <strong>Traction & Why Now:</strong> Raised just €500k in initial pre-seed angel + Bpifrance funding. Host-directed antivirals avoid the mutation-resistance wall of classic direct-acting antivirals while tackling post-acute viral syndromes with zero approved therapies.
-            </p>
-          </div>
-          <div class="lg:col-span-4 p-5 rounded-xl theme-subtle space-y-3 flex flex-col justify-between">
-            <div>
-              <div class="text-[11px] font-mono text-acc uppercase">Target Fund Fit</div>
-              <div class="text-lg font-extrabold mt-1">Kurma Partners / Sofinnova Partners</div>
-              <p class="text-xs text-sec mt-2 leading-relaxed">
-                <strong>Why Invest Today:</strong> Classic Paris Biotech Santé academic gem prior to institutional Seed pricing. Entering at Seed gives Kurma/Sofinnova IP-creation governance and syndication leverage before Phase I/IIa milestones re-rate valuation 4–5x.
-              </p>
-            </div>
-            <div class="text-[11px] font-mono text-mut border-t pt-3" style="border-color: var(--border-color);">
-              Diligence Q1: Confirm PK/PD CNS reservoir penetration & IND-enabling tox budget.
-            </div>
-          </div>
-        </div>
-
-        <!-- Target 2: Huvy -->
-        <div class="p-6 sm:p-8 rounded-2xl theme-card grid lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-8 space-y-3">
-            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
-              <span class="px-2.5 py-0.5 rounded bg-teal-500/15 text-teal-400 font-bold">Startup #2 · Pre-Institutional Scale-Up</span>
-              <span class="text-mut">La Rochelle · Télécom SudParis Founders</span>
-            </div>
-            <h2 class="text-2xl font-bold">Huvy (huvy.fr)</h2>
-            <p class="text-sm text-sec leading-relaxed">
-              <strong>What They Build:</strong> Europe's first CE Class IIb certified medical device AI for melanoma and skin-lesion risk triage, built specifically to deploy inside community pharmacies and primary-care clinics.
-            </p>
-            <p class="text-sm text-sec leading-relaxed">
-              <strong>Traction & Why Now:</strong> Screened <strong>14,000+ patients</strong> across 30+ PharmaVie pharmacies and 300+ healthcare professionals, backed by 5 clinical studies with CHU de Nantes (<strong>96% sensitivity, 72% specificity</strong>) and winner of the PharmagoraPlus 2026 Innovation Award—all before taking large institutional Series A capital.
-            </p>
-          </div>
-          <div class="lg:col-span-4 p-5 rounded-xl theme-subtle space-y-3 flex flex-col justify-between">
-            <div>
-              <div class="text-[11px] font-mono text-teal-400 uppercase">Target Fund Fit</div>
-              <div class="text-lg font-extrabold mt-1">Karista / Elaia</div>
-              <p class="text-xs text-sec mt-2 leading-relaxed">
-                <strong>Why Invest Today:</strong> Huvy has already cleared Europe's hardest bottleneck (MDR Class IIb certification + real pharmacy revenue) without mega-dilution. Institutional capital today accelerates European pharmacy-chain rollouts into Germany/UK.
-              </p>
-            </div>
-            <div class="text-[11px] font-mono text-mut border-t pt-3" style="border-color: var(--border-color);">
-              Diligence Q1: Audit pharmacy monthly active scan retention & dermatologist referral conversion.
-            </div>
-          </div>
-        </div>
-
-        <!-- Target 3: OTEO Care -->
-        <div class="p-6 sm:p-8 rounded-2xl theme-card grid lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-8 space-y-3">
-            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
-              <span class="px-2.5 py-0.5 rounded bg-cyan-500/15 text-cyan-400 font-bold">Startup #3 · €1.2M Early Seed</span>
-              <span class="text-mut">Annecy, France (Sept 2026)</span>
-            </div>
-            <h2 class="text-2xl font-bold">OTEO Care</h2>
-            <p class="text-sm text-sec leading-relaxed">
-              <strong>What They Build:</strong> B2B hospital capacity software orchestrating <em>Hébergement Temporaire Non Médicalisé (HTNM)</em>—shifting stable pre/post-op patients out of €500–€5,000/night acute hospital beds into ~€80/night partner hotels.
-            </p>
-            <p class="text-sm text-sec leading-relaxed">
-              <strong>Traction & Why Now:</strong> Raised an initial €1.2M Seed (Sept 2026) led by makesense seed II and 50 Partners Santé, capturing France's statutory Assurance Maladie HTNM reimbursement framework with zero MDR regulatory drag.
-            </p>
-          </div>
-          <div class="lg:col-span-4 p-5 rounded-xl theme-subtle space-y-3 flex flex-col justify-between">
-            <div>
-              <div class="text-[11px] font-mono text-cyan-400 uppercase">Target Fund Fit</div>
-              <div class="text-lg font-extrabold mt-1">Heal Capital / Speedinvest Health</div>
-              <p class="text-xs text-sec mt-2 leading-relaxed">
-                <strong>Why Track / Co-Lead Series A:</strong> Once OTEO proves repeatable surgical-throughput ROI across French private clinics and CHUs, pan-European hospital capacity funds (Heal Capital in DACH, Speedinvest across Europe) can scale this exact bed-arbitrage playbook internationally.
-              </p>
-            </div>
-            <div class="text-[11px] font-mono text-mut border-t pt-3" style="border-color: var(--border-color);">
-              Diligence Q1: Separate software SaaS net margin from gross hotel-booking pass-through.
-            </div>
-          </div>
-        </div>
-      </div>
+      <div id="sourcing-list"></div>
     </section>
 
-    <!-- ================================================================
-         PAGE 7: GRAB A COFFEE / CONTACT ME
-         ================================================================ -->
-    <section id="page-coffee" class="page-view space-y-8">
-      <div class="border-b pb-5 space-y-2" style="border-color: var(--border-color);">
-        <span class="font-mono text-xs text-acc uppercase tracking-widest">Let's Connect</span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Grab a Coffee or Schedule a Quick Call</h1>
-        <p class="text-sm text-sec">Always happy to meet VCs, founders, and researchers in Paris (Station F / 8e / Sentier) or jump on a 20-minute video call.</p>
+    <!-- ==================== PAGE 7: GRAB A COFFEE ==================== -->
+    <section id="page-coffee" class="page-view space-y-10">
+      <div class="border-b pb-6 space-y-2 hairline">
+        <div class="eyebrow">C o n n e c t &nbsp; / &nbsp; P a r i s &nbsp; &amp; &nbsp; E u r o p e</div>
+        <h1 class="text-4xl font-semibold tracking-[-0.03em]">Grab a <span class="font-serif-editorial italic font-normal">Coffee</span> or Video Call</h1>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-8 items-start">
-        <!-- Left: Interactive Coffee Scheduler -->
-        <div class="lg:col-span-7 p-6 sm:p-8 rounded-2xl theme-card space-y-6">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <form onsubmit="submitCoffeeForm(event)" class="lg:col-span-7 p-6 sm:p-8 surface space-y-6">
           <div class="space-y-2">
-            <label class="text-xs font-mono text-acc uppercase">1. Preferred Format</label>
+            <label class="eyebrow">01 · Format</label>
             <div class="grid grid-cols-2 gap-3">
-              <button type="button" onclick="selectCoffeeOption('format', '☕ In-Person Coffee in Paris (15–20 min)', this)" class="coffee-format px-4 py-3 rounded-xl border border-emerald-500 bg-acc-soft text-xs font-bold text-left transition">
-                ☕ Coffee in Paris<span class="block text-[11px] font-normal text-sec mt-0.5">Station F, Sentier, or 8e</span>
-              </button>
-              <button type="button" onclick="selectCoffeeOption('format', '💻 20-Min Video Call (Meet / Zoom)', this)" class="coffee-format px-4 py-3 rounded-xl theme-subtle text-xs font-bold text-left transition">
-                💻 Video Call<span class="block text-[11px] font-normal text-sec mt-0.5">Quick 20-min intro</span>
-              </button>
+              <button type="button" onclick="selectCoffeeOption('format', '☕ In-Person Coffee in Paris (15–20 min)', this)" class="coffee-format px-4 py-3 border border-emerald-600 bg-acc-soft text-xs font-semibold text-left transition">☕ Coffee in Paris<span class="block text-[11px] font-normal text-sec mt-0.5">Station F, Sentier, or 8e</span></button>
+              <button type="button" onclick="selectCoffeeOption('format', '💻 20-Min Video Call (Meet / Zoom)', this)" class="coffee-format px-4 py-3 subtle text-xs font-semibold text-left transition">💻 Video Call<span class="block text-[11px] font-normal text-sec mt-0.5">Quick 20-min intro</span></button>
             </div>
           </div>
 
           <div class="space-y-2">
-            <label class="text-xs font-mono text-acc uppercase">2. Topic</label>
+            <label class="eyebrow">02 · Topic</label>
             <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="selectCoffeeOption('topic', 'Healthcare VC Analyst Role / Internship', this)" class="coffee-topic px-3.5 py-2 rounded-lg border border-emerald-500 bg-acc-soft text-xs font-semibold">VC Analyst Role</button>
-              <button type="button" onclick="selectCoffeeOption('topic', 'Discussing a HealthTech Memo or Deal', this)" class="coffee-topic px-3.5 py-2 rounded-lg theme-subtle text-xs font-semibold text-sec">Memo / Deal Flow</button>
-              <button type="button" onclick="selectCoffeeOption('topic', 'Founder / Research Collaboration', this)" class="coffee-topic px-3.5 py-2 rounded-lg theme-subtle text-xs font-semibold text-sec">Founder / Research</button>
+              <button type="button" onclick="selectCoffeeOption('topic', 'Healthcare VC Analyst Role / Internship', this)" class="coffee-topic px-3.5 py-2 border border-emerald-600 bg-acc-soft text-xs font-semibold">VC Analyst Role</button>
+              <button type="button" onclick="selectCoffeeOption('topic', 'Discussing a HealthTech Memo or Deal', this)" class="coffee-topic px-3.5 py-2 subtle text-xs font-semibold text-sec">Memo / Deal Flow</button>
+              <button type="button" onclick="selectCoffeeOption('topic', 'Founder / Research Collaboration', this)" class="coffee-topic px-3.5 py-2 subtle text-xs font-semibold text-sec">Founder / Research</button>
             </div>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="text-xs font-mono text-mut block mb-1.5">Your Name & Firm / Startup</label>
-              <input type="text" id="c-name" placeholder="e.g. Camille @ Elaia" class="w-full px-3.5 py-2.5 rounded-xl theme-subtle text-xs focus:outline-none focus:border-emerald-400">
-            </div>
-            <div>
-              <label class="text-xs font-mono text-mut block mb-1.5">Preferred Time Window</label>
-              <select id="c-time" class="w-full px-3.5 py-2.5 rounded-xl theme-subtle text-xs focus:outline-none focus:border-emerald-400">
-                <option>Morning Coffee (8:30 – 10:30 CET)</option>
-                <option>Midday / Lunch Window (12:30 – 14:30 CET)</option>
-                <option>Late Afternoon (16:30 – 18:30 CET)</option>
-              </select>
-            </div>
+            <div><label class="eyebrow block mb-1.5">Name &amp; Fund *</label><input required type="text" id="c-name" placeholder="Camille @ Elaia" class="w-full px-3.5 py-2.5 subtle text-xs focus:outline-none"></div>
+            <div><label class="eyebrow block mb-1.5">Email *</label><input required type="email" id="c-email" placeholder="camille@fund.com" class="w-full px-3.5 py-2.5 subtle text-xs focus:outline-none"></div>
           </div>
 
-          <div>
-            <label class="text-xs font-mono text-mut block mb-1.5">Optional Note</label>
-            <textarea id="c-note" rows="3" placeholder="Any context or specific memo/startup you'd like to discuss..." class="w-full px-3.5 py-2.5 rounded-xl theme-subtle text-xs focus:outline-none focus:border-emerald-400"></textarea>
-          </div>
+          <div><label class="eyebrow block mb-1.5">Preferred Window</label><select id="c-time" class="w-full px-3.5 py-2.5 subtle text-xs focus:outline-none"><option>Morning Coffee (8:30 – 10:30 CET)</option><option>Lunch Window (12:30 – 14:30 CET)</option><option>Late Afternoon (16:30 – 18:30 CET)</option></select></div>
+          <div><label class="eyebrow block mb-1.5">Note</label><textarea id="c-note" rows="3" placeholder="Any memo or startup you'd like to discuss..." class="w-full px-3.5 py-2.5 subtle text-xs focus:outline-none"></textarea></div>
 
-          <div class="flex flex-wrap gap-3 pt-1">
-            <button onclick="sendCoffeeEmail()" class="px-6 py-3 rounded-xl bg-emerald-500 text-black font-bold text-sm hover:bg-emerald-400 transition">
-              ✉️ Open Email Invite
-            </button>
-            <button onclick="copyCoffeeDM()" class="px-5 py-3 rounded-xl theme-subtle text-xs font-mono hover:border-emerald-400 transition">
-              📋 Copy Ready-to-Send LinkedIn Message
-            </button>
-          </div>
-        </div>
+          <div id="coffee-success" class="hidden p-3.5 bg-acc-soft border border-emerald-600/30 text-xs text-acc font-semibold">✓ Request sent! I will reply within a few hours.</div>
 
-        <!-- Right: Direct Contact Channels + FR Pitch -->
+          <div class="flex flex-wrap gap-3">
+            <button id="coffee-submit-btn" type="submit" class="px-6 py-3 btn-primary text-xs font-semibold">Send Coffee Request →</button>
+            <button type="button" onclick="copyCoffeeDM()" class="px-5 py-3 subtle text-xs font-mono">Copy LinkedIn DM</button>
+          </div>
+        </form>
+
         <div class="lg:col-span-5 space-y-5">
-          <div class="p-6 rounded-2xl theme-card space-y-4">
-            <h3 class="text-lg font-bold">Direct Channels</h3>
-            <div class="space-y-3 text-sm">
-              <a href="https://www.linkedin.com/in/legrandjacques-ruben/" target="_blank" class="flex items-center justify-between p-3.5 rounded-xl theme-subtle hover:border-emerald-400 transition">
-                <div>
-                  <div class="font-bold text-xs">LinkedIn</div>
-                  <div class="text-xs text-sec font-mono">/in/legrandjacques-ruben</div>
-                </div>
-                <span class="text-acc font-bold text-xs">Connect ↗</span>
-              </a>
-
-              <div onclick="copyEmail()" class="cursor-pointer flex items-center justify-between p-3.5 rounded-xl theme-subtle hover:border-emerald-400 transition">
-                <div>
-                  <div class="font-bold text-xs">Direct Email</div>
-                  <div class="text-xs text-sec font-mono">legrandjacques.ruben@gmail.com</div>
-                </div>
-                <span class="text-acc font-bold text-xs">Copy 📋</span>
-              </div>
-
-              <div class="p-3.5 rounded-xl theme-subtle">
-                <div class="font-bold text-xs">Base</div>
-                <div class="text-xs text-sec mt-0.5">Paris, France · Open across Europe (London, Berlin, Zurich)</div>
-              </div>
-            </div>
+          <div class="p-6 surface space-y-3">
+            <div class="eyebrow">Direct Channels</div>
+            <a href="https://www.linkedin.com/in/legrandjacques-ruben/" target="_blank" class="flex justify-between items-center p-3.5 subtle hover:opacity-80 text-xs"><span class="font-semibold">LinkedIn</span><span class="font-mono text-acc">/in/legrandjacques-ruben ↗</span></a>
+            <div onclick="copyEmail()" class="cursor-pointer flex justify-between items-center p-3.5 subtle hover:opacity-80 text-xs"><span class="font-semibold">Direct Email</span><span class="font-mono text-acc">Copy Address 📋</span></div>
           </div>
-
-          <div class="p-6 rounded-2xl theme-card space-y-3">
-            <div class="text-xs font-mono text-acc uppercase">🇫🇷 Version Française (Pour Fonds Parisiens)</div>
-            <p class="text-xs text-sec leading-relaxed">
-              « Double cursus ingénieur biomédical & e-santé (ISEP × Université Paris Cité / Arts et Métiers), ex-membre du bureau de Junior ISEP (245 k€ de CA) et vente B2B à Station F (Vigie AI). Disponible autour d'un café à Paris pour échanger sur l'amorçage HealthTech, l'accès au remboursement et vos prochains deals. »
-            </p>
+          <div class="p-6 surface space-y-2.5">
+            <div class="eyebrow">🇫🇷 Version Française</div>
+            <p class="text-xs text-sec leading-relaxed">« Double cursus ingénieur biomédical &amp; e-santé (ISEP × Paris Cité / Arts et Métiers), ex-bureau de Junior ISEP (245 k€ CA) et vente B2B à Station F (Vigie AI). Disponible autour d'un café à Paris pour échanger sur l'amorçage HealthTech et vos prochains deals. »</p>
           </div>
         </div>
       </div>
@@ -1101,247 +519,389 @@
 
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="border-t py-6 mt-12 text-xs text-mut" style="border-color: var(--border-color);">
-    <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <span>© 2026 Ruben Legrandjacques · Built for Healthcare & Digital Health VC.</span>
-      <div class="flex gap-4 font-mono">
-        <button onclick="navigateTo('cv')" class="hover:text-emerald-400">CV</button>
-        <button onclick="navigateTo('memos')" class="hover:text-emerald-400">IC Memos</button>
-        <button onclick="navigateTo('coffee')" class="hover:text-emerald-400">Grab a Coffee</button>
-        <a href="https://www.linkedin.com/in/legrandjacques-ruben/" target="_blank" class="hover:text-emerald-400">LinkedIn ↗</a>
+  <!-- NanoCorp-Style Footer -->
+  <footer class="border-t hairline py-7 mt-16 text-xs text-mut">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-mono">© 2026 RUBEN LEGRANDJACQUES · PARIS</div>
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-2 font-mono text-[11px] subtle px-2.5 py-1">
+          <button onclick="setTheme('system')" data-theme-opt="system" class="theme-opt px-1.5">System</button>
+          <span>·</span>
+          <button onclick="setTheme('light')" data-theme-opt="light" class="theme-opt px-1.5">Light</button>
+          <span>·</span>
+          <button onclick="setTheme('dark')" data-theme-opt="dark" class="theme-opt px-1.5">Dark</button>
+        </div>
+        <a href="https://www.linkedin.com/in/legrandjacques-ruben/" target="_blank" class="font-mono hover:opacity-70">LinkedIn ↗</a>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== JAVASCRIPT ROUTER & INTERACTIONS ==================== -->
   <script>
-    // 1. Multi-Page Hash Router
-    const validPages = ['home', 'beliefs', 'cv', 'memos', 'blog', 'sourcing', 'coffee'];
-
-    function navigateTo(pageId, pushHash = true) {
-      if (!validPages.includes(pageId)) pageId = 'home';
-
-      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
-      document.getElementById('page-' + pageId).classList.add('active');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.dataset.nav === pageId) {
-          btn.classList.add('bg-acc-soft', 'text-acc');
-          btn.classList.remove('text-sec');
-        } else {
-          btn.classList.remove('bg-acc-soft', 'text-acc');
-          btn.classList.add('text-sec');
+    const PORTFOLIO_DATA = {
+      emailEncoded: "bGVncmFuZGphY3F1ZXMucnViZW5AZ21haWwuY29t",
+      get email() { return atob(this.emailEncoded); },
+      memos: {
+        annette: {
+          id: "annette", tabLabel: "01 / Annette · GLP-1", tag: "Metabolic Care & GLP-1 Infrastructure",
+          verdict: "Strong Seed Watch · Proceed to Diligence",
+          title: "Annette (annette.care) — Europe's Clinical Wrapper Around GLP-1 Therapies",
+          meta: [
+            { label: "HQ", val: "Paris (Hexa HX24)" }, { label: "Round", val: "€2M Seed (Dec 2025)" },
+            { label: "Investors", val: "Ring, Redstone, AFI, Clover" }, { label: "Analyst", val: "Ruben Legrandjacques" }
+          ],
+          sections: [
+            { heading: "01. Executive Summary & The \"Why Now\"", body: `<p>Annette is a Paris-based digital care platform delivering structured medical, nutritional, and behavioral follow-up for patients undergoing GLP-1 obesity treatment (Wegovy, Mounjaro). Incubated inside Hexa's HX24 cohort alongside CPTO Gwen Le Calvez and CEO FX Trancart (co-founder of Artsper), Annette targets Europe's fastest-growing chronic-care inflection point.</p><p class="mt-3">Why now? Real-world evidence shows <strong>84.4% of non-diabetic patients discontinue GLP-1 therapy within 24 months</strong>, resulting in rebound weight regain and muscle-mass loss. At launch, Annette reached <strong>1,000+ active patients with 90% 3-month retention and a +70 NPS</strong>.</p>` },
+            { heading: "02. The Problem", body: `<p>Obesity affects ~18% of French adults (~10M people, with 48.8% overweight or obese per the 2024 OFÉO study). Primary care physicians lack 45 minutes per consultation to manage titration GI side effects, protein intake, resistance-training adherence, and behavioral coaching. Without structured follow-up, patients quit early or regain weight immediately post-cessation.</p>` },
+            { heading: "03. Science, Technology & Product Moat", body: `<ul class="list-disc pl-5 space-y-2"><li><strong>Multimodal Telemetry:</strong> Tracks physiological trajectories alongside subjective satiety, fatigue, and GI side-effect curves.</li><li><strong>Asynchronous Care Routing:</strong> Coordinates obesity-trained MDs, dietitians, and coaches inside one triage dashboard—maximizing patient-to-clinician leverage.</li><li><strong>European RWD Moat:</strong> Longitudinal adherence and titration tolerance data creates a proprietary European dataset valuable to pharma partners.</li></ul>` },
+            { heading: "04. Regulatory & Reimbursement Path", body: `<p>On <strong>June 15, 2026</strong>, France approved statutory Wegovy/Mounjaro reimbursement strictly for patients with <strong>BMI ≥ 40 (or ≥ 35 with comorbidities)</strong> initiated inside specialized CSO/CHU centers. Most patients remain out-of-pocket—validating Annette's Phase 1 non-prescribing private model (compliant under French anti-Rx-ad rules and HDS hosting) before Phase 2 expansion into <em>mutuelles</em> and pharma Patient Support Programs (PSPs).</p>` }
+          ],
+          market: [
+            { label: "TAM · EU5 Obesity", val: "€18B+ / yr", desc: "~45M obese adults across FR, DE, UK, IT, ES × ~€400/yr digital care benchmark." },
+            { label: "SAM · France GLP-1", val: "~€450M / yr", desc: "~750k–1M active French GLP-1 patients by 2028 × €50/mo ACV (€600/yr)." },
+            { label: "SOM · 3–4 Yr Target", val: "€15M–€20M ARR", desc: "3.5%–4.5% of French SAM (~25k–33k active patients via DTC + PSP/mutuelles)." }
+          ],
+          comps: [
+            { name: "Oviva", geo: "CH / DE / UK", model: "DiGA / NHS", diff: "Late-stage incumbent focused on broad payer diabetes/obesity; slower UX velocity." },
+            { name: "Yazen", geo: "Nordics / EU", model: "Sub + Rx", diff: "Strong Nordic base; lacks local French physician-network density." },
+            { name: "Holi", geo: "Poland (€3M)", model: "Hybrid Clinic", diff: "Proves fragmented country-by-country clinical compliance moats across Europe." },
+            { name: "Annette", geo: "France", model: "Companion", diff: "Built natively for French ethics/HDS rules; 90% 3-month retention.", highlight: true }
+          ],
+          verdictItems: [
+            "<strong>Gross Margin Compression Risk:</strong> Human dietitian labor compresses SaaS multiples unless AI triage drives clinician-to-patient ratios above 150:1.",
+            "<strong>Post-Medication Churn:</strong> If €200–€300/mo out-of-pocket drug costs trigger discontinuation, Annette must convert users into a lower-cost maintenance tier.",
+            "<strong>Diligence Questions:</strong> (1) What is month-12 retention post-weight-plateau? (2) Share of revenue spent on clinical labor vs. software? (3) Active PSP pipeline with Novo Nordisk / Eli Lilly France?"
+          ]
+        },
+        encarta: {
+          id: "encarta", tabLabel: "02 / En Carta · TechBio", tag: "Translational TechBio & Molecular Diagnostics",
+          verdict: "High-Conviction Translational Asset",
+          title: "En Carta Diagnostics — Decentralizing PCR-Grade Diagnostics via Synthetic Biology",
+          meta: [
+            { label: "HQ", val: "Paris Biotech Santé (Cochin)" }, { label: "Round", val: "€5M Financing (July 2026)" },
+            { label: "Backers", val: "Blue Forest, Ring, 50 Partners" }, { label: "Analyst", val: "Ruben Legrandjacques" }
+          ],
+          sections: [
+            { heading: "01. Executive Summary & The \"Why Now\"", body: `<p>En Carta Diagnostics solves one of translational science's hardest challenges: bringing central-lab PCR accuracy into 30-minute point-of-need and home tests using programmable synthetic biology. Founded in 2022 by Margot Karlikow (PhD, CTO) and Guillaume Horréard (CEO) from DARPA-funded research (Alex Green & Keith Pardee) and incubated at ESPCI PC'UP & 50 Partners Santé, En Carta closed <strong>€5M in July 2026</strong> (€3M equity + €2M Bpifrance) after winning <strong>FDA Breakthrough Device Designation (Jan 2026)</strong> and a <strong>€13M commercial deal with AAZ-LMB (May 2026)</strong>.</p>` },
+            { heading: "02. The Problem", body: `<p>Infectious diagnostics remain trapped in a binary tradeoff: rapid lateral-flow antigen strips lack sensitivity, while lab PCR requires cold-chains and multi-day turnaround. In acute Lyme disease (<em>Borrelia</em>), standard antibody serology misses up to 50% of early infections because antibodies take weeks to appear—delaying antibiotics and risking chronic morbidity.</p>` },
+            { heading: "03. Science, Technology & Industrial Moat", body: `<ul class="list-disc pl-5 space-y-2"><li><strong>Cell-Free Freeze-Dried Synthetic Biology:</strong> Programmable RNA-sensing circuits embedded on shelf-stable matrices detect pathogen RNA directly without thermal cyclers.</li><li><strong>Fabless Manufacturing via Circum Medical:</strong> Scales hardware-light cartridges under ISO 13485 standards without burning VC equity on factories.</li><li><strong>Reprogrammable Platform:</strong> Swapping RNA sensor targets rapidly unlocks respiratory and STI panels post-clearance.</li></ul>` },
+            { heading: "04. Regulatory & Commercialization Path", body: `<p>To bypass European IVDR notified-body bottlenecks, En Carta executed a smart dual-track strategy: securing <strong>FDA Breakthrough Device Designation</strong> (Jan 2026) alongside US (Boston) & EU (Poland) trials, while signing a <strong>€13M partnership with AAZ-LMB</strong> (French pharmacy self-test pioneer) to pre-wire European distribution for millions of rapid molecular STI tests.</p>` }
+          ],
+          market: [
+            { label: "TAM · POC Molecular DX", val: "$12B+ / yr", desc: "Global point-of-care molecular infectious disease testing (STI, tick-borne, respiratory)." },
+            { label: "SAM · US+EU Lyme & STI", val: "~€1.4B / yr", desc: "~35M annual Lyme & STI molecular screenings across US/EU5 × €40 avg ASP." },
+            { label: "SOM · Contracted Ramp", val: "€25M–€40M Rev", desc: "Anchored by €13M AAZ-LMB STI contract + US Lyme rollout post-FDA clearance." }
+          ],
+          comps: [
+            { name: "Cepheid / BioMérieux", geo: "Global", model: "Benchtop PCR", diff: "$20k+ capital equipment; restricted to hospital/central labs." },
+            { name: "Visby Medical", geo: "US", model: "Single-use PCR", diff: "Higher BOM/COGS; US clinic focus without European pharmacy partner like AAZ." },
+            { name: "En Carta Diagnostics", geo: "FR / US", model: "Cell-free SynBio", diff: "Low-cost freeze-dried cartridges, FDA Breakthrough, €13M AAZ distribution.", highlight: true }
+          ],
+          verdictItems: [
+            "<strong>COGS at Volume Risk:</strong> Freeze-dried synthetic enzyme reagents must compress below €6/unit via Circum Medical to protect pharmacy retail margins.",
+            "<strong>Clinical Sensitivity Thresholds:</strong> Lyme spirochetes circulate at ultra-low blood copy numbers—Boston/Poland trial readout is the primary value catalyst."
+          ]
+        },
+        oteo: {
+          id: "oteo", tabLabel: "03 / OTEO Care · Hospital Ops", tag: "Hospital Capacity & HTNM Reimbursement",
+          verdict: "High-ROI Infrastructure Play",
+          title: "OTEO Care — Unlocking Surgical Bed Capacity via Hospital-to-Hotel Software",
+          meta: [
+            { label: "HQ", val: "Annecy, France" }, { label: "Round", val: "€1.2M Seed (Sept 2026)" },
+            { label: "Backers", val: "makesense, 50 Partners Santé" }, { label: "Analyst", val: "Ruben Legrandjacques" }
+          ],
+          sections: [
+            { heading: "01. Executive Summary & The \"Why Now\"", body: `<p>Founded by Léa Jakubowicz and Elsa Kiefer, OTEO Care digitizes France's <em>Hébergement Temporaire Non Médicalisé (HTNM)</em>—shifting stable pre- and post-op patients out of €500–€5,000/night acute hospital beds into ~€80/night partner hotels. Backed by makesense seed II and <strong>50 Partners Santé</strong> (€1.2M Seed, Sept 2026), OTEO frees surgical throughput without hardware or MDR clinical trials.</p>` },
+            { heading: "02. The Problem", body: `<p>CHUs and private clinics cancel high-margin surgeries daily because recovery beds are occupied by medically stable patients awaiting morning procedures or minor follow-ups. Ward nurses manually phone hotels and track eligibility on spreadsheets—leaving statutory HTNM budgets severely underutilized.</p>` },
+            { heading: "03. Product & Operational Moat", body: `<ul class="list-disc pl-5 space-y-2"><li><strong>Automated Eligibility Triage:</strong> Verifies clinical/geographic HTNM eligibility inside hospital workflows in &lt;2 minutes.</li><li><strong>Hotel Inventory & Assurance Maladie Billing:</strong> Aggregates compliant local hotel rooms and automates statutory billing documentation.</li><li><strong>Zero Physician Friction:</strong> Removes administrative burden from nursing coordinators rather than adding charting clicks.</li></ul>` },
+            { heading: "04. Regulatory & Reimbursement Path", body: `<p>As administrative accommodation software, OTEO carries <strong>zero MDR Class IIa/IIb risk</strong> (requiring only strict HDS/GDPR compliance) while plugging directly into France's statutory Assurance Maladie HTNM reimbursement tariffs.</p>` }
+          ],
+          market: [
+            { label: "TAM · FR Bed Nights", val: "~€320M / yr", desc: "~4M eligible ambulatory/pre-post-op nights/yr × €80 HTNM tariff." },
+            { label: "SAM · Private + CHUs", val: "~€60M / yr", desc: "High-volume surgical networks (AP-HP, Ramsay, Elsan) via SaaS + take-rate." },
+            { label: "SOM · 3–4 Yr Target", val: "€6M–€10M ARR", desc: "10%–15% penetration across major French & Benelux surgical hospital groups." }
+          ],
+          comps: [
+            { name: "Manual Hospital Desk", geo: "France", model: "Phone + Excel", diff: "Slow, unscalable, wastes 30–45 min of nursing time per booking." },
+            { name: "OTEO Care", geo: "France", model: "HTNM SaaS Platform", diff: "End-to-end eligibility, hotel network, and automated Assurance Maladie billing.", highlight: true }
+          ],
+          verdictItems: [
+            "<strong>Public Procurement Drag:</strong> Public CHU tenders take 9–15 months; prioritizing private clinic groups (Ramsay, Elsan) compresses sales cycles.",
+            "<strong>Revenue Quality:</strong> Ensure pricing captures recurring SaaS workflow fees rather than low-margin hospitality pass-through."
+          ]
         }
-      });
-
-      if (pushHash) window.location.hash = pageId;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function initRoute() {
-      const hash = window.location.hash.replace('#', '');
-      navigateTo(validPages.includes(hash) ? hash : 'home', false);
-    }
-    window.addEventListener('hashchange', initRoute);
-    initRoute();
-
-    function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
-
-    // 2. Theme Switcher
-    function toggleTheme() {
-      const html = document.documentElement;
-      const btn = document.getElementById('theme-btn');
-      if (html.getAttribute('data-theme') === 'dark') {
-        html.setAttribute('data-theme', 'light');
-        btn.textContent = '🌙';
-      } else {
-        html.setAttribute('data-theme', 'dark');
-        btn.textContent = '☀️';
-      }
-    }
-
-    // 3. Toast & Email Copy
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      t.classList.remove('hidden');
-      t.classList.add('flex');
-      setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2600);
-    }
-
-    function copyEmail() {
-      navigator.clipboard.writeText('legrandjacques.ruben@gmail.com');
-      showToast('Email copied to clipboard!');
-    }
-
-    // 4. Clean PDF Printing (CV & Memos)
-    let activeMemoId = 'memo-1';
-    function printElement(elementId) {
-      const container = document.getElementById('print-container');
-      container.innerHTML = document.getElementById(elementId).innerHTML;
-      window.print();
-    }
-    function printActiveMemo() {
-      printElement(activeMemoId);
-    }
-
-    // 5. Memo Tab Switcher
-    function switchMemo(memoId, btn) {
-      activeMemoId = memoId;
-      document.querySelectorAll('.memo-article').forEach(m => m.classList.add('hidden'));
-      document.getElementById(memoId).classList.remove('hidden');
-
-      document.querySelectorAll('.memo-tab').forEach(b => {
-        b.classList.remove('bg-emerald-500', 'text-black');
-        b.classList.add('theme-card', 'text-sec');
-      });
-      btn.classList.remove('theme-card', 'text-sec');
-      btn.classList.add('bg-emerald-500', 'text-black');
-    }
-
-    // 6. Blog / Newsletter Reader
-    const blogPosts = {
-      1: `
-        <span class="text-xs font-mono text-acc uppercase">Hospital Software & Reimbursement · 4 min read</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold" style="color: var(--text-primary);">France's 2026 Reimbursement Inflection: Article 51, HTNM & GLP-1 Limits</h2>
-        <p>Selling digital health in Europe has historically been treated as a binary fight: either win national reimbursement or die in unpaid hospital pilots. Events in 2026 show the French market has matured into distinct, tactical revenue pathways.</p>
-        <p>First, in February 2026, Lille-based cardiac telerehabilitation startup <strong>Ensweet</strong> converted its Article 51 pilot programs (<em>Walk Hop</em> and <em>Read'hy</em>) into permanent statutory Assurance Maladie coverage—proving clinical-outcome-backed digital therapeutics can cross into common law.</p>
-        <p>Second, <strong>OTEO Care</strong> (€1.2M Seed, Sept 2026) demonstrates how administrative software can capture statutory <em>HTNM</em> hospital-hotel tariffs without waiting on MDR Class IIa clinical trials.</p>
-        <p>Finally, when France approved statutory reimbursement for injectable GLP-1s (Wegovy, Mounjaro) in June 2026, access was restricted to BMI ≥ 40 (or ≥ 35 with comorbidities) via specialized CSO/CHU centers—leaving the vast majority of patients out-of-pocket and reinforcing why platforms like <strong>Annette</strong> build private + PSP commercial resilience from Day 1.</p>
-      `,
-      2: `
-        <span class="text-xs font-mono text-teal-400 uppercase">Mega-Rounds & Healthcare AI · 4 min read</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold" style="color: var(--text-primary);">Deconstructing Vocca's $20M Series A: Why Voice Agents Beat Generic Scribes</h2>
-        <p>In October 2026, Paris-based <strong>Vocca</strong> closed a $20M Series A led by Norrsken VC alongside Heal Capital, Speedinvest, and Firstminute—scaling to 1M+ patient phone calls per month across 15,000 practitioners and Rothschild Hospital.</p>
-        <p>From an engineering perspective, why did front-desk voice infrastructure scale faster inside European hospitals than clinical scribes? Two reasons:</p>
-        <p>1. <strong>Zero Clinician Behavior Change:</strong> Physicians don't have to remember to toggle a mic or edit AI summaries—patient inbound phone lines were already overflowing.</p>
-        <p>2. <strong>Deterministic Guardrails Over Raw LLMs:</strong> Vocca isolates the conversational LLM from a deterministic specialty-specific scheduling rules engine, preventing hallucinated bookings and earning rapid IT/compliance sign-off across 300-doctor hospitals.</p>
-      `,
-      3: `
-        <span class="text-xs font-mono text-cyan-400 uppercase">FDA Approvals & EU MDR · 4 min read</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold" style="color: var(--text-primary);">FDA Breakthrough vs. EU MDR Class IIa/IIb: 2026 Regulatory Strategy</h2>
-        <p>EU MDR (2017/745) remains the steepest moat—and timeline trap—for European MedTech founders. Wound-monitoring AI startup <strong>Pixacare</strong> navigated nearly four years of regulatory validation with DNV before earning CE Class IIa clearance for <em>WoundTrack II</em> in 2026.</p>
-        <p>Smart early-stage founders hedge notified-body queues in two ways: either securing a lower-friction triage positioning inside community distribution (<strong>Huvy</strong>'s CE Class IIb dermatology triage in PharmaVie pharmacies) or pursuing parallel <strong>FDA Breakthrough Device Designation</strong> (as <strong>En Carta Diagnostics</strong> achieved in Jan 2026) to unlock fast-track US commercialization while EU IVDR dossiers process.</p>
-      `
+      },
+      dispatches: {
+        1: { num: "01", tag: "Policy & Reimbursement · 4 min read", title: "France's 2026 Reimbursement Inflection: Art. 51, HTNM & GLP-1 Limits", summary: "Ensweet's statutory Sécu win, OTEO's HTNM ramp, and June 2026 GLP-1 hospital gating.", html: `<p>Selling digital health in Europe has historically been treated as a binary fight: either win national reimbursement or die in unpaid hospital pilots. Events in 2026 show the French market has matured into distinct, tactical revenue pathways.</p><p>First, in February 2026, Lille-based cardiac telerehabilitation startup <strong>Ensweet</strong> converted its Article 51 pilot programs (<em>Walk Hop</em> and <em>Read'hy</em>) into permanent statutory Assurance Maladie coverage—proving clinical-outcome-backed digital therapeutics can cross into common law.</p><p>Second, <strong>OTEO Care</strong> (€1.2M Seed, Sept 2026) demonstrates how administrative software can capture statutory <em>HTNM</em> hospital-hotel tariffs without waiting on MDR Class IIa clinical trials.</p><p>Finally, when France approved statutory reimbursement for injectable GLP-1s (Wegovy, Mounjaro) in June 2026, access was restricted to BMI ≥ 40 (or ≥ 35 with comorbidities) via specialized CSO/CHU centers—leaving the vast majority of patients out-of-pocket and reinforcing why platforms like <strong>Annette</strong> build private + PSP commercial resilience from Day 1.</p>` },
+        2: { num: "02", tag: "Mega-Rounds & AI Architecture · 4 min read", title: "Deconstructing Vocca's $20M Series A: Why Voice Agents Beat Scribes", summary: "Deterministic scheduling guardrails unlocking 300-MD hospital deployments.", html: `<p>In October 2026, Paris-based <strong>Vocca</strong> closed a $20M Series A led by Norrsken VC alongside Heal Capital, Speedinvest, and Firstminute—scaling to 1M+ patient phone calls per month across 15,000 practitioners and Rothschild Hospital.</p><p>From an engineering perspective, why did front-desk voice infrastructure scale faster inside European hospitals than clinical scribes? Two reasons:</p><p>1. <strong>Zero Clinician Behavior Change:</strong> Physicians don't have to toggle a mic or edit AI summaries—patient inbound phone lines were already overflowing.</p><p>2. <strong>Deterministic Guardrails Over Raw LLMs:</strong> Vocca isolates the conversational LLM from a deterministic specialty-specific scheduling rules engine, preventing hallucinated bookings and earning rapid IT sign-off across 300-doctor hospitals.</p>` },
+        3: { num: "03", tag: "FDA Approvals & EU MDR · 4 min read", title: "FDA Breakthrough vs. EU MDR Class IIa/IIb: 2026 Regulatory Playbook", summary: "Lessons from Pixacare's 4-year CE climb, Huvy's triage wedge, and En Carta.", html: `<p>EU MDR (2017/745) remains the steepest moat—and timeline trap—for European MedTech founders. Wound-monitoring AI startup <strong>Pixacare</strong> navigated nearly four years of regulatory validation with DNV before earning CE Class IIa clearance for <em>WoundTrack II</em> in 2026.</p><p>Smart early-stage founders hedge notified-body queues in two ways: either securing a lower-friction triage positioning inside community distribution (<strong>Huvy</strong>'s CE Class IIb dermatology triage in PharmaVie pharmacies) or pursuing parallel <strong>FDA Breakthrough Device Designation</strong> (as <strong>En Carta Diagnostics</strong> achieved in Jan 2026) to unlock fast-track US commercialization while EU IVDR dossiers process.</p>` }
+      },
+      marketMap: [
+        { cat: "ops", tag: "Ambient AI", stage: "Series B+", name: "Nabla", desc: "Ambient AI copilot structuring clinical notes inside EHRs." },
+        { cat: "ops", tag: "Voice Agent", stage: "$20M Series A", name: "Vocca", desc: "1M+ patient phone calls/mo across Rothschild Hospital & 15k MDs (Norrsken, Heal, Speedinvest)." },
+        { cat: "ops", tag: "Hospital Ops", stage: "€1.2M Seed", name: "OTEO Care", desc: "HTNM hospital-hotel software backed by 50 Partners Santé & makesense." },
+        { cat: "diag", tag: "Surgical AI", stage: "50 Partners", name: "Surge (PreCyte)", desc: "Immune profiling predicting post-operative surgical complications." },
+        { cat: "diag", tag: "Molecular DX", stage: "€5M · FDA", name: "En Carta Diagnostics", desc: "30-min synthetic biology home PCR tests; FDA Breakthrough & 50 Partners." },
+        { cat: "diag", tag: "Dermatology AI", stage: "CE IIb", name: "Huvy", desc: "Melanoma risk-triage AI in pharmacies (14k+ patients, 96% sensitivity)." },
+        { cat: "diag", tag: "Digital Twin", stage: "$5.5M Early", name: "GeodAIsics", desc: "BrainGML-AD 3D MRI screening deployed with Vidi radiology network." },
+        { cat: "diag", tag: "Antivirals Bio", stage: "€500k Pre-Seed", name: "Astremiha Therapeutics", desc: "Inserm / Cochin spinout developing host-directed broad-spectrum antivirals." },
+        { cat: "prev", tag: "GLP-1 Care", stage: "€2M Seed", name: "Annette", desc: "Hexa-born medical & nutritional GLP-1 care platform (Ring, Redstone, AFI)." },
+        { cat: "prev", tag: "Biomarkers", stage: "Seed", name: "Lucis", desc: "110+ preventive blood biomarkers reviewed by AI and physicians." },
+        { cat: "reimb", tag: "Telerehab", stage: "Stat. Reimb.", name: "Ensweet", desc: "Graduated from Article 51 pilots into statutory Assurance Maladie coverage (Feb 2026)." },
+        { cat: "reimb", tag: "Wound AI", stage: "CE IIa · Elaia", name: "Pixacare", desc: "WoundTrack II deployed across 70+ hospitals; backed by Elaia, Bpifrance & 50 Partners." }
+      ],
+      sourcing: [
+        { num: "01", badge: "€500k Pre-Seed · Inserm Spinout", loc: "Paris Biotech Santé (Cochin)", name: "Astremiha Therapeutics", what: "Built on 15 years of Inserm academic research (Mireille Laforge, Pierre Gressens) and 3 patents, Astremiha develops host-directed, broad-spectrum antiviral small molecules designed to penetrate deep viral reservoirs—targeting HIV persistence and Long COVID.", whyNow: "Raised just €500k in initial pre-seed angel + Bpifrance funding. Host-directed antivirals sidestep viral mutation resistance while tackling post-acute viral syndromes with zero approved drugs.", fund: "Kurma Partners / Sofinnova Partners", rationale: "Classic Paris Biotech Santé academic gem prior to institutional Seed pricing. Entering at Seed gives Kurma/Sofinnova IP-creation governance before Phase I/IIa milestones re-rate valuation 4–5x.", q1: "Confirm PK/PD CNS reservoir penetration & IND-enabling tox budget." },
+        { num: "02", badge: "Pre-Institutional Scale-Up · CE Class IIb", loc: "La Rochelle · Télécom SudParis Founders", name: "Huvy (huvy.fr)", what: "Europe's first CE Class IIb certified medical device AI for melanoma and skin-lesion risk triage, built specifically to deploy inside community pharmacies and primary-care clinics.", whyNow: "Screened 14,000+ patients across 30+ PharmaVie pharmacies and 300+ clinicians, backed by 5 CHU Nantes clinical studies (96% sensitivity, 72% specificity) and PharmagoraPlus 2026 Innovation Award—prior to large institutional Series A capital.", fund: "Karista / Elaia", rationale: "Huvy already cleared Europe's hardest bottleneck (MDR Class IIb certification + real pharmacy traction) without mega-dilution. Institutional capital today scales pharmacy rollouts into Germany & UK.", q1: "Audit pharmacy monthly active scan retention & dermatologist referral conversion." },
+        { num: "03", badge: "€1.2M Early Seed · Hospital Capacity", loc: "Annecy, France (Sept 2026)", name: "OTEO Care", what: "B2B hospital capacity software orchestrating Hébergement Temporaire Non Médicalisé (HTNM)—shifting stable pre/post-op patients out of €500–€5,000/night acute hospital beds into ~€80/night partner hotels.", whyNow: "Raised initial €1.2M Seed (Sept 2026) led by makesense seed II and 50 Partners Santé, capturing France's statutory Assurance Maladie HTNM reimbursement framework with zero MDR regulatory drag.", fund: "Heal Capital / Speedinvest Health", rationale: "Once OTEO proves repeatable surgical-throughput ROI across French private clinics and CHUs, pan-European hospital ops funds (Heal Capital in DACH, Speedinvest across Europe) can back cross-border Series A expansion.", q1: "Separate software SaaS net margin from gross hotel-booking pass-through." }
+      ]
     };
 
-    function openBlogPost(id) {
-      document.getElementById('blog-list-view').classList.add('hidden');
-      document.getElementById('blog-reader-view').classList.remove('hidden');
-      document.getElementById('blog-reader-content').innerHTML = blogPosts[id];
+    const validPages = ['home', 'beliefs', 'cv', 'memos', 'blog', 'sourcing', 'coffee'];
+    let activeMemoId = 'annette', activeCat = 'all';
+    let coffeeState = { format: '☕ In-Person Coffee in Paris (15–20 min)', topic: 'Healthcare VC Analyst Role / Internship' };
+
+    function setTheme(mode) {
+      let resolved = mode;
+      if (mode === 'system') resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', resolved);
+      localStorage.setItem('rl-theme-pref', mode);
+      document.querySelectorAll('.theme-opt').forEach(btn => {
+        const active = btn.dataset.themeOpt === mode;
+        btn.classList.toggle('font-bold', active);
+        btn.style.color = active ? 'var(--text-primary)' : 'var(--text-muted)';
+      });
     }
-    function closeBlogPost() {
-      document.getElementById('blog-reader-view').classList.add('hidden');
-      document.getElementById('blog-list-view').classList.remove('hidden');
+    function initTheme() { setTheme(localStorage.getItem('rl-theme-pref') || 'light'); }
+
+    function initLatticeCanvas() {
+      const canvas = document.getElementById('bio-lattice');
+      if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const ctx = canvas.getContext('2d');
+      let w, h, nodes = [], mouse = { x: -999, y: -999 };
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        w = canvas.width = rect.width; h = canvas.height = rect.height;
+        const count = Math.min(34, Math.floor((w * h) / 22000));
+        nodes = Array.from({ length: count }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35, r: Math.random() * 1.6 + 1.2 }));
+      }
+      canvas.parentElement.addEventListener('mousemove', e => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+      canvas.parentElement.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
+      window.addEventListener('resize', resize); resize();
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const dotCol = isDark ? 'rgba(255,255,255,0.28)' : 'rgba(9,9,11,0.22)';
+        const lineCol = isDark ? 'rgba(255,255,255,' : 'rgba(9,9,11,';
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i]; a.x += a.vx; a.y += a.vy;
+          if (a.x < 0 || a.x > w) a.vx *= -1;
+          if (a.y < 0 || a.y > h) a.vy *= -1;
+          const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+          if (dm < 140) { a.x += (a.x - mouse.x) * 0.004; a.y += (a.y - mouse.y) * 0.004; }
+          ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fillStyle = dotCol; ctx.fill();
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j], dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < 145) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.strokeStyle = `${lineCol}${(1 - dist / 145) * 0.12})`; ctx.lineWidth = 0.8; ctx.stroke(); }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
     }
 
-    // 7. Market Map Filter
-    let activeCat = 'all';
+    function openCmd() { const el = document.getElementById('cmd-palette'); el.classList.remove('hidden'); el.classList.add('flex'); const inp = document.getElementById('cmd-input'); inp.value = ''; filterCmd(); setTimeout(() => inp.focus(), 40); }
+    function closeCmd() { const el = document.getElementById('cmd-palette'); el.classList.add('hidden'); el.classList.remove('flex'); }
+    function filterCmd() { const q = document.getElementById('cmd-input').value.toLowerCase(); document.querySelectorAll('.cmd-item').forEach(item => { item.style.display = item.innerText.toLowerCase().includes(q) ? 'flex' : 'none'; }); }
+    document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); } else if (e.key === 'Escape') closeCmd(); });
+
+    function initFundPersonalization() {
+      const fund = new URLSearchParams(window.location.search).get('fund');
+      if (!fund) return;
+      const banner = document.getElementById('fund-banner');
+      document.getElementById('fund-name-target').textContent = fund;
+      banner.classList.remove('hidden'); banner.classList.add('flex');
+    }
+
+    function navigateTo(route, pushHash = true) {
+      const [pageRaw, sub] = route.split('/');
+      const pageId = validPages.includes(pageRaw) ? pageRaw : 'home';
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === pageId;
+        btn.style.color = active ? 'var(--text-primary)' : 'var(--text-secondary)';
+        btn.classList.toggle('underline', active); btn.classList.toggle('underline-offset-8', active);
+      });
+      if (pageId === 'memos' && sub && PORTFOLIO_DATA.memos[sub]) renderMemo(sub);
+      if (pageId === 'blog' && sub && PORTFOLIO_DATA.dispatches[sub]) openBlogPost(sub, false);
+      else if (pageId === 'blog' && !sub) closeBlogPost(false);
+      if (pushHash) window.location.hash = route;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function initRoute() { navigateTo(window.location.hash.replace('#', '') || 'home', false); }
+    window.addEventListener('hashchange', initRoute);
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+
+    function showToast(msg) { const t = document.getElementById('toast'); document.getElementById('toast-msg').textContent = msg; t.classList.remove('hidden'); t.classList.add('flex'); setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2500); }
+    function copyEmail() { navigator.clipboard.writeText(PORTFOLIO_DATA.email); showToast('Email copied to clipboard'); }
+    function copyDirectLink(hashPath) { navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}#${hashPath}`); showToast('Direct link copied'); }
+    function printElement(id) { document.getElementById('print-container').innerHTML = document.getElementById(id).innerHTML; window.print(); }
+
+    function renderMemoTabs() {
+      document.getElementById('memo-tabs').innerHTML = Object.values(PORTFOLIO_DATA.memos).map(m =>
+        `<button onclick="navigateTo('memos/${m.id}')" class="px-4 py-2 text-xs font-mono transition border ${m.id === activeMemoId ? 'btn-primary border-transparent font-bold' : 'surface text-sec hover:opacity-80'}">${m.tabLabel}</button>`
+      ).join('');
+    }
+    function renderMemo(id) {
+      activeMemoId = id; renderMemoTabs();
+      const m = PORTFOLIO_DATA.memos[id];
+      document.getElementById('memo-container').innerHTML = `
+        <header class="border-b pb-8 space-y-4 hairline">
+          <div class="flex flex-wrap items-center justify-between gap-2 eyebrow"><span>Mock IC Memo · ${m.tag}</span><span class="text-acc font-semibold">${m.verdict}</span></div>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight leading-tight">${m.title}</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs font-mono">
+            ${m.meta.map(item => `<div class="p-3 subtle"><span class="text-mut block text-[10px] uppercase">${item.label}</span>${item.val}</div>`).join('')}
+          </div>
+        </header>
+        ${m.sections.map(s => `<section class="space-y-3 text-sm text-sec leading-relaxed"><h3 class="text-base font-bold" style="color: var(--text-primary);">${s.heading}</h3>${s.body}</section>`).join('')}
+        <section class="space-y-3 text-sm text-sec">
+          <h3 class="text-base font-bold" style="color: var(--text-primary);">05. Bottom-Up Market Size (TAM / SAM / SOM)</h3>
+          <div class="grid sm:grid-cols-3 gap-4">${m.market.map(k => `<div class="p-4 subtle"><div class="text-[10px] font-mono text-mut uppercase">${k.label}</div><div class="text-xl font-bold mt-1" style="color: var(--text-primary);">${k.val}</div><p class="text-xs mt-1.5 leading-relaxed">${k.desc}</p></div>`).join('')}</div>
+        </section>
+        <section class="space-y-3 text-sm text-sec">
+          <h3 class="text-base font-bold" style="color: var(--text-primary);">06. Competitive Landscape</h3>
+          <div class="overflow-x-auto"><table class="w-full text-xs text-left border-collapse"><thead><tr class="border-b font-mono text-mut hairline"><th class="py-2.5 pr-4">Player</th><th class="py-2.5 pr-4">Geo</th><th class="py-2.5 pr-4">Model</th><th class="py-2.5">Differentiation</th></tr></thead><tbody class="divide-y hairline">${m.comps.map(c => `<tr><td class="py-3 pr-4 font-bold ${c.highlight ? 'text-acc' : ''}" style="${c.highlight ? '' : 'color: var(--text-primary);'}">${c.name}</td><td class="py-3 pr-4">${c.geo}</td><td class="py-3 pr-4">${c.model}</td><td class="py-3">${c.diff}</td></tr>`).join('')}</tbody></table></div>
+        </section>
+        <section class="space-y-2.5 text-sm text-sec p-6 border hairline bg-acc-soft">
+          <h3 class="text-xs font-mono text-acc uppercase tracking-widest font-bold">07. Key Risks &amp; Diligence Verdict</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-xs leading-relaxed">${m.verdictItems.map(i => `<li>${i}</li>`).join('')}</ul>
+        </section>`;
+    }
+
+    function renderDispatchesList() {
+      document.getElementById('blog-list-view').innerHTML = Object.entries(PORTFOLIO_DATA.dispatches).map(([id, d]) => `
+        <article onclick="navigateTo('blog/${id}')" class="cursor-pointer group py-7 border-b hairline grid md:grid-cols-12 gap-4 items-baseline hover:opacity-80 transition">
+          <div class="md:col-span-2 font-mono text-xs text-mut">${d.num} / ${d.tag.split('·')[0]}</div>
+          <div class="md:col-span-7 space-y-1.5"><h3 class="text-xl font-bold tracking-tight group-hover:underline underline-offset-4">${d.title}</h3><p class="text-xs text-sec">${d.summary}</p></div>
+          <div class="md:col-span-3 md:text-right font-mono text-xs text-acc">Read Essay →</div>
+        </article>`).join('');
+    }
+    function openBlogPost(id, updateHash = true) {
+      const post = PORTFOLIO_DATA.dispatches[id]; if (!post) return;
+      document.getElementById('blog-list-view').classList.add('hidden');
+      document.getElementById('blog-reader-view').classList.remove('hidden');
+      document.getElementById('blog-reader-content').innerHTML = `<div class="flex items-center justify-between gap-3"><span class="eyebrow">${post.tag}</span><button onclick="copyDirectLink('blog/${id}')" class="text-xs font-mono px-2.5 py-1 subtle hover:opacity-80">🔗 Share</button></div><h2 class="text-2xl sm:text-4xl font-bold tracking-tight leading-tight" style="color: var(--text-primary);">${post.title}</h2><div class="space-y-4 pt-2">${post.html}</div>`;
+      if (updateHash) window.location.hash = `blog/${id}`;
+    }
+    function closeBlogPost(updateHash = true) {
+      document.getElementById('blog-reader-view').classList.add('hidden');
+      document.getElementById('blog-list-view').classList.remove('hidden');
+      if (updateHash) window.location.hash = 'blog';
+    }
+
+    function renderMarketMap() {
+      document.getElementById('market-map-grid').innerHTML = PORTFOLIO_DATA.marketMap.map(item => `
+        <div class="map-card p-5 surface" data-cat="${item.cat}">
+          <div class="flex justify-between text-[10px] font-mono text-mut uppercase"><span>${item.tag}</span><span class="text-acc">${item.stage}</span></div>
+          <div class="font-bold text-base mt-2">${item.name}</div>
+          <p class="text-xs text-sec mt-1.5 leading-relaxed">${item.desc}</p>
+        </div>`).join('');
+    }
     function setMapCat(cat, btn) {
       activeCat = cat;
-      document.querySelectorAll('.filter-btn').forEach(b => {
-        b.classList.remove('bg-emerald-500', 'text-black', 'font-bold');
-        b.classList.add('theme-subtle', 'text-sec');
-      });
-      btn.classList.remove('theme-subtle', 'text-sec');
-      btn.classList.add('bg-emerald-500', 'text-black', 'font-bold');
+      document.querySelectorAll('.filter-btn').forEach(b => { b.className = 'filter-btn px-3 py-1.5 text-xs font-mono subtle text-sec transition'; });
+      btn.className = 'filter-btn px-3 py-1.5 text-xs font-mono btn-primary font-bold transition';
       filterMap();
     }
     function filterMap() {
       const q = document.getElementById('map-search').value.toLowerCase();
-      document.querySelectorAll('.map-card').forEach(c => {
-        const matchCat = activeCat === 'all' || c.dataset.cat === activeCat;
-        const matchTxt = c.innerText.toLowerCase().includes(q);
-        c.style.display = (matchCat && matchTxt) ? 'block' : 'none';
-      });
+      document.querySelectorAll('.map-card').forEach(c => { c.style.display = ((activeCat === 'all' || c.dataset.cat === activeCat) && c.innerText.toLowerCase().includes(q)) ? 'block' : 'none'; });
     }
 
-    // 8. Interactive Scorecard
+    function renderSourcing() {
+      document.getElementById('sourcing-list').innerHTML = PORTFOLIO_DATA.sourcing.map(s => `
+        <div class="py-10 border-b hairline grid lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-2 font-mono text-3xl font-light text-mut">${s.num}</div>
+          <div class="lg:col-span-6 space-y-3">
+            <div class="eyebrow">${s.badge} · ${s.loc}</div>
+            <h2 class="text-2xl font-bold tracking-tight">${s.name}</h2>
+            <p class="text-sm text-sec leading-relaxed"><strong>Product:</strong> ${s.what}</p>
+            <p class="text-sm text-sec leading-relaxed"><strong>Why Now:</strong> ${s.whyNow}</p>
+          </div>
+          <div class="lg:col-span-4 p-6 surface space-y-3 flex flex-col justify-between">
+            <div><div class="eyebrow">Target Fund Match</div><div class="text-lg font-bold mt-1.5 text-acc">${s.fund}</div><p class="text-xs text-sec mt-2 leading-relaxed">${s.rationale}</p></div>
+            <div class="text-[11px] font-mono text-mut border-t pt-3 hairline">Diligence Q1: ${s.q1}</div>
+          </div>
+        </div>`).join('');
+    }
+
     const presets = {
       annette: { w1: 17, w2: 18, w3: 17, w4: 13, w5: 14, name: "Annette (GLP-1 Companion)" },
       encarta: { w1: 16, w2: 18, w3: 19, w4: 19, w5: 14, name: "En Carta Diagnostics" },
       oteo:    { w1: 18, w2: 19, w3: 22, w4: 12, w5: 12, name: "OTEO Care (HTNM)" },
-      trap:    { w1: 7,  w2: 9,  w3: 8,  w4: 15, w5: 6,  name: "Typical Hospital Pilot Trap" }
+      trap:    { w1: 7,  w2: 9,  w3: 8,  w4: 15, w5: 6,  name: "Hospital Pilot Trap" }
     };
-    function loadPreset(k) {
-      const p = presets[k];
-      document.getElementById('s-w1').value = p.w1;
-      document.getElementById('s-w2').value = p.w2;
-      document.getElementById('s-w3').value = p.w3;
-      document.getElementById('s-w4').value = p.w4;
-      document.getElementById('s-w5').value = p.w5;
-      document.getElementById('preset-title').textContent = "Active: " + p.name;
-      updateScorecard(true);
-    }
+    function loadPreset(k) { const p = presets[k]; ['w1','w2','w3','w4','w5'].forEach(f => document.getElementById('s-' + f).value = p[f]); document.getElementById('preset-title').textContent = p.name; updateScorecard(true); }
     function updateScorecard(fromPreset = false) {
-      if (!fromPreset) document.getElementById('preset-title').textContent = "Active: Custom Startup Evaluation";
-      const w1 = +document.getElementById('s-w1').value, w2 = +document.getElementById('s-w2').value,
-            w3 = +document.getElementById('s-w3').value, w4 = +document.getElementById('s-w4').value,
-            w5 = +document.getElementById('s-w5').value;
-      document.getElementById('val-w1').textContent = w1 + " / 20";
-      document.getElementById('val-w2').textContent = w2 + " / 20";
-      document.getElementById('val-w3').textContent = w3 + " / 25";
-      document.getElementById('val-w4').textContent = w4 + " / 20";
-      document.getElementById('val-w5').textContent = w5 + " / 15";
+      if (!fromPreset) document.getElementById('preset-title').textContent = "Custom Evaluation";
+      const w1 = +document.getElementById('s-w1').value, w2 = +document.getElementById('s-w2').value, w3 = +document.getElementById('s-w3').value, w4 = +document.getElementById('s-w4').value, w5 = +document.getElementById('s-w5').value;
+      document.getElementById('val-w1').textContent = `${w1}/20`; document.getElementById('val-w2').textContent = `${w2}/20`; document.getElementById('val-w3').textContent = `${w3}/25`; document.getElementById('val-w4').textContent = `${w4}/20`; document.getElementById('val-w5').textContent = `${w5}/15`;
       const total = w1 + w2 + w3 + w4 + w5;
-      document.getElementById('total-score').innerHTML = total + '<span class="text-xl text-mut">/100</span>';
+      document.getElementById('total-score').textContent = total;
       const badge = document.getElementById('verdict-badge'), sum = document.getElementById('verdict-summary');
-      if (total >= 78) {
-        badge.textContent = "Strong IC Conviction";
-        badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
-        sum.textContent = "High alignment across clinical workflow, regulatory path, and payer economics. Worth advancing directly to Partner IC.";
-      } else if (total >= 58) {
-        badge.textContent = "Conditional Diligence";
-        badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30";
-        sum.textContent = "Promising asset with one or two structural bottlenecks (typically procurement inertia or reimbursement clarity).";
-      } else {
-        badge.textContent = "Pass / Pilot Trap Risk";
-        badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30";
-        sum.textContent = "High risk of dying in unpaid pilot purgatory: severe clinician friction, unclear payer, or prolonged MDR timelines.";
-      }
+      if (total >= 78) { badge.textContent = "Strong Conviction"; badge.className = "px-3 py-1 text-xs font-mono border border-emerald-600/30 bg-acc-soft text-acc"; sum.textContent = "High alignment across clinical workflow, regulatory path, and payer economics. Advance to Partner IC."; }
+      else if (total >= 58) { badge.textContent = "Conditional"; badge.className = "px-3 py-1 text-xs font-mono border hairline subtle text-sec"; sum.textContent = "Promising asset with 1–2 structural bottlenecks (procurement inertia or payer clarity)."; }
+      else { badge.textContent = "Pass / Pilot Trap"; badge.className = "px-3 py-1 text-xs font-mono border border-rose-500/40 text-rose-500"; sum.textContent = "High risk of unpaid pilot purgatory: severe clinician friction, unclear payer, or prolonged MDR timelines."; }
       const ratios = [
-        { s: w1/20, m: "Workflow Friction Warning: Verify clicks added to MD/nurse routine and EHR API readiness." },
-        { s: w2/20, m: "Regulatory Drag Warning: Audit MDR Class IIa/IIb notified-body queue or FDA 510(k) timeline." },
-        { s: w3/25, m: "Payer Risk Warning: Unclear reimbursement path—test willingness-to-pay outside public grants." },
-        { s: w4/20, m: "Defensibility Warning: Evaluate IP moat vs. wrapper risk against incumbent EHR/MedTech vendors." },
-        { s: w5/15, m: "Distribution Warning: Audit CAC payback across fragmented European hospital buyers." }
+        { s: w1/20, m: "Workflow Friction: Audit clicks added to MD/nurse routine and EHR API readiness." },
+        { s: w2/20, m: "Regulatory Drag: Audit MDR Class IIa/IIb notified-body queue or FDA 510(k) timeline." },
+        { s: w3/25, m: "Payer Risk: Test willingness-to-pay outside temporary public innovation grants." },
+        { s: w4/20, m: "Defensibility: Evaluate IP moat vs. wrapper risk against incumbent EHR/MedTech vendors." },
+        { s: w5/15, m: "Distribution: Audit CAC payback across fragmented European hospital buyers." }
       ].sort((a,b) => a.s - b.s);
       document.getElementById('verdict-flag').textContent = ratios[0].m;
     }
 
-    // 9. Grab a Coffee Scheduler
-    let coffeeState = {
-      format: '☕ In-Person Coffee in Paris (15–20 min)',
-      topic: 'Healthcare VC Analyst Role / Internship'
-    };
+    function updateUnitEcon() {
+      const acv = +document.getElementById('ue-acv').value, gm = +document.getElementById('ue-gm').value / 100, churn = +document.getElementById('ue-churn').value / 100, cac = +document.getElementById('ue-cac').value, clients = +document.getElementById('ue-clients').value;
+      const monthlyRev = acv / 12, ltv = (monthlyRev * gm) / Math.max(churn, 0.005);
+      document.getElementById('out-ltv').textContent = `€${Math.round(ltv).toLocaleString()}`;
+      document.getElementById('out-ratio').textContent = `${(ltv / Math.max(cac, 1)).toFixed(1)}x`;
+      document.getElementById('out-payback').textContent = `${(cac / Math.max(monthlyRev * gm, 1)).toFixed(1)} mo`;
+      document.getElementById('out-som').textContent = `€${((acv * clients) / 1e6).toFixed(1)}M`;
+    }
+
     function selectCoffeeOption(type, val, btn) {
       coffeeState[type] = val;
-      const cls = type === 'format' ? '.coffee-format' : '.coffee-topic';
-      document.querySelectorAll(cls).forEach(b => {
-        b.classList.remove('border', 'border-emerald-500', 'bg-acc-soft');
-        b.classList.add('theme-subtle');
-      });
-      btn.classList.remove('theme-subtle');
-      btn.classList.add('border', 'border-emerald-500', 'bg-acc-soft');
+      document.querySelectorAll(type === 'format' ? '.coffee-format' : '.coffee-topic').forEach(b => { b.classList.remove('border-emerald-600', 'bg-acc-soft'); b.classList.add('subtle'); });
+      btn.classList.remove('subtle'); btn.classList.add('border-emerald-600', 'bg-acc-soft');
     }
     function buildCoffeeMessage() {
-      const name = document.getElementById('c-name').value || '[Your Name / Fund]';
-      const time = document.getElementById('c-time').value;
-      const note = document.getElementById('c-note').value;
+      const name = document.getElementById('c-name').value || '[Your Name / Fund]', time = document.getElementById('c-time').value, note = document.getElementById('c-note').value;
       return `Hi Ruben,\n\nI saw your HealthTech VC portfolio and would love to connect for a ${coffeeState.format}.\n\n• Topic: ${coffeeState.topic}\n• Preferred Window: ${time}\n${note ? '• Note: ' + note + '\n' : ''}\nBest,\n${name}`;
     }
-    function sendCoffeeEmail() {
-      const subject = encodeURIComponent(`Coffee / Intro — ${coffeeState.topic}`);
-      const body = encodeURIComponent(buildCoffeeMessage());
-      window.location.href = `mailto:legrandjacques.ruben@gmail.com?subject=${subject}&body=${body}`;
+    async function submitCoffeeForm(e) {
+      e.preventDefault();
+      const email = document.getElementById('c-email').value, name = document.getElementById('c-name').value || 'Visitor', msg = buildCoffeeMessage(), btn = document.getElementById('coffee-submit-btn');
+      btn.textContent = 'Sending...'; btn.disabled = true;
+      try {
+        const res = await fetch('/api/coffee', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, topic: coffeeState.topic, message: msg }) });
+        if (res.ok) { document.getElementById('coffee-success').classList.remove('hidden'); showToast('Invite sent straight to Ruben!'); return; }
+        const data = await res.json().catch(() => ({}));
+        if (data.fallback) { window.location.href = `mailto:${PORTFOLIO_DATA.email}?subject=${encodeURIComponent(`Coffee / Intro — ${coffeeState.topic}`)}&body=${encodeURIComponent(msg)}`; showToast('Opening email client'); return; }
+        throw new Error();
+      } catch {
+        navigator.clipboard.writeText(msg); showToast('Invite copied! Paste in LinkedIn.');
+      } finally { btn.textContent = 'Send Coffee Request →'; btn.disabled = false; }
     }
-    function copyCoffeeDM() {
-      navigator.clipboard.writeText(buildCoffeeMessage());
-      showToast('Invite message copied! Ready to paste in LinkedIn.');
-    }
+    function copyCoffeeDM() { navigator.clipboard.writeText(buildCoffeeMessage()); showToast('Invite copied! Ready for LinkedIn.'); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme(); initLatticeCanvas(); initFundPersonalization();
+      document.getElementById('cv-email').textContent = PORTFOLIO_DATA.email;
+      renderMemo('annette'); renderDispatchesList(); renderMarketMap(); renderSourcing();
+      updateScorecard(true); updateUnitEcon(); initRoute();
+    });
   </script>
 </body>
 </html>
