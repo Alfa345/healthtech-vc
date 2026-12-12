@@ -5,26 +5,41 @@ const PORTFOLIO_DATA = {
   },
   linkedin: "https://www.linkedin.com/in/legrandjacques-ruben/",
 
-  beliefs: [
+  beliefsQA: [
     {
-      num: "01",
-      title: "Clinical adoption matters more than TAM at Seed.",
-      body: "A €10B market means nothing if a nurse or physician has to click three extra times during a 12-minute consultation. At Seed, I underwrite workflow subtraction first: how many minutes per shift does the product give back, and who signs the operational budget without a 14-month IT committee?"
+      id: "qa-1",
+      tag: "Adoption vs. TAM",
+      question: "Why do you care more about clinical adoption than a €10B TAM at Seed?",
+      answer: "Because a €10B TAM means nothing if a nurse or physician has to click three extra times during a 12-minute consultation. In healthcare, distribution and workflow friction—not market size—kill Seed startups. Before sizing upside, I ask: how many minutes per shift does this subtract, who holds the operational budget, and can it ship without a 14-month hospital IT committee?",
+      takeaway: "Underwrite workflow subtraction before market spreadsheets."
     },
     {
-      num: "02",
-      title: "Hospitals buy time-saving ops before autonomous diagnostic AI.",
-      body: "European hospitals are running on thin staffing and heavy administrative debt. Front-desk voice agents (Vocca), bed-flow orchestration (OTEO Care), and documentation automation clear ROI hurdles in weeks—whereas autonomous diagnostic AI faces multi-year MDR queues and liability ambiguity."
+      id: "qa-2",
+      tag: "Hospital Budgets",
+      question: "Why do hospitals buy unsexy ops software before autonomous diagnostic AI?",
+      answer: "European hospitals are squeezed by staffing shortages and administrative backlog. Front-desk voice agents (Vocca) and bed-flow orchestration (OTEO Care) plug immediate revenue and capacity leaks in weeks. Autonomous diagnostic AI, by contrast, faces 3–4 year MDR Class IIa/IIb queues, clinical liability ambiguity, and slower procurement.",
+      takeaway: "Deterministic ops SaaS clears ROI hurdles fastest."
     },
     {
-      num: "03",
-      title: "Crossing the lab-to-clinic 'valley of death' takes hands-on Seed capital.",
-      body: "Europe produces world-class biomedical science inside Inserm, CNRS, and CHU labs, yet too much IP stalls between TRL 4 and clinical validation. Translational startups need early investors who understand regulatory sequencing, fabless ISO 13485 scale-up, and non-dilutive Bpifrance/EU leverage."
+      id: "qa-3",
+      tag: "Translational Science",
+      question: "What actually happens in the 'valley of death' between a university lab and a hospital ward?",
+      answer: "Europe produces extraordinary science inside Inserm, CNRS, and CHU labs, yet brilliant IP stalls between TRL 4 and clinical validation. Crossing that gap requires early investors who can speak peer-to-peer with researchers while mapping ISO 13485 fabless manufacturing (like En Carta + Circum Medical), US vs. EU regulatory sequencing, and non-dilutive Bpifrance/EU leverage.",
+      takeaway: "Technical fluency turns lab spinouts into clinical products."
     },
     {
-      num: "04",
-      title: "In Europe, reimbursement is part of the product from Day 1.",
-      body: "You cannot bolt on Art. 51, PECAN, HTNM, DiGA, mutuelles, or pharma Patient Support Programs after Series A. The best European founders architect clinical endpoints, HDS compliance, and payer unit economics into their v1 roadmap."
+      id: "qa-4",
+      tag: "Reimbursement",
+      question: "Why is European reimbursement part of the product from Day 1—not a Series A problem?",
+      answer: "You cannot bolt on Art. 51, PECAN, HTNM, DiGA, mutuelles, or pharma Patient Support Programs after raising a Series A. The strongest European founders design their v1 endpoints, HDS hosting, and unit economics around real payer mechanics from day one—or deliberately build inside already-codified tariffs like HTNM.",
+      takeaway: "Payer architecture is product architecture."
+    },
+    {
+      id: "qa-5",
+      tag: "Founder Diligence",
+      question: "What did B2B sales at Station F and Junior ISEP teach you about evaluating founders?",
+      answer: "Running full B2B sales cycles at Vigie AI and scoping €18k of client contracts at Junior ISEP taught me that credibility isn't pretending to know everything in front of a CEO. An analyst's real edge is listening closely and asking the simple, uncomfortable questions—why, how, who pays—that expose operational bottlenecks early.",
+      takeaway: "Simple, direct questions uncover operational truth."
     }
   ],
 
@@ -194,37 +209,144 @@ const PORTFOLIO_DATA = {
   },
 
   marketAnalysis: {
+    fundingRounds: [
+      {
+        company: "Vocca",
+        sector: "Hospital Ops AI",
+        stage: "Series A",
+        amount: "$20.0M",
+        investors: "Norrsken, Heal Capital, Speedinvest",
+        date: "Oct 2026",
+        source: "VC Dispatch / Ecosystem Tracker",
+        url: "#notes/voice-vs-scribes",
+        internal: true
+      },
+      {
+        company: "OTEO Care",
+        sector: "Hospital Ops / HTNM",
+        stage: "Seed",
+        amount: "€1.2M",
+        investors: "makesense seed II, 50 Partners Santé, BADGE, Bpifrance",
+        date: "Sep 2026",
+        source: "IC Memo & Deal Tracker",
+        url: "#memos/oteo",
+        internal: true
+      },
+      {
+        company: "En Carta Diagnostics",
+        sector: "TechBio / Diagnostics",
+        stage: "Seed+",
+        amount: "€5.0M",
+        investors: "Blue Forest, Ring Capital, 50 Partners Health, Bpifrance",
+        date: "Jul 2026",
+        source: "IC Memo & Deal Tracker",
+        url: "#memos/encarta",
+        internal: true
+      },
+      {
+        company: "Annette",
+        sector: "GLP-1 & Metabolic Care",
+        stage: "Seed",
+        amount: "€2.0M",
+        investors: "Ring Capital, Redstone, AFI Ventures, Clover VC",
+        date: "Dec 2025",
+        source: "Annette Official / IC Memo",
+        url: "https://annette.care",
+        internal: false
+      },
+      {
+        company: "Astremiha Therapeutics",
+        sector: "Translational Biotech",
+        stage: "Pre-Seed",
+        amount: "€500k",
+        investors: "Inserm / Paris Biotech Santé ecosystem",
+        date: "2026",
+        source: "Sourcing Watchlist",
+        url: "#sourcing",
+        internal: true
+      },
+      {
+        company: "Huvy",
+        sector: "Dermatology AI (CE IIb)",
+        stage: "Seed",
+        amount: "Pharmacy Rollout",
+        investors: "PharmaVie / CHU Nantes clinical partners",
+        date: "2026",
+        source: "Sourcing Watchlist",
+        url: "#sourcing",
+        internal: true
+      }
+    ],
     pillars: [
       {
-        title: "01. Market Size & Capital (2025–2026)",
+        title: "01. Market Size & Capital Flows (2025–2026)",
+        sourceLabel: "France Biotech Panorama 2026 · Dealroom Health Report",
+        sourceDate: "Published 2026 / Oct 2026",
+        sourceUrl: "https://www.france-biotech.fr/",
+        secondaryUrl: "https://dealroom.co/",
         points: [
           "<strong>France Biotech Panorama 2026:</strong> ~2,800 HealthTech/Biotech companies in France; <strong>€2.3B raised in 2025</strong> including <strong>€1B+ in VC (+15% YoY)</strong>, ranking <strong>#2 in Europe</strong>.",
           "<strong>Capital Bifurcation:</strong> 41% of French firms report cash-flow strain, 58% relied on Bpifrance/EU non-dilutive funding, and average fundraising takes <strong>10 months</strong>.",
-          "<strong>Dealroom Oct 2026:</strong> $703B European health ecosystem value, $13.9B annual VC pace; <strong>$100M+ mega-rounds up +25%</strong> while <strong>sub-$15M rounds fell -26%</strong>."
+          "<strong>Dealroom (Oct 2026):</strong> $703B European health ecosystem value, $13.9B annual VC pace; <strong>$100M+ mega-rounds up +25%</strong> while <strong>sub-$15M rounds fell -26%</strong>."
         ]
       },
       {
-        title: "02. Trends & Key Players",
+        title: "02. VC Investment Trends & Emerging Tech",
+        sourceLabel: "Dealroom Oct 2026 · France Biotech",
+        sourceDate: "Published Oct 2026",
+        sourceUrl: "https://dealroom.co/",
         points: [
-          "<strong>AI Dominance:</strong> AI captured <strong>48% of European health VC in Jan–Sep 2026</strong> (up from 22% in 2025).",
-          "<strong>French Clusters:</strong> <strong>116 French Health AI startups</strong> and <strong>48 French TechBio firms</strong> (€1.06B cumulative equity).",
-          "<strong>Category Leaders & Active VCs:</strong> Nabla, Vocca, Doctolib, Resilience, Owkin, Surge, En Carta, Annette, OTEO Care, Pixacare, Ensweet — backed by Kurma, Sofinnova, Elaia, Karista, 50 Partners Santé, Ring Capital, Bpifrance, Heal Capital, and Speedinvest."
+          "<strong>AI Share Doubling:</strong> AI captured <strong>48% of European health VC in Jan–Sep 2026</strong> (up from 22% in 2025).",
+          "<strong>French AI & TechBio Density:</strong> <strong>116 French Health AI startups</strong> and <strong>48 French TechBio firms</strong> (€1.06B cumulative equity).",
+          "<strong>Active Ecosystem Leaders:</strong> Nabla, Vocca, Doctolib, Resilience, Owkin, Surge, En Carta, Annette, OTEO Care, Pixacare, Ensweet — backed by Kurma, Sofinnova, Elaia, Karista, 50 Partners Santé, Ring Capital, Bpifrance, Heal Capital, and Speedinvest."
         ]
       },
       {
         title: "03. Regulatory Developments (2026–2028)",
+        sourceLabel: "EUR-Lex (Reg. 2025/327 & 2026/1744) · Assurance Maladie",
+        sourceDate: "Effective 2026–2029",
+        sourceUrl: "https://eur-lex.europa.eu/",
         points: [
           "<strong>EHDS (Reg. 2025/327):</strong> Oct 2026 implementing acts, <strong>March 26, 2027</strong> general application, and <strong>March 26, 2029</strong> primary & secondary data-use rules.",
           "<strong>EU AI Act (Reg. 2026/1744):</strong> Aug 2026 transparency obligations, <strong>Dec 2, 2027</strong> Annex III high-risk systems, and <strong>Aug 2, 2028</strong> Annex I MDR/IVDR medical devices.",
-          "<strong>French Reimbursement:</strong> Art. 51 graduations, HTNM hospital-hotel tariffs, PECAN fast-track, and June 15, 2026 GLP-1 reimbursement limits."
+          "<strong>French Reimbursement Shifts:</strong> Ensweet Art. 51 graduation (Feb 2026), statutory HTNM hospital-hotel tariffs, PECAN fast-track, and June 15, 2026 GLP-1 reimbursement limits."
         ]
       },
       {
-        title: "04. Challenges & Opportunities",
+        title: "04. Market Gaps & Investment Opportunities",
+        sourceLabel: "Ruben's Thesis Synthesis",
+        sourceDate: "Updated Dec 12, 2026",
+        sourceUrl: "#beliefs",
         points: [
-          "<strong>Structural Friction:</strong> Fragmented national reimbursement across EU27 and 3–4 year MDR Class IIa/IIb validation queues starve unaligned startups.",
-          "<strong>Where Seed Capital Wins:</strong> EHDS FHIR middleware, deterministic hospital ops SaaS (voice & bed flow), pharmacy-triage Class IIb AI, and compliant GLP-1 adherence wrappers."
+          "<strong>Structural Friction:</strong> Fragmented EU27 national reimbursement and 3–4 year MDR Class IIa/IIb validation queues starve unaligned startups.",
+          "<strong>High-Conviction Seed Gaps:</strong> (1) EHDS FHIR interoperability middleware ahead of March 2027; (2) Deterministic hospital ops SaaS (voice, bed flow); (3) Pharmacy-triage Class IIb AI; (4) Compliant GLP-1 adherence wrappers."
         ]
+      }
+    ],
+    opportunities: [
+      {
+        title: "EHDS FHIR Middleware & Interoperability",
+        horizon: "2026–2027 Catalyst",
+        gap: "Hospitals and EHRs face mandatory European Health Data Space compliance starting March 26, 2027, yet legacy hospital stacks lack clean FHIR pipelines.",
+        angle: "B2B developer/infra tools reducing hospital IT integration from 12 months to days."
+      },
+      {
+        title: "Deterministic Hospital Ops SaaS",
+        horizon: "Immediate ROI",
+        gap: "20–30% missed front-desk calls and acute beds blocked by non-medicalized stays cost hospitals millions while avoiding MDR device classification.",
+        angle: "Software tied directly to existing tariffs (HTNM) or measurable staffing hours saved (Vocca, OTEO Care)."
+      },
+      {
+        title: "GLP-1 Adherence & Retention Infrastructure",
+        horizon: "2026–2028 Wave",
+        gap: "84.4% of non-diabetic patients discontinue GLP-1s within 24 months, and June 2026 French rules keep most patients out-of-pocket.",
+        angle: "Clinical nutrition/behavioral wrappers combining HDS compliance, >150:1 clinician leverage, and pharma PSP partnerships."
+      },
+      {
+        title: "Fabless Lab-to-Clinic TechBio",
+        horizon: "US-First / EU-Cashflow",
+        gap: "EU IVDR queues delay European launches while cell-free synbio & causal AI unlock rapid decentralized diagnostics.",
+        angle: "Pair FDA Breakthrough speed with EU contract manufacturing (ISO 13485) and commercial partnerships (En Carta model)."
       }
     ]
   },
@@ -259,30 +381,60 @@ const PORTFOLIO_DATA = {
     }
   ],
 
-  dispatches: [
+  notes: [
+    {
+      id: "uncomfortable-questions",
+      date: "2026-12-10",
+      dateLabel: "Dec 10, 2026",
+      category: "VC",
+      readTime: "2 min",
+      title: "Why simple, uncomfortable questions beat technical jargon in founder meetings",
+      summary: "A lesson from scoping €18k of engineering contracts at Junior ISEP and selling SaaS at Station F.",
+      body: `<p>Early in my commercial work at Junior ISEP and Vigie AI, I thought sounding credible meant matching every acronym in the room. It doesn't. Founders immediately spot when an analyst is performing expertise.</p>
+             <p class="mt-3">What actually earns respect—and reveals whether a business works—is asking plain questions: <em>Who loses money if this isn't bought this quarter? How many clicks does a nurse add to use this? Why won't the hospital IT director stall this for 18 months?</em> The simplest questions expose the real bottlenecks.</p>`
+    },
     {
       id: "reimbursement-2026",
-      date: "2026 · Policy & Payers",
-      title: "France's 2026 Reimbursement Shift",
-      summary: "How Ensweet's Art. 51 graduation (Feb 2026), OTEO's HTNM model, and June 2026 GLP-1 restrictions reshaped French HealthTech.",
-      body: `<p>2026 drew a sharp line between startups waiting on hypothetical reimbursement and startups shipping inside existing statutory pathways. In <strong>February 2026</strong>, <strong>Ensweet</strong> proved that Art. 51 experiments can graduate into durable reimbursement for cardiac tele-rehabilitation—after years of real-world evidence generation.</p>
-             <p class="mt-3">Meanwhile, <strong>OTEO Care</strong> bypassed clinical reimbursement delays entirely by building on top of existing <strong>HTNM</strong> tariffs, and on <strong>June 15, 2026</strong>, France's decision to restrict GLP-1 reimbursement to <strong>BMI ≥ 40 (or ≥ 35 with comorbidities)</strong> via CSO/CHU centers forced metabolic platforms like <strong>Annette</strong> to anchor Phase 1 on private-pay and pharma PSPs.</p>`
+      date: "2026-11-18",
+      dateLabel: "Nov 18, 2026",
+      category: "Healthcare",
+      readTime: "3 min",
+      title: "France's 2026 Reimbursement Shift: Why tariff-native startups outperformed",
+      summary: "Ensweet's Art. 51 graduation, OTEO's HTNM wedge, and June 2026 GLP-1 restrictions drew a sharp line across French HealthTech.",
+      body: `<p>2026 separated startups waiting on hypothetical future reimbursement from startups shipping inside existing statutory pathways. In <strong>February 2026</strong>, <strong>Ensweet</strong> proved Art. 51 experiments can graduate into durable reimbursement for cardiac tele-rehabilitation—after years of evidence generation.</p>
+             <p class="mt-3">Meanwhile, <strong>OTEO Care</strong> bypassed clinical reimbursement delays by building directly on codified <strong>HTNM</strong> hospital-hotel tariffs, and on <strong>June 15, 2026</strong>, France's decision to restrict GLP-1 reimbursement to <strong>BMI ≥ 40 (or ≥ 35 with comorbidities)</strong> via CSO/CHU centers validated <strong>Annette's</strong> private-pay + pharma PSP roadmap.</p>`
     },
     {
       id: "voice-vs-scribes",
-      date: "2026 · Hospital Ops AI",
+      date: "2026-10-29",
+      dateLabel: "Oct 29, 2026",
+      category: "Tech",
+      readTime: "2 min",
       title: "Why Voice Agents (Vocca) Won Hospitals Before Ambient Scribes",
-      summary: "Vocca's $20M Series A (Oct 2026, Norrsken/Heal/Speedinvest) shows why deterministic front-desk call handling beats open-ended clinical AI.",
+      summary: "Vocca's $20M Series A (Norrsken/Heal/Speedinvest) shows why deterministic front-desk guardrails beat open-ended clinical AI.",
       body: `<p>In <strong>October 2026</strong>, Paris-based <strong>Vocca</strong> raised a <strong>$20M Series A</strong> backed by Norrsken, Heal Capital, and Speedinvest—handling <strong>1M+ patient calls/month</strong> including deployments at <strong>Rothschild Hospital</strong>.</p>
-             <p class="mt-3">Why did front-desk voice AI close hospital budgets faster than ambient clinical scribes? First, missed calls are an immediate, measurable revenue and patient-access leak. Second, Vocca wraps LLMs in <strong>deterministic guardrails</strong> for scheduling and routing—avoiding diagnostic liability and MDR Class IIa bottlenecks while proving ROI in weeks.</p>`
+             <p class="mt-3">Front-desk voice AI closed hospital budgets faster than ambient scribes for two reasons: missed calls are an immediate, measurable patient-access leak, and Vocca wraps LLMs inside <strong>deterministic guardrails</strong> for scheduling and routing—avoiding diagnostic liability and MDR Class IIa queues.</p>`
     },
     {
       id: "fda-vs-mdr",
-      date: "2026 · Regulatory Strategy",
-      title: "FDA Breakthrough vs. EU MDR in 2026",
-      summary: "Comparing Pixacare's ~4-year CE Class IIa journey, Huvy's Class IIb clearance, and En Carta's FDA Breakthrough designation.",
-      body: `<p>European MedTech and TechBio founders increasingly treat regulatory sequencing as a core capital-allocation decision. <strong>Pixacare</strong> spent roughly <strong>4 years</strong> navigating CE Class IIa wound-care validation, while <strong>Huvy</strong> earned <strong>CE Class IIb</strong> across 5 CHU Nantes studies before scaling in pharmacies.</p>
-             <p class="mt-3">By contrast, <strong>En Carta Diagnostics</strong> secured <strong>FDA Breakthrough Device Designation (Jan 2026)</strong> for Lyme/<em>Borrelia</em> alongside a €13M European commercial STI partnership—showing how smart translational teams pair US regulatory speed with EU non-dilutive and commercial cash flow.</p>`
+      date: "2026-10-04",
+      dateLabel: "Oct 04, 2026",
+      category: "Healthcare",
+      readTime: "3 min",
+      title: "FDA Breakthrough vs. EU MDR in 2026: Regulatory sequencing as capital strategy",
+      summary: "Comparing Pixacare's ~4-year CE Class IIa validation, Huvy's Class IIb clearance, and En Carta's FDA Breakthrough path.",
+      body: `<p>European MedTech and TechBio founders increasingly treat regulatory sequencing as a core capital-allocation weapon. <strong>Pixacare</strong> spent roughly <strong>4 years</strong> navigating CE Class IIa wound-care validation, while <strong>Huvy</strong> earned <strong>CE Class IIb</strong> across 5 CHU Nantes studies before scaling in PharmaVie pharmacies.</p>
+             <p class="mt-3">By contrast, <strong>En Carta Diagnostics</strong> secured <strong>FDA Breakthrough Device Designation (Jan 2026)</strong> for Lyme/<em>Borrelia</em> alongside a €13M European commercial STI partnership with AAZ-LMB—pairing US regulatory speed with EU commercial cash flow.</p>`
+    },
+    {
+      id: "station-f-outbound",
+      date: "2026-09-14",
+      dateLabel: "Sep 14, 2026",
+      category: "Entrepreneurship",
+      readTime: "2 min",
+      title: "What cold outbound at Station F taught me about VC sourcing",
+      summary: "Prospecting B2B buyers and interviewing founders on Chronix Podcast built the exact muscle needed for thesis-driven sourcing.",
+      body: `<p>Cold outbound at Vigie AI taught me how to turn a vague hypothesis into a 3-sentence email that earns a 15-minute call with a busy operator. That same discipline applies directly to Seed sourcing: reading clinical trials or Inserm patents, spotting a real inflection point, and reaching a researcher before a round is widely shopped.</p>`
     }
   ],
 
@@ -302,50 +454,91 @@ const PORTFOLIO_DATA = {
   ],
 
   cv: {
-    summary: "Dual-degree Biomedical Engineering & e-Health student (ISEP × Université Paris Cité / Arts et Métiers) with B2B SaaS sales execution at Vigie AI (Station F) and commercial leadership at Junior ISEP. 12 years living abroad (US, Japan, South Korea), native French and bilingual English, focused on Seed/Series A Healthcare & TechBio investing in Paris and Europe.",
-    experience: [
+    summary: "Dual-degree Biomedical Engineering & e-Health student (ISEP × Université Paris Cité / Arts et Métiers) combining end-to-end B2B SaaS sales execution at Vigie AI (Station F) and executive commercial leadership at Junior ISEP. Raised 12 years abroad (USA, Japan, South Korea); native French and bilingual English.",
+    professional: [
       {
         role: "Business Development",
-        org: "Vigie AI (Station F, Paris)",
+        org: "Vigie AI",
+        location: "Station F, Paris",
         period: "B2B SaaS",
+        metrics: ["Full-cycle outbound → close", "Technical discovery"],
         bullets: [
-          "Ran full end-to-end B2B SaaS sales cycles from cold outbound prospecting and technical discovery calls to contract closure.",
-          "Worked directly with founders at Station F on ICP qualification, objection handling, and pipeline conversion."
+          "Executed end-to-end B2B SaaS sales cycles from cold outbound prospecting and technical discovery calls to contract closure.",
+          "Partnered closely with founding leadership at Station F on ICP qualification, pricing feedback, and objection handling."
         ]
-      },
+      }
+    ],
+    entrepreneurship: [
       {
         role: "Executive Board & Commercial Leadership",
-        org: "Junior ISEP (Top 3 Junior-Enterprise in France · €245k turnover · 27 PMs)",
-        period: "Executive Board",
+        org: "Junior ISEP (Junior-Enterprise)",
+        location: "Paris",
+        period: "Top 3 in France",
+        metrics: ["€245k annual turnover", "27 project managers", "€18k personally signed"],
         bullets: [
-          "Personally scoped, priced, and signed €18k in client engineering contracts.",
-          "Co-hosted the Chronix Podcast interviewing European tech founders and operators.",
-          "Finalist: Prix de l'Innovation & IA Saint-Gobain and Prix Alten du Meilleur Développement Commercial."
+          "Helped steer one of France's Top 3 Junior-Enterprises (€245k annual revenue across 27 project managers).",
+          "Personally scoped, priced, and signed €18k in client engineering contracts from initial discovery to delivery sign-off.",
+          "Built commercial processes and mentored project managers on client qualification and enterprise scoping."
         ]
+      }
+    ],
+    projects: [
+      {
+        title: "Chronix Podcast",
+        tag: "Media & Ecosystem",
+        metric: "Co-Host",
+        desc: "Co-hosted founder and operator interviews unpacking technical GTM, fundraising lessons, and early-stage execution."
+      },
+      {
+        title: "Prix de l'Innovation & IA Saint-Gobain",
+        tag: "National Competition",
+        metric: "Finalist",
+        desc: "Selected as finalist for applied AI and innovation scoping under Junior ISEP's engineering portfolio."
+      },
+      {
+        title: "Prix Alten du Meilleur Développement Commercial",
+        tag: "Commercial Excellence",
+        metric: "Finalist",
+        desc: "Recognized nationally among French Junior-Enterprises for structured B2B commercial development and contract conversion."
+      },
+      {
+        title: "Healthcare VC Diligence & Market Intelligence Desk",
+        tag: "Portfolio Engineering",
+        metric: "Live Tools",
+        desc: "Built full-stack static diligence models (unit economics, round dilution math, 3 IC memos) and live API scanners over ClinicalTrials.gov, Europe PMC, and openFDA."
       }
     ],
     education: [
       {
         degree: "Dual Engineering Degree in Biomedical Engineering & e-Health",
-        school: "ISEP × Université Paris Cité / Arts et Métiers (Paris)",
-        details: "Coursework spanning medical imaging, bioinformatics, health data interoperability, regulatory affairs (MDR/IVDR), and clinical systems."
+        school: "ISEP × Université Paris Cité / Arts et Métiers",
+        location: "Paris, France",
+        details: "Focused on medical imaging, bioinformatics, health data interoperability (FHIR/EHDS), regulatory affairs (MDR/IVDR), and clinical systems engineering."
       },
       {
-        degree: "International Academic Background",
-        school: "Prague & Paris · 12 Years Abroad (USA, Japan, South Korea)",
-        details: "Cross-cultural fluency across North American, East Asian, and European healthcare and tech ecosystems."
+        degree: "International Academic & Cultural Background",
+        school: "Studies in Prague & Paris · 12 Years Living Abroad",
+        location: "USA · Japan · South Korea",
+        details: "Cross-cultural fluency across North American, East Asian, and European healthcare and technology ecosystems."
       }
     ],
-    toolkit: [
-      "Clinical & TechBio Diligence (MDR/IVDR, FDA Breakthrough, Art. 51, HTNM, PECAN, EHDS)",
-      "Financial Modeling (Unit Economics, LTV:CAC, Payback, Bottom-Up TAM/SAM/SOM)",
-      "B2B Outbound & Founder Sourcing (ClinicalTrials.gov, Europe PMC, CNRS/Inserm spinouts)",
-      "Languages: French (Native), English (Bilingual)"
-    ],
-    athletics: [
-      "President of school combat sports club (MMA / Brazilian Jiu-Jitsu)",
-      "Former departmental climbing champion",
-      "Competitive tournament chess player"
+    skillsAndAchievements: [
+      {
+        group: "VC & Healthcare Diligence",
+        items: [
+          "Regulatory & Payer Frameworks: EU MDR/IVDR, FDA Breakthrough, Art. 51, HTNM, PECAN, EHDS, EU AI Act",
+          "Financial Modeling: Bottom-up TAM/SAM/SOM, LTV:CAC, CAC payback, entry/exit dilution math",
+          "Primary Sourcing: ClinicalTrials.gov, Europe PMC, openFDA, CNRS/Inserm lab spinout evaluation"
+        ]
+      },
+      {
+        group: "Languages & Athletics",
+        items: [
+          "Languages: French (Native), English (Bilingual)",
+          "Combat Sports: President of school combat sports club (MMA / Brazilian Jiu-Jitsu)",
+          "Competitive Discipline: Former departmental climbing champion · Competitive tournament chess player"
+        ]
+      }
     ]
   },
 

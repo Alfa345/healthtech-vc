@@ -247,7 +247,70 @@ input[type="range"]::-moz-range-thumb {
   z-index: 2;
 }
 
+/* Interactive Q&A Beliefs */
+.qa-card {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.qa-card[data-open="true"] {
+  background-color: var(--surface);
+  border-color: var(--ink);
+}
+
+.qa-answer {
+  display: none;
+}
+
+.qa-card[data-open="true"] .qa-answer {
+  display: block;
+  animation: fadeSlide 0.16s ease-out;
+}
+
+/* Interactive CV Cards */
+.cv-block {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.cv-block:hover {
+  border-color: #a3a3a3;
+}
+
+/* Floating Back to Top Button */
+#back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 45;
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  padding: 0.45rem 0.75rem;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#back-to-top:hover {
+  opacity: 0.85;
+}
+
 @media print {
+  #back-to-top {
+    display: none !important;
+  }
   @page {
     margin: 16mm 14mm;
   }

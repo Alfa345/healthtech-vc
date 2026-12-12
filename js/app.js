@@ -1,11 +1,13 @@
-const VALID_PAGES = ['home', 'desk', 'beliefs', 'memos', 'market', 'sourcing', 'cv', 'coffee'];
+const VALID_PAGES = ['home', 'desk', 'beliefs', 'memos', 'market', 'sourcing', 'notes', 'cv', 'coffee'];
 let activeMemoId = 'annette';
 let activeMapCategory = 'All';
-let activeDispatchId = 'reimbursement-2026';
+let activeNoteId = 'uncomfortable-questions';
+let activeNoteCategory = 'All';
+let activeMarketSector = 'All';
+let activeCvSection = 'All';
 let activeDealStatus = 'All';
 let coffeeState = {
-  format: 'Coffee in Paris',
-  topic: 'Healthcare VC Analyst Role'
+  type: 'Coffee'
 };
 
 // ---------- UTILITIES ----------
@@ -58,6 +60,9 @@ function navigateTo(route) {
   if (page === 'memos' && parts[1] && PORTFOLIO_DATA.memos[parts[1]]) {
     activeMemoId = parts[1];
   }
+  if (page === 'notes' && parts[1] && PORTFOLIO_DATA.notes.some(n => n.id === parts[1])) {
+    activeNoteId = parts[1];
+  }
 
   document.querySelectorAll('.page-view').forEach(sec => {
     sec.classList.toggle('active', sec.id === `view-${page}`);
@@ -75,6 +80,9 @@ function navigateTo(route) {
   if (page === 'memos') {
     renderMemo(activeMemoId);
   }
+  if (page === 'notes') {
+    renderNotes();
+  }
 
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -89,17 +97,43 @@ function toggleMobileMenu() {
   if (menu) menu.classList.toggle('hidden');
 }
 
-// ---------- BELIEFS & DILIGENCE TOOLS ----------
+// ---------- BELIEFS (Q&A) & DILIGENCE TOOLS ----------
 function renderBeliefs() {
   const container = document.getElementById('beliefs-list');
   if (!container) return;
-  container.innerHTML = PORTFOLIO_DATA.beliefs.map(b => `
-    <div class="box p-5">
-      <div class="font-mono-label text-xs text-[#666666] mb-1">BELIEF ${b.num}</div>
-      <h3 class="text-base font-semibold text-[#111111] mb-2">${b.title}</h3>
-      <p class="text-sm text-[#333333] leading-relaxed">${b.body}</p>
+  container.innerHTML = PORTFOLIO_DATA.beliefsQA.map((item, idx) => `
+    <div class="qa-card" id="${item.id}" data-open="${idx === 0 ? 'true' : 'false'}">
+      <button type="button" onclick="toggleBeliefQA('${item.id}')"
+        class="w-full text-left p-5 flex items-start justify-between gap-4">
+        <div>
+          <div class="font-mono-label text-[11px] uppercase text-[#666666] mb-1">Q${idx + 1} · ${item.tag}</div>
+          <h3 class="text-base font-semibold text-[#111111] leading-snug">${item.question}</h3>
+        </div>
+        <span class="qa-icon font-mono-label text-sm text-[#111111] shrink-0 mt-1">${idx === 0 ? '−' : '+'}</span>
+      </button>
+      <div class="qa-answer px-5 pb-5 pt-1 border-t hairline">
+        <p class="text-sm text-[#222222] leading-relaxed mt-3">${item.answer}</p>
+        <p class="font-mono-label text-xs text-[#666666] mt-3">Takeaway: ${item.takeaway}</p>
+      </div>
     </div>
   `).join('');
+}
+
+function toggleBeliefQA(id) {
+  const card = document.getElementById(id);
+  if (!card) return;
+  const isOpen = card.getAttribute('data-open') === 'true';
+  card.setAttribute('data-open', isOpen ? 'false' : 'true');
+  const icon = card.querySelector('.qa-icon');
+  if (icon) icon.textContent = isOpen ? '+' : '−';
+}
+
+function setAllBeliefsQA(open) {
+  document.querySelectorAll('.qa-card').forEach(card => {
+    card.setAttribute('data-open', open ? 'true' : 'false');
+    const icon = card.querySelector('.qa-icon');
+    if (icon) icon.textContent = open ? '−' : '+';
+  });
 }
 
 function applyScorecardPreset(key) {
@@ -303,15 +337,81 @@ function printCV() {
 
 // ---------- MARKET ANALYSIS & LIVE PUBLIC APIs ----------
 function renderMarketOverview() {
-  const container = document.getElementById('market-pillars');
-  if (!container) return;
-  container.innerHTML = PORTFOLIO_DATA.marketAnalysis.pillars.map(p => `
-    <div class="box p-5">
-      <h3 class="text-base font-semibold text-[#111111] mb-2.5">${p.title}</h3>
-      <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#222222]">
-        ${p.points.map(pt => `<li>${pt}</li>`).join('')}
-      </ul>
-    </div>
+  const pillarsEl = document.getElementById('market-pillars');
+  if (pillarsEl) {
+    pillarsEl.innerHTML = PORTFOLIO_DATA.marketAnalysis.pillars.map(p => `
+      <div class="box p-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
+          <h3 class="text-base font-semibold text-[#111111]">${p.title}</h3>
+          <div class="font-mono-label text-[11px] text-[#666666]">
+            ${p.sourceDate} ·
+            <a class="editorial-link" href="${p.sourceUrl}" ${p.sourceUrl.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${p.sourceLabel} ↗</a>
+          </div>
+        </div>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#222222]">
+          ${p.points.map(pt => `<li>${pt}</li>`).join('')}
+        </ul>
+      </div>
+    `).join('');
+  }
+
+  const oppEl = document.getElementById('market-opportunities');
+  if (oppEl) {
+    oppEl.innerHTML = PORTFOLIO_DATA.marketAnalysis.opportunities.map(o => `
+      <div class="box-white p-4">
+        <div class="flex items-baseline justify-between gap-2 mb-1">
+          <h4 class="text-sm font-semibold text-[#111111]">${o.title}</h4>
+          <span class="font-mono-label text-[10px] uppercase text-[#666666]">${o.horizon}</span>
+        </div>
+        <p class="text-xs text-[#333333] leading-relaxed mb-1.5"><strong>Market Gap:</strong> ${o.gap}</p>
+        <p class="text-xs text-[#666666] leading-relaxed"><strong>Angle:</strong> ${o.angle}</p>
+      </div>
+    `).join('');
+  }
+
+  renderFundingRounds();
+}
+
+function setMarketSectorFilter(sector) {
+  activeMarketSector = sector;
+  document.querySelectorAll('[data-mkt-sector]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mktSector === sector);
+  });
+  renderFundingRounds();
+}
+
+function renderFundingRounds() {
+  const tbody = document.getElementById('funding-rounds-body');
+  if (!tbody) return;
+  const query = (document.getElementById('funding-search')?.value || '').trim().toLowerCase();
+
+  const rounds = PORTFOLIO_DATA.marketAnalysis.fundingRounds.filter(r => {
+    const matchSector = activeMarketSector === 'All' || r.sector.toLowerCase().includes(activeMarketSector.toLowerCase());
+    const matchQuery = !query ||
+      r.company.toLowerCase().includes(query) ||
+      r.sector.toLowerCase().includes(query) ||
+      r.investors.toLowerCase().includes(query);
+    return matchSector && matchQuery;
+  });
+
+  if (rounds.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-xs text-[#666666]">No tracked funding rounds match "${escapeHtml(query)}".</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rounds.map(r => `
+    <tr class="bg-white hover:bg-[#fafafa]">
+      <td class="p-2.5 font-medium text-[#111111]">
+        <a class="editorial-link" href="${r.url}" ${r.internal ? '' : 'target="_blank" rel="noopener"'}>${r.company}</a>
+      </td>
+      <td class="p-2.5 text-[#666666]">${r.sector}</td>
+      <td class="p-2.5 font-mono-label text-[#111111]">${r.amount} <span class="text-[#666666]">(${r.stage})</span></td>
+      <td class="p-2.5 text-[#333333]">${r.investors}</td>
+      <td class="p-2.5 font-mono-label text-[#666666] whitespace-nowrap">${r.date}</td>
+      <td class="p-2.5 text-[#666666]">
+        <a class="editorial-link" href="${r.url}" ${r.internal ? '' : 'target="_blank" rel="noopener"'}>${r.source} ↗</a>
+      </td>
+    </tr>
   `).join('');
 }
 
@@ -326,19 +426,28 @@ async function runLiveHealthcareApis(overrideTerm) {
   const query = (overrideTerm || (input ? input.value : '') || 'GLP-1 obesity').trim();
   const ctEl = document.getElementById('ct-results');
   const epmcEl = document.getElementById('epmc-results');
+  const fdaEl = document.getElementById('fda-results');
+  const hnEl = document.getElementById('hn-results');
   const statusEl = document.getElementById('api-status');
   if (!ctEl || !epmcEl) return;
 
-  if (statusEl) statusEl.textContent = `Querying ClinicalTrials.gov & Europe PMC for "${query}"...`;
+  if (statusEl) statusEl.textContent = `Refreshing live feeds for "${query}" across ClinicalTrials.gov, Europe PMC, openFDA & Hacker News...`;
   ctEl.innerHTML = `<p class="text-xs text-[#666666]">Loading recruiting trials in France...</p>`;
-  epmcEl.innerHTML = `<p class="text-xs text-[#666666]">Loading recent biomedical papers...</p>`;
+  epmcEl.innerHTML = `<p class="text-xs text-[#666666]">Loading biomedical publications...</p>`;
+  if (fdaEl) fdaEl.innerHTML = `<p class="text-xs text-[#666666]">Loading FDA 510(k) clearances...</p>`;
+  if (hnEl) hnEl.innerHTML = `<p class="text-xs text-[#666666]">Loading recent startup &amp; AI discussions...</p>`;
 
   const ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(query)}&query.locn=France&filter.overallStatus=RECRUITING&pageSize=4&format=json`;
   const epmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(query)}&format=json&pageSize=4&sort_date=y`;
+  const fdaQuery = query.split(/\s+/)[0] || 'diagnostic';
+  const fdaUrl = `https://api.fda.gov/device/510k.json?search=device_name:${encodeURIComponent(fdaQuery)}&sort=decision_date:desc&limit=4`;
+  const hnUrl = `https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(query + ' startup OR biotech OR health')}&tags=story&hitsPerPage=4`;
 
-  const [ctRes, epmcRes] = await Promise.allSettled([
+  const [ctRes, epmcRes, fdaRes, hnRes] = await Promise.allSettled([
     fetch(ctUrl).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-    fetch(epmcUrl).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    fetch(epmcUrl).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch(fdaUrl).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch(hnUrl).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   ]);
 
   if (ctRes.status === 'fulfilled') {
@@ -351,11 +460,12 @@ async function runLiveHealthcareApis(overrideTerm) {
         const nct = p.identificationModule?.nctId || '';
         const title = p.identificationModule?.briefTitle || 'Untitled Study';
         const sponsor = p.sponsorCollaboratorsModule?.leadSponsor?.name || 'Sponsor N/A';
-        const phases = (p.designModule?.phases || []).join(', ') || 'Observational / N/A';
+        const updated = p.statusModule?.lastUpdateSubmitDate || 'N/A';
+        const phases = (p.designModule?.phases || []).join(', ') || 'Observational';
         return `
           <div class="border-b hairline pb-2.5 last:border-b-0 last:pb-0">
             <div class="flex items-center justify-between gap-2 text-[11px] font-mono-label text-[#666666]">
-              <span>${escapeHtml(nct)} · ${escapeHtml(phases)}</span>
+              <span>${escapeHtml(nct)} · ${escapeHtml(phases)} · Updated ${escapeHtml(updated)}</span>
               <a class="editorial-link" href="https://clinicaltrials.gov/study/${encodeURIComponent(nct)}" target="_blank" rel="noopener">View ↗</a>
             </div>
             <div class="text-xs font-medium text-[#111111] mt-0.5">${escapeHtml(title)}</div>
@@ -365,7 +475,7 @@ async function runLiveHealthcareApis(overrideTerm) {
       }).join('');
     }
   } else {
-    ctEl.innerHTML = `<p class="text-xs text-[#666666]">ClinicalTrials.gov request unavailable right now.</p>`;
+    ctEl.innerHTML = `<p class="text-xs text-[#666666]">ClinicalTrials.gov feed unavailable right now.</p>`;
   }
 
   if (epmcRes.status === 'fulfilled') {
@@ -376,12 +486,12 @@ async function runLiveHealthcareApis(overrideTerm) {
       epmcEl.innerHTML = results.map(r => {
         const title = r.title || 'Untitled';
         const journal = r.journalTitle || r.pubType || 'Preprint / Journal';
-        const year = r.pubYear || '';
+        const date = r.firstPublicationDate || r.pubYear || '';
         const link = r.pmid ? `https://europepmc.org/article/MED/${encodeURIComponent(r.pmid)}` : `https://europepmc.org/search?query=${encodeURIComponent(title)}`;
         return `
           <div class="border-b hairline pb-2.5 last:border-b-0 last:pb-0">
             <div class="flex items-center justify-between gap-2 text-[11px] font-mono-label text-[#666666]">
-              <span>${escapeHtml(journal)} (${escapeHtml(year)})</span>
+              <span>${escapeHtml(journal)} · ${escapeHtml(date)}</span>
               <a class="editorial-link" href="${link}" target="_blank" rel="noopener">Read ↗</a>
             </div>
             <div class="text-xs font-medium text-[#111111] mt-0.5">${escapeHtml(title)}</div>
@@ -390,16 +500,74 @@ async function runLiveHealthcareApis(overrideTerm) {
       }).join('');
     }
   } else {
-    epmcEl.innerHTML = `<p class="text-xs text-[#666666]">Europe PMC request unavailable right now.</p>`;
+    epmcEl.innerHTML = `<p class="text-xs text-[#666666]">Europe PMC feed unavailable right now.</p>`;
+  }
+
+  if (fdaEl) {
+    if (fdaRes.status === 'fulfilled') {
+      const devices = fdaRes.value.results || [];
+      if (devices.length === 0) {
+        fdaEl.innerHTML = `<p class="text-xs text-[#666666]">No recent FDA 510(k) clearances found for "${escapeHtml(fdaQuery)}".</p>`;
+      } else {
+        fdaEl.innerHTML = devices.map(d => {
+          const kNum = d.k_number || '';
+          const name = d.device_name || 'Medical Device';
+          const applicant = d.applicant || 'Applicant N/A';
+          const date = d.decision_date || '';
+          const url = kNum ? `https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=${encodeURIComponent(kNum)}` : 'https://open.fda.gov/';
+          return `
+            <div class="border-b hairline pb-2.5 last:border-b-0 last:pb-0">
+              <div class="flex items-center justify-between gap-2 text-[11px] font-mono-label text-[#666666]">
+                <span>${escapeHtml(kNum)} · Cleared ${escapeHtml(date)}</span>
+                <a class="editorial-link" href="${url}" target="_blank" rel="noopener">FDA ↗</a>
+              </div>
+              <div class="text-xs font-medium text-[#111111] mt-0.5">${escapeHtml(name)}</div>
+              <div class="text-[11px] text-[#666666] mt-0.5">${escapeHtml(applicant)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    } else {
+      fdaEl.innerHTML = `<p class="text-xs text-[#666666]">No matching FDA 510(k) records or feed temporarily unavailable.</p>`;
+    }
+  }
+
+  if (hnEl) {
+    if (hnRes.status === 'fulfilled') {
+      const hits = hnRes.value.hits || [];
+      if (hits.length === 0) {
+        hnEl.innerHTML = `<p class="text-xs text-[#666666]">No recent startup stories found for "${escapeHtml(query)}".</p>`;
+      } else {
+        hnEl.innerHTML = hits.map(h => {
+          const title = h.title || 'Untitled';
+          const url = h.url || `https://news.ycombinator.com/item?id=${encodeURIComponent(h.objectID)}`;
+          const date = h.created_at ? h.created_at.slice(0, 10) : '';
+          let host = 'news.ycombinator.com';
+          try { host = new URL(url).hostname.replace(/^www\./, ''); } catch {}
+          return `
+            <div class="border-b hairline pb-2.5 last:border-b-0 last:pb-0">
+              <div class="flex items-center justify-between gap-2 text-[11px] font-mono-label text-[#666666]">
+                <span>${escapeHtml(host)} · ${escapeHtml(date)}</span>
+                <a class="editorial-link" href="${url}" target="_blank" rel="noopener">Open ↗</a>
+              </div>
+              <div class="text-xs font-medium text-[#111111] mt-0.5">${escapeHtml(title)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    } else {
+      hnEl.innerHTML = `<p class="text-xs text-[#666666]">Startup news feed unavailable right now.</p>`;
+    }
   }
 
   if (statusEl) {
-    statusEl.textContent = `Live results for "${query}" · ClinicalTrials.gov v2 & Europe PMC`;
+    const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    statusEl.textContent = `Live feeds synced at ${now} for "${query}" · Sources: ClinicalTrials.gov, Europe PMC, openFDA, HN Algolia`;
   }
 }
 
-// ---------- SOURCING, DISPATCHES & MAP ----------
-function renderSourcingAndDispatches() {
+// ---------- SOURCING & HEALTHCARE MAP ----------
+function renderSourcing() {
   const srcEl = document.getElementById('sourcing-list');
   if (srcEl) {
     srcEl.innerHTML = PORTFOLIO_DATA.sourcing.map(s => `
@@ -415,35 +583,72 @@ function renderSourcingAndDispatches() {
       </div>
     `).join('');
   }
+}
 
-  const dispListEl = document.getElementById('dispatches-list');
-  if (dispListEl) {
-    dispListEl.innerHTML = PORTFOLIO_DATA.dispatches.map(d => `
-      <button type="button" onclick="selectDispatch('${d.id}')" data-dispatch="${d.id}"
-        class="w-full text-left p-4 border hairline transition-colors ${d.id === activeDispatchId ? 'bg-[#fafafa] border-[#111111]' : 'bg-white hover:bg-[#fafafa]'}">
-        <div class="font-mono-label text-[11px] text-[#666666]">${d.date}</div>
-        <div class="text-sm font-semibold text-[#111111] mt-0.5">${d.title}</div>
-        <p class="text-xs text-[#666666] mt-1">${d.summary}</p>
-      </button>
-    `).join('');
+// ---------- NOTES & THOUGHTS JOURNAL ----------
+function setNoteCategory(cat) {
+  activeNoteCategory = cat;
+  document.querySelectorAll('[data-note-cat]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.noteCat === cat);
+  });
+  const matching = getFilteredNotes();
+  if (matching.length > 0 && !matching.some(n => n.id === activeNoteId)) {
+    activeNoteId = matching[0].id;
+  }
+  renderNotes();
+}
+
+function getFilteredNotes() {
+  const sorted = [...PORTFOLIO_DATA.notes].sort((a, b) => b.date.localeCompare(a.date));
+  return activeNoteCategory === 'All'
+    ? sorted
+    : sorted.filter(n => n.category === activeNoteCategory);
+}
+
+function selectNote(id) {
+  activeNoteId = id;
+  window.location.hash = `#notes/${id}`;
+}
+
+function copyNoteLink() {
+  const url = `${window.location.origin}${window.location.pathname}#notes/${activeNoteId}`;
+  navigator.clipboard.writeText(url).then(() => showToast('Note link copied'));
+}
+
+function renderNotes() {
+  const listEl = document.getElementById('notes-list');
+  const readerEl = document.getElementById('note-reader');
+  if (!listEl || !readerEl) return;
+
+  const notes = getFilteredNotes();
+  if (notes.length === 0) {
+    listEl.innerHTML = `<p class="text-xs text-[#666666]">No notes in this category.</p>`;
+    readerEl.innerHTML = '';
+    return;
   }
 
-  renderActiveDispatch();
-}
+  const current = notes.find(n => n.id === activeNoteId) || notes[0];
+  activeNoteId = current.id;
 
-function selectDispatch(id) {
-  activeDispatchId = id;
-  renderSourcingAndDispatches();
-}
+  listEl.innerHTML = notes.map(n => `
+    <button type="button" onclick="selectNote('${n.id}')"
+      class="w-full text-left p-4 border hairline transition-colors ${n.id === current.id ? 'bg-[#fafafa] border-[#111111]' : 'bg-white hover:bg-[#fafafa]'}">
+      <div class="flex items-center justify-between gap-2 font-mono-label text-[11px] text-[#666666]">
+        <span>${n.dateLabel}</span>
+        <span>${n.category} · ${n.readTime}</span>
+      </div>
+      <div class="text-sm font-semibold text-[#111111] mt-1">${n.title}</div>
+      <p class="text-xs text-[#666666] mt-1">${n.summary}</p>
+    </button>
+  `).join('');
 
-function renderActiveDispatch() {
-  const reader = document.getElementById('dispatch-reader');
-  const d = PORTFOLIO_DATA.dispatches.find(item => item.id === activeDispatchId) || PORTFOLIO_DATA.dispatches[0];
-  if (!reader || !d) return;
-  reader.innerHTML = `
-    <div class="font-mono-label text-xs text-[#666666] mb-1">${d.date}</div>
-    <h3 class="text-lg font-semibold text-[#111111] mb-3">${d.title}</h3>
-    <div class="text-sm text-[#222222] leading-relaxed">${d.body}</div>
+  readerEl.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <span class="font-mono-label text-xs text-[#666666]">${current.dateLabel} · ${current.category} · ${current.readTime}</span>
+      <button type="button" onclick="copyNoteLink()" class="btn-outline px-2.5 py-1 text-[11px] font-mono-label">Copy Note Link</button>
+    </div>
+    <h2 class="text-xl font-semibold text-[#111111] mb-4">${current.title}</h2>
+    <div class="text-sm text-[#222222] leading-relaxed">${current.body}</div>
   `;
 }
 
@@ -487,96 +692,150 @@ function renderMarketMap() {
 }
 
 // ---------- CV ----------
+function setCvSection(section) {
+  activeCvSection = section;
+  document.querySelectorAll('[data-cv-filter]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cvFilter === section);
+  });
+  renderCV();
+}
+
 function renderCV() {
   const el = document.getElementById('cv-printable');
   if (!el) return;
   const cv = PORTFOLIO_DATA.cv;
+  const show = key => activeCvSection === 'All' || activeCvSection === key;
+
   el.innerHTML = `
-    <div class="border-b hairline pb-4 mb-5 flex flex-wrap items-baseline justify-between gap-2">
+    <div class="border-b hairline pb-4 mb-6 flex flex-wrap items-baseline justify-between gap-3">
       <div>
         <h2 class="text-xl font-semibold text-[#111111]">Ruben Legrandjacques</h2>
-        <p class="text-sm text-[#666666]">Biomedical Engineering & e-Health · Healthcare VC Analyst Candidate</p>
+        <p class="text-sm text-[#666666]">Biomedical Engineering &amp; e-Health · Paris &amp; Europe</p>
       </div>
       <div class="text-xs font-mono-label text-[#666666] space-y-0.5 sm:text-right">
         <div id="cv-email-text">${PORTFOLIO_DATA.email}</div>
-        <div>Paris / Europe · <a class="editorial-link" href="${PORTFOLIO_DATA.linkedin}" target="_blank" rel="noopener">LinkedIn</a></div>
+        <div>Paris, France · <a class="editorial-link" href="${PORTFOLIO_DATA.linkedin}" target="_blank" rel="noopener">linkedin.com/in/legrandjacques-ruben</a></div>
       </div>
     </div>
 
-    <section class="mb-5">
-      <div class="font-mono-label text-xs uppercase text-[#666666] mb-1.5">Profile</div>
-      <p class="text-sm text-[#222222]">${cv.summary}</p>
-    </section>
+    <p class="text-sm text-[#222222] leading-relaxed mb-6">${cv.summary}</p>
 
-    <section class="mb-5">
-      <div class="font-mono-label text-xs uppercase text-[#666666] mb-2">Experience</div>
-      <div class="space-y-4">
-        ${cv.experience.map(e => `
-          <div>
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <strong class="text-sm text-[#111111]">${e.role} — ${e.org}</strong>
-              <span class="font-mono-label text-xs text-[#666666]">${e.period}</span>
+    <div class="space-y-6">
+      ${show('Professional') ? `
+      <section>
+        <div class="font-mono-label text-xs uppercase tracking-wider text-[#666666] mb-2.5">01. Professional Experience</div>
+        <div class="space-y-3">
+          ${cv.professional.map(e => `
+            <div class="cv-block p-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                <strong class="text-sm font-semibold text-[#111111]">${e.role} — ${e.org}</strong>
+                <span class="font-mono-label text-xs text-[#666666]">${e.location} · ${e.period}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 my-2">
+                ${e.metrics.map(m => `<span class="font-mono-label text-[11px] px-2 py-0.5 bg-[#fafafa] border hairline text-[#111111]">${m}</span>`).join('')}
+              </div>
+              <ul class="list-disc pl-5 space-y-1 text-sm text-[#333333]">
+                ${e.bullets.map(b => `<li>${b}</li>`).join('')}
+              </ul>
             </div>
-            <ul class="list-disc pl-5 mt-1 space-y-1 text-sm text-[#333333]">
-              ${e.bullets.map(b => `<li>${b}</li>`).join('')}
-            </ul>
-          </div>
-        `).join('')}
-      </div>
-    </section>
+          `).join('')}
+        </div>
+      </section>` : ''}
 
-    <section class="mb-5">
-      <div class="font-mono-label text-xs uppercase text-[#666666] mb-2">Education</div>
-      <div class="space-y-3">
-        ${cv.education.map(ed => `
-          <div>
-            <strong class="text-sm text-[#111111]">${ed.degree}</strong>
-            <div class="text-xs font-mono-label text-[#666666]">${ed.school}</div>
-            <p class="text-sm text-[#333333] mt-0.5">${ed.details}</p>
-          </div>
-        `).join('')}
-      </div>
-    </section>
+      ${show('Entrepreneurship') ? `
+      <section>
+        <div class="font-mono-label text-xs uppercase tracking-wider text-[#666666] mb-2.5">02. Entrepreneurship &amp; Startup Experience</div>
+        <div class="space-y-3">
+          ${cv.entrepreneurship.map(e => `
+            <div class="cv-block p-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                <strong class="text-sm font-semibold text-[#111111]">${e.role} — ${e.org}</strong>
+                <span class="font-mono-label text-xs text-[#666666]">${e.location} · ${e.period}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 my-2">
+                ${e.metrics.map(m => `<span class="font-mono-label text-[11px] px-2 py-0.5 bg-[#fafafa] border hairline text-[#111111]">${m}</span>`).join('')}
+              </div>
+              <ul class="list-disc pl-5 space-y-1 text-sm text-[#333333]">
+                ${e.bullets.map(b => `<li>${b}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+      </section>` : ''}
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2 border-t hairline">
+      ${show('Projects') ? `
       <section>
-        <div class="font-mono-label text-xs uppercase text-[#666666] mb-2">VC Toolkit & Languages</div>
-        <ul class="list-disc pl-5 space-y-1 text-sm text-[#333333]">
-          ${cv.toolkit.map(t => `<li>${t}</li>`).join('')}
-        </ul>
-      </section>
+        <div class="font-mono-label text-xs uppercase tracking-wider text-[#666666] mb-2.5">03. Key Projects &amp; Honors</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${cv.projects.map(p => `
+            <div class="cv-block p-4">
+              <div class="flex items-baseline justify-between gap-2 mb-1">
+                <span class="font-mono-label text-[11px] uppercase text-[#666666]">${p.tag}</span>
+                <span class="font-mono-label text-[11px] px-1.5 py-0.5 border hairline text-[#111111]">${p.metric}</span>
+              </div>
+              <h4 class="text-sm font-semibold text-[#111111] mb-1">${p.title}</h4>
+              <p class="text-xs text-[#333333] leading-relaxed">${p.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      </section>` : ''}
+
+      ${show('Education') ? `
       <section>
-        <div class="font-mono-label text-xs uppercase text-[#666666] mb-2">Athletics & Extracurriculars</div>
-        <ul class="list-disc pl-5 space-y-1 text-sm text-[#333333]">
-          ${cv.athletics.map(a => `<li>${a}</li>`).join('')}
-        </ul>
-      </section>
+        <div class="font-mono-label text-xs uppercase tracking-wider text-[#666666] mb-2.5">04. Education</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${cv.education.map(ed => `
+            <div class="cv-block p-4">
+              <div class="font-mono-label text-[11px] text-[#666666] mb-1">${ed.location}</div>
+              <h4 class="text-sm font-semibold text-[#111111]">${ed.degree}</h4>
+              <div class="text-xs font-mono-label text-[#444444] mt-0.5 mb-1.5">${ed.school}</div>
+              <p class="text-xs text-[#333333] leading-relaxed">${ed.details}</p>
+            </div>
+          `).join('')}
+        </div>
+      </section>` : ''}
+
+      ${show('Skills') ? `
+      <section>
+        <div class="font-mono-label text-xs uppercase tracking-wider text-[#666666] mb-2.5">05. Skills &amp; Achievements</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${cv.skillsAndAchievements.map(s => `
+            <div class="cv-block p-4">
+              <div class="font-mono-label text-xs uppercase text-[#111111] mb-2">${s.group}</div>
+              <ul class="list-disc pl-5 space-y-1 text-xs text-[#333333] leading-relaxed">
+                ${s.items.map(i => `<li>${i}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+      </section>` : ''}
     </div>
   `;
 }
 
-// ---------- COFFEE FORM (/api/coffee) ----------
-function selectCoffeeOption(type, value, btn) {
-  coffeeState[type] = value;
-  const selector = type === 'format' ? '[data-coffee-format]' : '[data-coffee-topic]';
-  document.querySelectorAll(selector).forEach(b => b.classList.remove('active'));
+// ---------- SIMPLE COFFEE / CALL FORM (/api/coffee) ----------
+function selectContactType(type, btn) {
+  coffeeState.type = type;
+  document.querySelectorAll('[data-contact-type]').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
 }
 
 function buildCoffeeMessage() {
-  const name = (document.getElementById('c-name')?.value || '').trim() || '[Your Name / Fund]';
-  const time = (document.getElementById('c-time')?.value || '').trim() || 'Flexible';
+  const name = (document.getElementById('c-name')?.value || '').trim() || '[Your Name]';
+  const social = (document.getElementById('c-social')?.value || '').trim() || '[LinkedIn / Social]';
+  const datetime = (document.getElementById('c-datetime')?.value || '').trim() || 'Flexible';
   const note = (document.getElementById('c-note')?.value || '').trim();
-  return `Hi Ruben,\n\nI saw your portfolio and would like to connect for a ${coffeeState.format}.\n\n- Topic: ${coffeeState.topic}\n- Preferred window: ${time}\n${note ? `- Note: ${note}\n` : ''}\nBest,\n${name}`;
+  return `Hi Ruben,\n\nI'd like to schedule a ${coffeeState.type}.\n\n- Name: ${name}\n- Social / LinkedIn: ${social}\n- Preferred Date & Time: ${datetime}\n- Reason / Note: ${note}\n\nBest,\n${name}`;
 }
 
 async function submitCoffeeForm(e) {
   e.preventDefault();
   const btn = document.getElementById('coffee-submit-btn');
   const statusBox = document.getElementById('coffee-status');
-  const name = (document.getElementById('c-name')?.value || '').trim() || 'Visitor';
-  const email = (document.getElementById('c-email')?.value || '').trim();
+  const name = (document.getElementById('c-name')?.value || '').trim();
+  const social = (document.getElementById('c-social')?.value || '').trim();
   const message = buildCoffeeMessage();
+  const replyEmail = social.includes('@') ? social : PORTFOLIO_DATA.email;
 
   btn.disabled = true;
   btn.textContent = 'Sending...';
@@ -586,26 +845,26 @@ async function submitCoffeeForm(e) {
     const res = await fetch('/api/coffee', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, topic: coffeeState.topic, message })
+      body: JSON.stringify({ name, email: replyEmail, topic: coffeeState.type, message })
     });
 
     if (res.ok) {
       if (statusBox) {
-        statusBox.textContent = 'Request sent. Looking forward to speaking with you.';
+        statusBox.textContent = `${coffeeState.type} request sent. Looking forward to connecting.`;
         statusBox.classList.remove('hidden');
       }
-      showToast('Coffee request sent');
+      showToast(`${coffeeState.type} request sent`);
       return;
     }
 
     const data = await res.json().catch(() => ({}));
     if (res.status === 501 || data.fallback) {
       const targetEmail = PORTFOLIO_DATA.email;
-      const mailto = `mailto:${targetEmail}?subject=${encodeURIComponent(`Coffee Chat — ${coffeeState.topic}`)}&body=${encodeURIComponent(message)}`;
+      const mailto = `mailto:${targetEmail}?subject=${encodeURIComponent(`${coffeeState.type} Request — ${name}`)}&body=${encodeURIComponent(message)}`;
       window.location.href = mailto;
       await navigator.clipboard.writeText(message).catch(() => {});
       if (statusBox) {
-        statusBox.textContent = `Opening your email client (${targetEmail}) — message also copied to clipboard.`;
+        statusBox.textContent = `Opening your email client (${targetEmail}) — request details also copied to clipboard.`;
         statusBox.classList.remove('hidden');
       }
       showToast('Opening email client');
@@ -615,21 +874,27 @@ async function submitCoffeeForm(e) {
   } catch {
     await navigator.clipboard.writeText(message).catch(() => {});
     if (statusBox) {
-      statusBox.textContent = `Could not reach /api/coffee. Your message has been copied to clipboard — paste it on LinkedIn or email ${PORTFOLIO_DATA.email}.`;
+      statusBox.textContent = `Request copied to clipboard — send via email (${PORTFOLIO_DATA.email}) or LinkedIn.`;
       statusBox.classList.remove('hidden');
     }
-    showToast('Message copied to clipboard');
+    showToast('Request copied to clipboard');
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Send Request';
+    btn.textContent = 'Send request';
   }
 }
 
-function copyCoffeeLinkedIn() {
-  const msg = buildCoffeeMessage();
-  navigator.clipboard.writeText(msg).then(() => {
-    showToast('LinkedIn message copied');
-  });
+// ---------- BACK TO TOP ----------
+function initBackToTop() {
+  const btn = document.getElementById('back-to-top');
+  if (!btn) return;
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 260);
+  }, { passive: true });
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // ---------- TICKER & VC DESK ----------
@@ -864,6 +1129,7 @@ function runDeskCommand(e) {
 // ---------- BOOTSTRAP ----------
 document.addEventListener('DOMContentLoaded', () => {
   initFundPersonalization();
+  initBackToTop();
   renderTicker();
   renderDeskKPIs();
   renderFundChart();
@@ -874,7 +1140,8 @@ document.addEventListener('DOMContentLoaded', () => {
   renderBeliefs();
   renderMemo('annette');
   renderMarketOverview();
-  renderSourcingAndDispatches();
+  renderSourcing();
+  renderNotes();
   renderMarketMap();
   renderCV();
   updateScorecard(false);

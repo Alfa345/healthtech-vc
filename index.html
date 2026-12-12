@@ -1,391 +1,718 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Homepage and VC desk</title>
-<meta name="claude:search" content="A black and white personal homepage with placeholder text and a terminal-style venture capital desk. It has a ticker, a fund multiples chart, a round math calculator, a deal flow table and a portfolio table, all using made-up sample data.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
-<style>
-/* Layout: ticker band, narrow homepage column, then a wide terminal desk sharing the same type and rules */
-:root{
-  --paper:#ffffff; --ink:#0a0a0a; --dim:#575757; --rule:#d4d4d4; --wash:#f4f4f4;
-  --display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
-  --body:"IBM Plex Sans",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--paper:#050505;--ink:#f2f2f2;--dim:#a3a3a3;--rule:#2e2e2e;--wash:#121212;color-scheme:dark}
-}
-:root[data-theme="dark"]{--paper:#050505;--ink:#f2f2f2;--dim:#a3a3a3;--rule:#2e2e2e;--wash:#121212;color-scheme:dark}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruben Legrandjacques — Healthcare VC &amp; Biomedical Engineering</title>
+  <meta name="description" content="Ruben Legrandjacques — Biomedical Engineering & e-Health student, Healthcare VC Analyst candidate in Paris & Europe." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-*{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body)}
-a{color:inherit;text-underline-offset:3px}
-a:hover{background:var(--ink);color:var(--paper)}
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.wrap{max-width:1152px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.narrow{max-width:712px}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="bg-white text-[#111111] min-h-screen flex flex-col">
 
-/* ticker */
-.tape{background:var(--ink);color:var(--paper);overflow:hidden;font:500 12.5px/1 var(--mono);white-space:nowrap}
-.tape-track{display:flex;width:max-content;animation:roll 48s linear infinite}
-.tape:hover .tape-track{animation-play-state:paused}
-.tape-set{display:flex}
-.tape-set span{padding:10px 20px}
-@keyframes roll{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.tape{overflow-x:auto}.tape-track{animation:none}}
-
-/* shared type */
-nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding-block:20px;font:500 13px var(--mono);text-transform:uppercase}
-nav .spacer{flex:1}
-h1{font:700 clamp(3rem,11vw,6rem)/.95 var(--display);text-transform:uppercase;margin:40px 0 12px;text-wrap:balance}
-h2{font:700 1.35rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;border-bottom:3px solid var(--ink);padding-bottom:6px;margin:0 0 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
-h2 small{font:400 12px var(--mono);color:var(--dim);letter-spacing:0;text-transform:none}
-h3{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:20px 0 6px}
-.stamp{font:400 13px var(--mono);color:var(--dim);margin:0 0 28px}
-.ph{border-bottom:1px dashed var(--dim)}
-.home section{margin-top:44px}
-ul.plain{list-style:square;margin:0;padding-left:20px}
-ul.plain li{padding-block:3px;overflow-wrap:anywhere}
-button{font:500 12px var(--mono);text-transform:uppercase;background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:6px 10px;cursor:pointer;border-radius:0}
-button:hover,button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-input{font:500 14px var(--mono);background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:0;padding:8px 10px;width:100%;min-width:0}
-input::placeholder{color:var(--dim)}
-
-/* desk */
-.desk{margin-top:72px;border-top:3px solid var(--ink)}
-.deskbar{background:var(--ink);color:var(--paper)}
-.deskbar .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between;padding-block:14px}
-.deskbar strong{font:700 1.8rem/1 var(--display);text-transform:uppercase;letter-spacing:.04em}
-.deskbar span{font:500 12px var(--mono);text-transform:uppercase}
-.cmd{display:grid;grid-template-columns:1fr auto;margin-top:20px}
-.cmd button{padding-inline:20px;background:var(--ink);color:var(--paper)}
-.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.status{font:400 12px var(--mono);color:var(--dim);margin:8px 0 0;min-height:1.6em}
-.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-block:20px 40px}
-.stats div{background:var(--paper);padding:12px}
-.stats dt{font:500 11px var(--mono);text-transform:uppercase;color:var(--dim)}
-.stats dd{margin:4px 0 0;font:600 1.5rem/1.2 var(--mono);font-variant-numeric:tabular-nums}
-@media (max-width:880px){.stats{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:460px){.stats{grid-template-columns:repeat(2,1fr)}}
-.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px}
-.grid>*{min-width:0}
-@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-.panel{margin-bottom:48px;scroll-margin-top:12px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.tools input{max-width:240px;padding-block:5px}
-
-/* chart */
-#chart{position:relative;width:100%}
-#chart svg{display:block;width:100%;height:280px;touch-action:pan-y}
-#chart text{font:400 11px var(--mono);fill:var(--dim)}
-#chart text.lbl{fill:var(--ink);font-weight:600}
-.gridline{stroke:var(--rule);stroke-width:1}
-.par{stroke:var(--dim);stroke-width:1}
-.tvpi{fill:none;stroke:var(--ink);stroke-width:2.5}
-.dpi{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}
-.area{fill:var(--wash)}
-.cross{stroke:var(--ink);stroke-width:1}
-.readout{font:500 12px var(--mono);margin:6px 0 0}
-
-/* calculator */
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fields label{font:500 11px var(--mono);text-transform:uppercase;color:var(--dim);display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
-.out{margin:16px 0 8px;border-top:1px solid var(--ink)}
-.out div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding-block:6px;font:500 13px var(--mono)}
-.out dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
-.note{font-size:13px;color:var(--dim);margin:0}
-
-/* tables */
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font:400 13px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule)}
-th{font-weight:600;font-size:11px;text-transform:uppercase;color:var(--dim);border-bottom-color:var(--ink)}
-th button{border:0;padding:0;font:inherit;text-transform:uppercase;color:inherit}
-.num{text-align:right}
-tbody tr:hover{background:var(--wash)}
-tfoot td{font-weight:600;border-top:1px solid var(--ink)}
-.tag{display:inline-block;padding:1px 6px;border:1px solid var(--ink);font-size:11px;text-transform:uppercase}
-.tag.term{background:var(--ink);color:var(--paper)}
-.tag.screen{border-style:dashed}
-.tag.pass{border-color:transparent;color:var(--dim);text-decoration:line-through}
-.bar{position:relative;width:140px;height:10px;background:var(--wash)}
-.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
-.bar b{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--dim)}
-.wire{list-style:none;margin:0;padding:0}
-.wire li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--rule);padding-block:10px;font-size:14px}
-.wire time{font:600 12px/1.9 var(--mono);text-transform:uppercase}
-footer{border-top:3px solid var(--ink);font:400 12px var(--mono);color:var(--dim)}
-footer .wrap{padding-block:20px 32px}
-</style>
-
-<div class="tape" aria-label="Sample portfolio ticker"><div class="tape-track" id="tape"></div></div>
-
-<div class="home wrap narrow" id="home">
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#desk">VC desk</a>
-    <span class="spacer"></span>
-    <button type="button" id="invert">Invert</button>
-  </nav>
-
-  <h1>Your Name</h1>
-  <p class="stamp">Last updated December 12, 2026</p>
-  <p>Hello. I'm <span class="ph">Your Name</span>, an <span class="ph">early-stage investor and data person</span> based in <span class="ph">your city</span>. This is where I keep my work, my notes and the numbers I watch. Swap this paragraph for two or three sentences of your own.</p>
-
-  <section>
-    <h2>Contact</h2>
-    <ul class="plain">
-      <li>Email: <span class="ph" id="email">you@example.com</span> <button type="button" id="copy">Copy</button></li>
-      <li>Social: <span class="ph">@yourhandle</span></li>
-      <li>Writing: <span class="ph">yoursite.example/notes</span></li>
-      <li>Reading list: <span class="ph">yoursite.example/books</span></li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Selected work</h2>
-    <h3>Investing</h3>
-    <ul class="plain">
-      <li><span class="ph">Seed pricing tracker: what rounds cost each quarter</span></li>
-      <li><span class="ph">Investment memo template I use before every check</span></li>
-    </ul>
-    <h3>Building</h3>
-    <ul class="plain">
-      <li><span class="ph">A dashboard that flags portfolio companies short on runway</span></li>
-      <li><span class="ph">A small tool for comparing term sheets side by side</span></li>
-    </ul>
-    <h3>Writing and teaching</h3>
-    <ul class="plain">
-      <li><span class="ph">Essay: how I decide to pass</span></li>
-      <li><span class="ph">Workshop: cap tables for first-time founders</span></li>
-    </ul>
-  </section>
-</div>
-
-<main class="desk" id="desk">
-  <div class="deskbar"><div class="wrap"><strong>VC desk</strong><span>Sample data · fictional fund and companies · as of Sep 30, 2026</span></div></div>
-  <div class="wrap">
-    <form class="cmd" id="cmd" autocomplete="off">
-      <input id="cmdline" aria-label="Command line" placeholder="DEALS, PORT or a company">
-      <button type="submit">Go</button>
-    </form>
-    <div class="keys">
-      <button type="button" data-go="fund">1 Fund</button>
-      <button type="button" data-go="calc">2 Round math</button>
-      <button type="button" data-go="deals">3 Deals</button>
-      <button type="button" data-go="port">4 Portfolio</button>
-      <button type="button" data-go="notes">5 Notes</button>
-    </div>
-    <p class="status" id="status" role="status">Press Enter to run a command. HELP lists them all.</p>
-
-    <dl class="stats" id="stats"></dl>
-
-    <div class="grid">
-      <section class="panel" id="fund">
-        <h2>Fund multiples <small>Solid: TVPI · Dashed: DPI</small></h2>
-        <div class="tools" id="ranges">
-          <button type="button" data-n="5" aria-pressed="false">1Y</button>
-          <button type="button" data-n="13" aria-pressed="false">3Y</button>
-          <button type="button" data-n="18" aria-pressed="true">All</button>
-        </div>
-        <div id="chart"></div>
-        <p class="readout" id="readout"></p>
-      </section>
-
-      <section class="panel" id="calc">
-        <h2>Round math <small>$ millions</small></h2>
-        <div class="fields">
-          <label>Pre-money<input id="pre" type="number" min="0" step="1" value="20" inputmode="decimal"></label>
-          <label>Round size<input id="raise" type="number" min="0" step="0.5" value="5" inputmode="decimal"></label>
-          <label>Your check<input id="check" type="number" min="0" step="0.25" value="1" inputmode="decimal"></label>
-          <label>Exit value<input id="exit" type="number" min="0" step="10" value="250" inputmode="decimal"></label>
-          <label>Later dilution %<input id="dil" type="number" min="0" max="100" step="5" value="40" inputmode="decimal"></label>
-        </div>
-        <dl class="out" id="out" aria-live="polite"></dl>
-        <p class="note" id="calcnote"></p>
-      </section>
-    </div>
-
-    <section class="panel" id="deals">
-      <h2>Deal flow <small id="count"></small></h2>
-      <div class="tools" id="stages"></div>
-      <div class="tools"><input id="search" type="search" aria-label="Search deals" placeholder="Search company or sector"></div>
-      <div class="scroll"><table>
-        <thead><tr id="dealhead"></tr></thead>
-        <tbody id="dealrows"></tbody>
-      </table></div>
-    </section>
-
-    <section class="panel" id="port">
-      <h2>Portfolio <small>Line on each bar marks 1.0x cost</small></h2>
-      <div class="scroll"><table>
-        <thead><tr><th>Company</th><th>Sector</th><th>Entry</th><th class="num">Cost $M</th><th class="num">Value $M</th><th class="num">Multiple</th><th>0x to 3.5x</th></tr></thead>
-        <tbody id="portrows"></tbody>
-        <tfoot id="portfoot"></tfoot>
-      </table></div>
-    </section>
-
-    <section class="panel" id="notes">
-      <h2>Desk notes</h2>
-      <ul class="wire">
-        <li><time>Sep 30</time><span>Q3 marks posted. Quillmoor Labs accounts for the largest share of the gain.</span></li>
-        <li><time>Sep 22</time><span>Term sheet out to Nightjar Security for its Series A.</span></li>
-        <li><time>Sep 09</time><span>Passed on Glasswort Bio. The round is too large for this fund's check size.</span></li>
-        <li><time>Aug 28</time><span>Morrowgate references came back strong. Moving to terms.</span></li>
-      </ul>
-    </section>
+  <!-- Monochrome Watchlist Ticker -->
+  <div class="ticker-wrap">
+    <div id="ticker-track" class="ticker-track"></div>
   </div>
-</main>
 
-<footer><div class="wrap">Every company, price and return on this page is invented for layout. Nothing here is investment advice.</div></footer>
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b hairline">
+    <div class="max-w-3xl mx-auto px-5 h-14 flex items-center justify-between">
+      <a href="#home" class="font-mono-label text-xs tracking-wider uppercase text-[#111111] font-medium whitespace-nowrap">
+        RUBEN LEGRANDJACQUES
+      </a>
 
-<script>
-(function(){
-const $=id=>document.getElementById(id);
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const m=v=>'$'+v.toFixed(1)+'M';
-const x=v=>v.toFixed(2)+'x';
+      <nav class="hidden md:flex items-center gap-3.5 text-[13px]">
+        <a href="#home" data-nav="home" class="nav-link">Home</a>
+        <a href="#desk" data-nav="desk" class="nav-link whitespace-nowrap">VC desk</a>
+        <a href="#market" data-nav="market" class="nav-link">Market</a>
+        <a href="#beliefs" data-nav="beliefs" class="nav-link">Beliefs</a>
+        <a href="#memos" data-nav="memos" class="nav-link">Memos</a>
+        <a href="#sourcing" data-nav="sourcing" class="nav-link">Sourcing</a>
+        <a href="#notes" data-nav="notes" class="nav-link">Notes</a>
+        <a href="#cv" data-nav="cv" class="nav-link">CV</a>
+        <a href="#coffee" data-nav="coffee" class="nav-link">Coffee</a>
+      </nav>
 
-const portfolio=[
-  ['Quillmoor Labs','QUIL','Data infra','Seed, Q2 2022',3.0,9.6,0.20],
-  ['Tessellate Grid','TESS','Climate','Series A, Q4 2022',5.0,8.5,-0.10],
-  ['Orrery Health','ORRY','Health','Seed, Q1 2023',2.5,5.5,0.15],
-  ['Palewire','PALE','Security','Series A, Q3 2023',4.5,7.2,0.10],
-  ['Mosswork Robotics','MOSS','Robotics','Seed, Q4 2023',3.0,4.2,0.00],
-  ['Ledgerfen','LFEN','Fintech','Series A, Q2 2024',4.0,6.0,0.05],
-  ['Harbor Finch','FNCH','Dev tools','Seed, Q4 2024',2.5,3.5,-0.05],
-  ['Brindle Freight','BRDL','Logistics','Seed, Q2 2025',3.5,3.5,0.00]
-];
-const fund={size:50,called:32,dist:6.4};
-const cost=portfolio.reduce((a,p)=>a+p[4],0), value=portfolio.reduce((a,p)=>a+p[5],0);
+      <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu"
+        class="md:hidden btn-outline px-2.5 py-1 text-xs font-mono-label">
+        Menu
+      </button>
+    </div>
 
-/* ticker */
-const item=p=>{const d=p[6];return '<span>'+p[1]+' '+x(p[5]/p[4])+' '+(d>0?'▲ '+d.toFixed(2):d<0?'▼ '+Math.abs(d).toFixed(2):'— 0.00')+'</span>'};
-const set='<div class="tape-set">'+portfolio.map(item).join('')+portfolio.map(item).join('')+'</div>';
-$('tape').innerHTML=set+set.replace('tape-set"','tape-set" aria-hidden="true"');
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t hairline bg-[#fafafa] px-5 py-3">
+      <div class="flex flex-col gap-2.5 text-sm">
+        <a href="#home" data-nav="home" class="nav-link">Home</a>
+        <a href="#desk" data-nav="desk" class="nav-link">VC desk</a>
+        <a href="#market" data-nav="market" class="nav-link">Market</a>
+        <a href="#beliefs" data-nav="beliefs" class="nav-link">Beliefs</a>
+        <a href="#memos" data-nav="memos" class="nav-link">Memos</a>
+        <a href="#sourcing" data-nav="sourcing" class="nav-link">Sourcing</a>
+        <a href="#notes" data-nav="notes" class="nav-link">Notes &amp; Thoughts</a>
+        <a href="#cv" data-nav="cv" class="nav-link">CV</a>
+        <a href="#coffee" data-nav="coffee" class="nav-link">Coffee / Call</a>
+      </div>
+    </div>
+  </header>
 
-/* stats */
-$('stats').innerHTML=[['Fund size',m(fund.size)],['Called',m(fund.called)],['Distributed',m(fund.dist)],['Value held',m(value)],['TVPI',x((value+fund.dist)/fund.called)],['DPI',x(fund.dist/fund.called)]]
-  .map(s=>'<div><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>').join('');
+  <!-- Main Single-Column Container -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-5 py-10 sm:py-14">
 
-/* portfolio */
-$('portrows').innerHTML=portfolio.map(p=>{const k=p[5]/p[4];return '<tr><td>'+p[0]+'</td><td>'+p[2]+'</td><td>'+p[3]+'</td><td class="num">'+p[4].toFixed(1)+'</td><td class="num">'+p[5].toFixed(1)+'</td><td class="num">'+x(k)+'</td><td><div class="bar"><i style="width:'+(k/3.5*100)+'%"></i><b style="left:'+(1/3.5*100)+'%"></b></div></td></tr>'}).join('');
-$('portfoot').innerHTML='<tr><td>Total</td><td></td><td></td><td class="num">'+cost.toFixed(1)+'</td><td class="num">'+value.toFixed(1)+'</td><td class="num">'+x(value/cost)+'</td><td></td></tr>';
+    <!-- Subtle ?fund= Personalization Note -->
+    <p id="fund-note" class="hidden text-xs font-mono-label text-[#666666] mb-6 pb-3 border-b hairline"></p>
 
-/* chart */
-const Q=[],T=[1,.96,.93,.95,.98,1.04,1.08,1.12,1.19,1.22,1.27,1.31,1.38,1.44,1.49,1.57,1.63,1.70],
-      D=[0,0,0,0,0,0,0,0,0,0,0,0,0,.08,.08,.14,.14,.20];
-for(let i=0,q=2,y=22;i<18;i++){Q.push('Q'+q+' '+y);if(++q>4){q=1;y++}}
-let span=18;
-const say=i=>{$('readout').textContent=Q[i]+' · TVPI '+x(T[i])+' · DPI '+x(D[i])};
-function draw(){
-  const W=Math.max(280,$('chart').clientWidth),H=280,L=40,R=48,Tp=12,B=26,from=18-span;
-  const X=i=>L+(i-from)/(span-1)*(W-L-R), Y=v=>Tp+(1-v/2)*(H-Tp-B);
-  const idx=Array.from({length:span},(_,i)=>from+i);
-  const path=a=>idx.map((i,k)=>(k?'L':'M')+X(i).toFixed(1)+' '+Y(a[i]).toFixed(1)).join('');
-  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sample fund TVPI and DPI by quarter">';
-  s+='<path class="area" d="'+path(T)+'L'+X(17)+' '+Y(0)+'L'+X(from)+' '+Y(0)+'Z"/>';
-  [0,.5,1,1.5,2].forEach(v=>{s+='<line class="'+(v===1?'par':'gridline')+'" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text x="0" y="'+(Y(v)+4)+'">'+v.toFixed(1)+'x</text>'});
-  const step=Math.ceil(span/Math.max(2,Math.floor((W-L-R)/70)));
-  idx.forEach(i=>{if((17-i)%step===0){const a=i===from?'start':'middle';s+='<text text-anchor="'+a+'" x="'+X(i)+'" y="'+(H-6)+'">'+Q[i]+'</text>'}});
-  s+='<path class="tvpi" d="'+path(T)+'"/><path class="dpi" d="'+path(D)+'"/>';
-  [T,D].forEach(a=>{s+='<circle cx="'+X(17)+'" cy="'+Y(a[17])+'" r="3.5" fill="currentColor"/><text class="lbl" x="'+(X(17)+8)+'" y="'+(Y(a[17])+4)+'">'+x(a[17])+'</text>'});
-  s+='<line class="cross" id="cross" y1="'+Tp+'" y2="'+Y(0)+'" x1="0" x2="0" visibility="hidden"/></svg>';
-  $('chart').innerHTML=s;
-  const svg=$('chart').firstChild;
-  svg.addEventListener('pointermove',e=>{
-    const px=(e.clientX-svg.getBoundingClientRect().left)/svg.getBoundingClientRect().width*W;
-    const i=Math.min(17,Math.max(from,Math.round(from+(px-L)/(W-L-R)*(span-1))));
-    const c=$('cross');c.setAttribute('x1',X(i));c.setAttribute('x2',X(i));c.setAttribute('visibility','visible');say(i);
-  });
-  svg.addEventListener('pointerleave',()=>{$('cross').setAttribute('visibility','hidden');say(17)});
-}
-$('ranges').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;span=+b.dataset.n;[...$('ranges').children].forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
-draw();say(17);
-let last=$('chart').clientWidth;
-addEventListener('resize',()=>{if($('chart').clientWidth!==last){last=$('chart').clientWidth;draw()}});
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="page-view active">
+      <div class="mb-8">
+        <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111111]">RUBEN LEGRANDJACQUES</h1>
+        <p class="font-mono-label text-xs text-[#666666] mt-1">Last updated December 12, 2026</p>
+        <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mt-4">OFFICIAL WEBSITE</p>
+      </div>
 
-/* calculator */
-function calc(){
-  const [pre,raise,check,exit,dil]=['pre','raise','check','exit','dil'].map(id=>parseFloat($(id).value));
-  let err='';
-  if([pre,raise,check,exit,dil].some(v=>!(v>=0)))err='Fill every field with a number of zero or more.';
-  else if(pre+raise<=0)err='Pre-money plus round size must be above zero.';
-  else if(check>raise)err="Your check can't be larger than the round.";
-  else if(dil>100)err="Dilution can't be more than 100%.";
-  const post=pre+raise, own=check/post, later=own*(1-dil/100), back=later*exit;
-  const rows=[['Post-money',err?'—':m(post)],['Ownership at entry',err?'—':(own*100).toFixed(2)+'%'],['Ownership at exit',err?'—':(later*100).toFixed(2)+'%'],['Your proceeds',err?'—':m(back)],['Multiple on check',err||check===0?'—':x(back/check)]];
-  $('out').innerHTML=rows.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('');
-  $('calcnote').textContent=err||'Simple model. It ignores liquidation preferences and follow-on checks.';
-}
-['pre','raise','check','exit','dil'].forEach(id=>$(id).addEventListener('input',calc));
-calc();
+      <div class="space-y-4 text-[15px] leading-relaxed text-[#222222] mb-8">
+        <p>
+          Hi, I'm Ruben. I'm a dual-degree Biomedical Engineering and e-Health student at ISEP and Université Paris Cité / Arts et Métiers in Paris. Before moving back to France, I spent 12 years growing up across the United States, Japan, and South Korea, and studied in Prague. I'm looking to join a European Healthcare or TechBio VC team as an Analyst.
+        </p>
+        <p>
+          I care most about translational science: helping real breakthroughs leave university labs, survive clinical and regulatory reality, and reach patients. At Vigie AI (Station F) and on the executive board of Junior ISEP, I learned that my job isn't to pretend I know everything in front of a founder—it's to listen closely and ask the simple, uncomfortable questions that uncover what actually moves the needle.
+        </p>
+      </div>
 
-/* deals: company, sector, stage, raise, pre, status */
-const deals=[
-  ['Nightjar Security','Security','Series A',12,48,'Term sheet'],
-  ['Morrowgate','Dev tools','Seed',5,22,'Term sheet'],
-  ['Calder Stack','Data infra','Seed',4,16,'Diligence'],
-  ['Kilnworth Energy','Climate','Series A',15,55,'Diligence'],
-  ['Tidewren','Logistics','Seed',3,12,'Diligence'],
-  ['Wickerby AI','Dev tools','Seed',6,30,'Diligence'],
-  ['Fernway Health','Health','Seed',3.5,14,'Screening'],
-  ['Sablefield','Fintech','Pre-seed',1.2,6,'Screening'],
-  ['Lumen Orchard','Data infra','Pre-seed',1.5,7.5,'Screening'],
-  ['Ashgrove Pay','Fintech','Series A',9,36,'Screening'],
-  ['Plinth Robotics','Robotics','Series A',10,40,'Passed'],
-  ['Glasswort Bio','Health','Series B',28,140,'Passed']
-];
-const cols=[['Company',d=>d[0]],['Sector',d=>d[1]],['Stage',d=>['Pre-seed','Seed','Series A','Series B'].indexOf(d[2])],['Raise $M',d=>d[3],1],['Pre $M',d=>d[4],1],['Dilution',d=>d[3]/(d[3]+d[4]),1],['Status',d=>['Term sheet','Diligence','Screening','Passed'].indexOf(d[5])]];
-let stage='All',sort=6,dir=1;
-$('stages').innerHTML=['All','Pre-seed','Seed','Series A','Series B'].map((s,i)=>'<button type="button" aria-pressed="'+!i+'">'+s+'</button>').join('');
-$('dealhead').innerHTML=cols.map((c,i)=>'<th'+(c[2]?' class="num"':'')+'><button type="button" data-i="'+i+'">'+c[0]+'</button></th>').join('');
-const cls={'Term sheet':'term','Diligence':'','Screening':'screen','Passed':'pass'};
-function renderDeals(){
-  const q=$('search').value.trim().toLowerCase();
-  const list=deals.filter(d=>(stage==='All'||d[2]===stage)&&(d[0]+' '+d[1]+' '+d[5]).toLowerCase().includes(q))
-    .sort((a,b)=>{const u=cols[sort][1](a),v=cols[sort][1](b);return (u>v?1:u<v?-1:0)*dir});
-  $('dealrows').innerHTML=list.length?list.map(d=>'<tr><td>'+d[0]+'</td><td>'+d[1]+'</td><td>'+d[2]+'</td><td class="num">'+d[3].toFixed(1)+'</td><td class="num">'+d[4].toFixed(1)+'</td><td class="num">'+(d[3]/(d[3]+d[4])*100).toFixed(1)+'%</td><td><span class="tag '+cls[d[5]]+'">'+d[5]+'</span></td></tr>').join(''):'<tr><td colspan="7">No deals match. Clear the search or pick All.</td></tr>';
-  $('count').textContent=list.length+' of '+deals.length+' deals';
-  [...$('dealhead').children].forEach((th,i)=>th.setAttribute('aria-sort',i===sort?(dir>0?'ascending':'descending'):'none'));
-  return list.length;
-}
-function pickStage(name){stage=name;[...$('stages').children].forEach(c=>c.setAttribute('aria-pressed',c.textContent===name))}
-$('stages').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pickStage(b.textContent);renderDeals()}});
-$('dealhead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;dir=i===sort?-dir:1;sort=i;renderDeals()});
-$('search').addEventListener('input',renderDeals);
-renderDeals();
+      <div class="mb-10">
+        <p class="text-sm font-medium text-[#111111] mb-2">Get in touch:</p>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#222222]">
+          <li><a href="#coffee" class="editorial-link">Coffee or Call</a> — request a quick chat in Paris or over the phone</li>
+          <li><button type="button" onclick="copyEmail()" class="editorial-link text-left">Copy my email</button> (decoded cleanly in browser)</li>
+          <li><a href="https://www.linkedin.com/in/legrandjacques-ruben/" target="_blank" rel="noopener" class="editorial-link">LinkedIn</a></li>
+          <li><a href="#cv" class="editorial-link">View CV</a> (structured blocks &amp; PDF export)</li>
+          <li><a href="#beliefs" class="editorial-link">Explore Beliefs (Q&amp;A)</a> &amp; diligence tools</li>
+        </ul>
+      </div>
 
-/* theme */
-const root=document.documentElement;
-try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
-function invert(){
-  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme=dark?'light':'dark';
-  try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}
-}
-$('invert').addEventListener('click',invert);
+      <hr class="hairline my-8" />
 
-/* commands */
-const go=id=>$(id).scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
-document.querySelector('.keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.go)});
-const places={HOME:'home',DESK:'desk',FUND:'fund',CALC:'calc',DEALS:'deals',PORT:'port',NOTES:'notes'};
-$('cmd').addEventListener('submit',e=>{
-  e.preventDefault();
-  const q=$('cmdline').value.trim(),k=q.toUpperCase();
-  let msg='Commands: HOME, FUND, CALC, DEALS, PORT, NOTES, INVERT. Anything else searches the deals.';
-  if(places[k]){go(places[k]);msg='Opened '+k+'.'}
-  else if(k==='INVERT'){invert();msg='Colors inverted.'}
-  else if(q&&k!=='HELP'){$('search').value=q;pickStage('All');const n=renderDeals();msg=n+(n===1?' deal matches ':' deals match ')+'"'+q+'".';go('deals')}
-  $('status').textContent=msg;$('cmdline').value='';
-});
+      <div>
+        <h2 class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-5">MY WORK</h2>
 
-$('copy').addEventListener('click',()=>{
-  const b=$('copy'),el=$('email');
-  const select=()=>{const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected'};
-  try{navigator.clipboard.writeText(el.textContent).then(()=>b.textContent='Copied',select)}catch(e){select()}
-});
-})();
-</script>
+        <div class="space-y-6 text-sm text-[#222222]">
+          <div>
+            <h3 class="font-semibold text-[#111111] mb-1.5">Investment Memos</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><a href="#memos/annette" class="editorial-link">Annette (annette.care)</a> — Europe's clinical &amp; behavioral wrapper around GLP-1 therapies (€2M Seed, Paris)</li>
+              <li><a href="#memos/encarta" class="editorial-link">En Carta Diagnostics</a> — 30-min freeze-dried synthetic biology PCR-grade tests (€5M, FDA Breakthrough)</li>
+              <li><a href="#memos/oteo" class="editorial-link">OTEO Care</a> — HTNM software turning €80 partner hotel beds into acute hospital capacity (€1.2M Seed)</li>
+            </ul>
+          </div>
 
-</body></html>
+          <div>
+            <h3 class="font-semibold text-[#111111] mb-1.5">Market Intelligence &amp; Tools</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><a href="#market" class="editorial-link">Live Healthcare &amp; VC Market Intelligence</a> — Newly funded startups, trends, market gaps &amp; live feeds (ClinicalTrials.gov, Europe PMC, openFDA, HN)</li>
+              <li><a href="#desk" class="editorial-link">VC Desk</a> — Simulated €50M HealthTech Seed fund tracker, Round Math model, Deal Flow &amp; Portfolio multiples</li>
+              <li><a href="#beliefs" class="editorial-link">Seed Diligence Scorecard &amp; Unit Economics Math</a> — Interactive 100-point rubric and LTV:CAC / SOM model</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-semibold text-[#111111] mb-1.5">Notes, Sourcing &amp; Ecosystem</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><a href="#notes" class="editorial-link">Notes &amp; Thoughts</a> — Chronological personal knowledge journal on VC, healthcare, and entrepreneurship</li>
+              <li><a href="#sourcing" class="editorial-link">3 Early-Stage Sourcing Picks &amp; 12-Startup French HealthTech Map</a> — Astremiha Therapeutics, Huvy, and OTEO Care</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: VC DESK ==================== -->
+    <section id="view-desk" class="page-view">
+      <div class="mb-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h1 class="text-2xl font-semibold text-[#111111]">VC desk</h1>
+          <span class="font-mono-label text-xs text-[#666666]">Simulated €50M European HealthTech Seed Fund · as of Dec 12, 2026</span>
+        </div>
+      </div>
+
+      <!-- Command Bar -->
+      <form onsubmit="runDeskCommand(event)" class="mb-6">
+        <div class="flex items-center border hairline bg-[#fafafa] px-3 py-2">
+          <span class="font-mono-label text-xs text-[#666666] mr-2">&gt;</span>
+          <input id="desk-cmd-input" type="text" placeholder="Press Enter to run a command. HELP lists them all."
+            class="w-full bg-transparent text-xs font-mono-label text-[#111111] outline-none placeholder:text-[#888888]" />
+        </div>
+        <p id="desk-cmd-output" class="hidden font-mono-label text-[11px] text-[#444444] mt-1.5"></p>
+      </form>
+
+      <!-- KPIs -->
+      <div id="desk-kpis" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 mb-8"></div>
+
+      <!-- Fund Multiples Chart -->
+      <div class="mb-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <h2 class="text-base font-semibold text-[#111111]">Fund multiples</h2>
+          <span class="font-mono-label text-[11px] text-[#666666]">Solid: TVPI · Dashed: DPI · Q4 26 · TVPI 1.70x · DPI 0.20x</span>
+        </div>
+        <div id="desk-chart" class="box p-4"></div>
+      </div>
+
+      <!-- Round Math -->
+      <div class="mb-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <h2 class="text-base font-semibold text-[#111111]">Round math</h2>
+          <span class="font-mono-label text-[11px] text-[#666666]">€ millions</span>
+        </div>
+        <div class="box p-5">
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4">
+            <div>
+              <label for="rm-pre" class="block font-mono-label text-[11px] text-[#666666] mb-1">Pre-money</label>
+              <input id="rm-pre" type="number" value="20" min="0.5" step="0.5" oninput="updateRoundMath()" class="field-input" />
+            </div>
+            <div>
+              <label for="rm-size" class="block font-mono-label text-[11px] text-[#666666] mb-1">Round size</label>
+              <input id="rm-size" type="number" value="5" min="0.1" step="0.5" oninput="updateRoundMath()" class="field-input" />
+            </div>
+            <div>
+              <label for="rm-check" class="block font-mono-label text-[11px] text-[#666666] mb-1">Your check</label>
+              <input id="rm-check" type="number" value="1" min="0.1" step="0.1" oninput="updateRoundMath()" class="field-input" />
+            </div>
+            <div>
+              <label for="rm-exit" class="block font-mono-label text-[11px] text-[#666666] mb-1">Exit value</label>
+              <input id="rm-exit" type="number" value="250" min="1" step="10" oninput="updateRoundMath()" class="field-input" />
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <label for="rm-dil" class="block font-mono-label text-[11px] text-[#666666] mb-1">Later dilution %</label>
+              <input id="rm-dil" type="number" value="40" min="0" max="95" step="1" oninput="updateRoundMath()" class="field-input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-4 border-t hairline">
+            <div class="box-white p-3">
+              <div class="font-mono-label text-[11px] text-[#666666]">Post-money</div>
+              <div id="rm-post" class="text-base font-semibold text-[#111111] mt-0.5">€25.0M</div>
+            </div>
+            <div class="box-white p-3">
+              <div class="font-mono-label text-[11px] text-[#666666]">Ownership at entry</div>
+              <div id="rm-entry-own" class="text-base font-semibold text-[#111111] mt-0.5">4.00%</div>
+            </div>
+            <div class="box-white p-3">
+              <div class="font-mono-label text-[11px] text-[#666666]">Ownership at exit</div>
+              <div id="rm-exit-own" class="text-base font-semibold text-[#111111] mt-0.5">2.40%</div>
+            </div>
+            <div class="box-white p-3">
+              <div class="font-mono-label text-[11px] text-[#666666]">Your proceeds</div>
+              <div id="rm-proceeds" class="text-base font-semibold text-[#111111] mt-0.5">€6.0M</div>
+            </div>
+            <div class="box-white p-3 col-span-2 sm:col-span-1">
+              <div class="font-mono-label text-[11px] text-[#666666]">Multiple on check</div>
+              <div id="rm-mult" class="text-base font-semibold text-[#111111] mt-0.5">6.00x</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-[#666666] mt-3">Simple model. It ignores liquidation preferences and follow-on checks.</p>
+        </div>
+      </div>
+
+      <!-- Deal Flow -->
+      <div class="mb-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div class="flex items-baseline gap-2.5">
+            <h2 class="text-base font-semibold text-[#111111]">Deal flow</h2>
+            <span id="desk-dealflow-count" class="font-mono-label text-xs text-[#666666]">12 of 12 deals</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-deal-status="All" onclick="setDealStatus('All')" class="pill-btn active px-2.5 py-0.5 text-[11px] font-mono-label">All</button>
+            <button type="button" data-deal-status="Term sheet" onclick="setDealStatus('Term sheet')" class="pill-btn px-2.5 py-0.5 text-[11px] font-mono-label">Term sheet</button>
+            <button type="button" data-deal-status="Diligence" onclick="setDealStatus('Diligence')" class="pill-btn px-2.5 py-0.5 text-[11px] font-mono-label">Diligence</button>
+            <button type="button" data-deal-status="Screening" onclick="setDealStatus('Screening')" class="pill-btn px-2.5 py-0.5 text-[11px] font-mono-label">Screening</button>
+            <button type="button" data-deal-status="Passed" onclick="setDealStatus('Passed')" class="pill-btn px-2.5 py-0.5 text-[11px] font-mono-label">Passed</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto border hairline">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-[#fafafa] border-b hairline font-mono-label text-[11px] text-[#666666]">
+              <tr>
+                <th class="p-2.5">Company</th>
+                <th class="p-2.5">Sector</th>
+                <th class="p-2.5">Stage</th>
+                <th class="p-2.5">Raise</th>
+                <th class="p-2.5">Pre</th>
+                <th class="p-2.5">Dilution</th>
+                <th class="p-2.5">Status</th>
+              </tr>
+            </thead>
+            <tbody id="desk-dealflow-body" class="divide-y divide-[#e5e5e5]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Portfolio -->
+      <div class="mb-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <h2 class="text-base font-semibold text-[#111111]">Portfolio (Simulated Model)</h2>
+          <span class="font-mono-label text-[11px] text-[#666666]">Line on each bar marks 1.0x cost</span>
+        </div>
+        <div class="overflow-x-auto border hairline">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-[#fafafa] border-b hairline font-mono-label text-[11px] text-[#666666]">
+              <tr>
+                <th class="p-2.5">Company</th>
+                <th class="p-2.5">Sector</th>
+                <th class="p-2.5">Entry</th>
+                <th class="p-2.5">Cost</th>
+                <th class="p-2.5">Value</th>
+                <th class="p-2.5">Multiple</th>
+                <th class="p-2.5">0x to 3.5x</th>
+              </tr>
+            </thead>
+            <tbody id="desk-portfolio-body" class="divide-y divide-[#e5e5e5]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Desk Notes -->
+      <div class="mb-6">
+        <h2 class="text-base font-semibold text-[#111111] mb-2.5">Desk notes</h2>
+        <ul id="desk-notes-list" class="list-disc pl-5 space-y-1.5 text-sm text-[#222222]"></ul>
+      </div>
+
+      <p class="text-[11px] text-[#666666] border-t hairline pt-4">
+        Simulated fund metrics &amp; entry marks for analyst workflow demonstration. Real company milestones, regulatory dates, and financings are cited in the Memos &amp; Market sections. Nothing here is investment advice.
+      </p>
+    </section>
+
+    <!-- ==================== VIEW: MARKET INTELLIGENCE ==================== -->
+    <section id="view-market" class="page-view">
+      <div class="mb-8">
+        <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">MARKET INTELLIGENCE</p>
+        <h1 class="text-2xl font-semibold text-[#111111]">VC, Startup &amp; Healthcare Ecosystem</h1>
+        <p class="text-sm text-[#444444] mt-2 leading-relaxed">
+          Interactive market intelligence combining verified 2025–2026 European funding rounds, regulatory timelines, emerging market gaps, and live feeds from ClinicalTrials.gov, Europe PMC, openFDA, and Hacker News.
+        </p>
+      </div>
+
+      <!-- 1. Newly Funded Startups & Rounds -->
+      <div class="mb-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <h2 class="text-lg font-semibold text-[#111111]">Latest Startup Funding Rounds</h2>
+          <span class="font-mono-label text-xs text-[#666666]">Clickable companies &amp; cited sources</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 mb-4">
+          <input id="funding-search" type="text" oninput="renderFundingRounds()" placeholder="Search startup, investor, or sector..." class="field-input sm:max-w-xs" />
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-mkt-sector="All" onclick="setMarketSectorFilter('All')" class="pill-btn active px-2.5 py-1 text-xs font-mono-label">All</button>
+            <button type="button" data-mkt-sector="Ops" onclick="setMarketSectorFilter('Ops')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Hospital Ops</button>
+            <button type="button" data-mkt-sector="TechBio" onclick="setMarketSectorFilter('TechBio')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">TechBio / Dx</button>
+            <button type="button" data-mkt-sector="GLP-1" onclick="setMarketSectorFilter('GLP-1')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">GLP-1</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border hairline">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-[#fafafa] border-b hairline font-mono-label text-[11px] text-[#666666]">
+              <tr>
+                <th class="p-2.5">Startup</th>
+                <th class="p-2.5">Sector</th>
+                <th class="p-2.5">Round</th>
+                <th class="p-2.5">Investors</th>
+                <th class="p-2.5">Date</th>
+                <th class="p-2.5">Source</th>
+              </tr>
+            </thead>
+            <tbody id="funding-rounds-body" class="divide-y divide-[#e5e5e5]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. VC Trends & Regulatory Movements (with Sources & Dates) -->
+      <div class="mb-10">
+        <h2 class="text-lg font-semibold text-[#111111] mb-3">VC Trends, Capital Flows &amp; Regulation</h2>
+        <div id="market-pillars" class="space-y-4"></div>
+      </div>
+
+      <!-- 3. Emerging Sectors, Opportunities & Market Gaps -->
+      <div class="mb-10">
+        <h2 class="text-lg font-semibold text-[#111111] mb-3">Emerging Sectors &amp; Market Gaps</h2>
+        <div id="market-opportunities" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <hr class="hairline my-8" />
+
+      <!-- 4. Live Multi-Source Public Feeds -->
+      <div>
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <h2 class="text-lg font-semibold text-[#111111]">Live Ecosystem Feeds</h2>
+          <span class="font-mono-label text-xs text-[#666666]">ClinicalTrials.gov · Europe PMC · openFDA · HN</span>
+        </div>
+        <p class="text-xs text-[#666666] mb-4">
+          Continuously queries trusted public endpoints directly from your browser with publication dates and clickable source links.
+        </p>
+
+        <form onsubmit="event.preventDefault(); runLiveHealthcareApis();" class="flex flex-col sm:flex-row gap-2 mb-3">
+          <input id="api-query" type="text" value="GLP-1 obesity" placeholder="Search condition, molecule, device, or startup trend..." class="field-input flex-1" />
+          <button type="submit" class="btn-solid px-4 py-2 text-xs font-mono-label whitespace-nowrap">Refresh Live Data</button>
+        </form>
+
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="font-mono-label text-[11px] text-[#666666]">Topics:</span>
+          <button type="button" onclick="runPresetApiSearch('GLP-1 obesity')" class="btn-outline px-2.5 py-1 text-xs font-mono-label">GLP-1 obesity</button>
+          <button type="button" onclick="runPresetApiSearch('AI radiology')" class="btn-outline px-2.5 py-1 text-xs font-mono-label">AI radiology</button>
+          <button type="button" onclick="runPresetApiSearch('molecular diagnostics')" class="btn-outline px-2.5 py-1 text-xs font-mono-label">molecular diagnostics</button>
+          <button type="button" onclick="runPresetApiSearch('digital health')" class="btn-outline px-2.5 py-1 text-xs font-mono-label">digital health</button>
+        </div>
+
+        <p id="api-status" class="font-mono-label text-[11px] text-[#666666] mb-3"></p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="box p-4">
+            <h3 class="font-mono-label text-xs uppercase text-[#111111] mb-3 pb-2 border-b hairline">ClinicalTrials.gov v2 (France · Recruiting)</h3>
+            <div id="ct-results" class="space-y-3"></div>
+          </div>
+          <div class="box p-4">
+            <h3 class="font-mono-label text-xs uppercase text-[#111111] mb-3 pb-2 border-b hairline">Europe PMC (Peer-Reviewed &amp; Preprints)</h3>
+            <div id="epmc-results" class="space-y-3"></div>
+          </div>
+          <div class="box p-4">
+            <h3 class="font-mono-label text-xs uppercase text-[#111111] mb-3 pb-2 border-b hairline">openFDA 510(k) Medical Device Clearances</h3>
+            <div id="fda-results" class="space-y-3"></div>
+          </div>
+          <div class="box p-4">
+            <h3 class="font-mono-label text-xs uppercase text-[#111111] mb-3 pb-2 border-b hairline">Startup &amp; Tech Ecosystem Wire (HN Algolia)</h3>
+            <div id="hn-results" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: BELIEFS (Q&A) ==================== -->
+    <section id="view-beliefs" class="page-view">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+        <div>
+          <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">THESIS &amp; DILIGENCE</p>
+          <h1 class="text-2xl font-semibold text-[#111111]">Core Beliefs (Q&amp;A)</h1>
+          <p class="text-sm text-[#444444] mt-2 leading-relaxed max-w-xl">
+            Click any question to explore how biomedical engineering and B2B sales shape the way I evaluate early-stage healthcare startups.
+          </p>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="setAllBeliefsQA(true)" class="btn-outline px-2.5 py-1 text-xs font-mono-label">Expand all</button>
+          <button type="button" onclick="setAllBeliefsQA(false)" class="btn-outline px-2.5 py-1 text-xs font-mono-label">Collapse all</button>
+        </div>
+      </div>
+
+      <div id="beliefs-list" class="space-y-3 mb-10"></div>
+
+      <hr class="hairline my-8" />
+
+      <!-- Tool 1: Seed Diligence Scorecard -->
+      <div class="mb-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <h2 class="text-lg font-semibold text-[#111111]">Tool 1 — Seed Diligence Scorecard</h2>
+          <span class="font-mono-label text-xs text-[#666666]">Weighted 0–100 Rubric</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-5">
+          <button type="button" data-preset="annette" onclick="applyScorecardPreset('annette')" class="pill-btn active px-3 py-1 text-xs font-mono-label">Annette</button>
+          <button type="button" data-preset="encarta" onclick="applyScorecardPreset('encarta')" class="pill-btn px-3 py-1 text-xs font-mono-label">En Carta</button>
+          <button type="button" data-preset="oteo" onclick="applyScorecardPreset('oteo')" class="pill-btn px-3 py-1 text-xs font-mono-label">OTEO Care</button>
+          <button type="button" data-preset="trap" onclick="applyScorecardPreset('trap')" class="pill-btn px-3 py-1 text-xs font-mono-label">Pilot Trap</button>
+        </div>
+
+        <div class="box p-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span>Clinical Workflow Fit</span>
+                <span id="val-w1" class="font-mono-label">17/20</span>
+              </div>
+              <input id="sc-w1" type="range" min="0" max="20" value="17" oninput="updateScorecard(true)" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span>Regulatory Clarity</span>
+                <span id="val-w2" class="font-mono-label">16/20</span>
+              </div>
+              <input id="sc-w2" type="range" min="0" max="20" value="16" oninput="updateScorecard(true)" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span>Payer / Reimbursement</span>
+                <span id="val-w3" class="font-mono-label">19/25</span>
+              </div>
+              <input id="sc-w3" type="range" min="0" max="25" value="19" oninput="updateScorecard(true)" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span>Scientific / IP Moat</span>
+                <span id="val-w4" class="font-mono-label">13/20</span>
+              </div>
+              <input id="sc-w4" type="range" min="0" max="20" value="13" oninput="updateScorecard(true)" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span>Distribution Wedge</span>
+                <span id="val-w5" class="font-mono-label">13/15</span>
+              </div>
+              <input id="sc-w5" type="range" min="0" max="15" value="13" oninput="updateScorecard(true)" />
+            </div>
+          </div>
+
+          <div class="box-white p-5 flex flex-col justify-between">
+            <div>
+              <div class="font-mono-label text-xs text-[#666666] uppercase">Composite Score</div>
+              <div id="sc-total" class="text-3xl font-semibold text-[#111111] mt-1">78 / 100</div>
+              <div id="sc-verdict" class="font-mono-label text-xs font-medium text-[#111111] mt-3 uppercase">HIGH-CONVICTION SEED</div>
+              <p id="sc-summary" class="text-xs text-[#444444] mt-1.5 leading-relaxed"></p>
+            </div>
+            <div class="mt-4 pt-3 border-t hairline">
+              <p id="sc-watchout" class="text-xs font-mono-label text-[#111111]"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool 2: Unit Economics & SOM Math -->
+      <div>
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <h2 class="text-lg font-semibold text-[#111111]">Tool 2 — Unit Economics &amp; SOM Math</h2>
+          <span class="font-mono-label text-xs text-[#666666]">Bottom-Up SaaS / Care Model</span>
+        </div>
+
+        <div class="box p-5">
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5">
+            <div>
+              <label for="ue-acv" class="block font-mono-label text-[11px] text-[#666666] mb-1">ACV (€)</label>
+              <input id="ue-acv" type="number" value="48000" min="100" step="500" oninput="updateUnitEcon()" class="field-input" />
+            </div>
+            <div>
+              <label for="ue-gm" class="block font-mono-label text-[11px] text-[#666666] mb-1">Gross Margin (%)</label>
+              <input id="ue-gm" type="number" value="78" min="1" max="100" oninput="updateUnitEcon()" class="field-input" />
+            </div>
+            <div>
+              <label for="ue-churn" class="block font-mono-label text-[11px] text-[#666666] mb-1">Monthly Churn (%)</label>
+              <input id="ue-churn" type="number" value="1.5" min="0.1" max="50" step="0.1" oninput="updateUnitEcon()" class="field-input" />
+            </div>
+            <div>
+              <label for="ue-cac" class="block font-mono-label text-[11px] text-[#666666] mb-1">Blended CAC (€)</label>
+              <input id="ue-cac" type="number" value="28000" min="100" step="500" oninput="updateUnitEcon()" class="field-input" />
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <label for="ue-clients" class="block font-mono-label text-[11px] text-[#666666] mb-1">4-Yr Accounts</label>
+              <input id="ue-clients" type="number" value="220" min="1" step="5" oninput="updateUnitEcon()" class="field-input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t hairline">
+            <div class="box-white p-3">
+              <div class="font-mono-label text-[11px] text-[#666666]">Gross LTV</div>
+              <div id="out-ltv" class="text-lg font-semibold text-[#111111] mt-0.5">€208,000</div>
+            </div>
+            <div class="box-white p-3">
+              <div class="font-mono-label text-[11px] text-[#666666]">LTV : CAC</div>
+              <div id="out-ratio" class="text-lg font-semibold text-[#111111] mt-0.5">7.4x</div>
+            </div>
+            <div class="box-white p-3">
+              <div class="font-mono-label text-[11px] text-[#666666]">CAC Payback</div>
+              <div id="out-payback" class="text-lg font-semibold text-[#111111] mt-0.5">9.0 mo</div>
+            </div>
+            <div class="box-white p-3">
+              <div class="font-mono-label text-[11px] text-[#666666]">4-Yr SOM ARR</div>
+              <div id="out-som" class="text-lg font-semibold text-[#111111] mt-0.5">€10.6M</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: MEMOS ==================== -->
+    <section id="view-memos" class="page-view">
+      <div class="flex flex-wrap items-baseline justify-between gap-3 mb-5">
+        <div>
+          <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">INVESTMENT MEMOS</p>
+          <h1 class="text-2xl font-semibold text-[#111111]">Mock IC Memos</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="copyMemoLink()" class="btn-outline px-3 py-1.5 text-xs font-mono-label">Copy Direct Link</button>
+          <button type="button" onclick="printActiveMemo()" class="btn-solid px-3 py-1.5 text-xs font-mono-label">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button type="button" data-memo-tab="annette" onclick="switchMemo('annette')" class="pill-btn active px-3.5 py-1.5 text-xs font-mono-label">01 / Annette · GLP-1</button>
+        <button type="button" data-memo-tab="encarta" onclick="switchMemo('encarta')" class="pill-btn px-3.5 py-1.5 text-xs font-mono-label">02 / En Carta · TechBio</button>
+        <button type="button" data-memo-tab="oteo" onclick="switchMemo('oteo')" class="pill-btn px-3.5 py-1.5 text-xs font-mono-label">03 / OTEO Care · Ops</button>
+      </div>
+
+      <div id="memo-content"></div>
+    </section>
+
+    <!-- ==================== VIEW: SOURCING & MAP ==================== -->
+    <section id="view-sourcing" class="page-view">
+      <div class="mb-8">
+        <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">DEAL FLOW</p>
+        <h1 class="text-2xl font-semibold text-[#111111]">Sourcing Picks &amp; HealthTech Map</h1>
+      </div>
+
+      <div class="mb-10">
+        <h2 class="text-lg font-semibold text-[#111111] mb-3">3 Early-Stage Sourcing Picks + Fund Fit</h2>
+        <div id="sourcing-list" class="space-y-4"></div>
+      </div>
+
+      <hr class="hairline my-8" />
+
+      <div>
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <h2 class="text-lg font-semibold text-[#111111]">French HealthTech Map (12 Startups)</h2>
+          <span class="font-mono-label text-xs text-[#666666]">Filter by category or search</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 mb-4">
+          <input id="map-search" type="text" oninput="renderMarketMap()" placeholder="Filter by startup or keyword..." class="field-input sm:max-w-xs" />
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-map-cat="All" onclick="setMapCategory('All')" class="pill-btn active px-2.5 py-1 text-xs font-mono-label">All</button>
+            <button type="button" data-map-cat="Ops AI" onclick="setMapCategory('Ops AI')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Ops AI</button>
+            <button type="button" data-map-cat="Diagnostics & TechBio" onclick="setMapCategory('Diagnostics & TechBio')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Diagnostics &amp; TechBio</button>
+            <button type="button" data-map-cat="GLP-1 & Prevention" onclick="setMapCategory('GLP-1 & Prevention')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">GLP-1 &amp; Prevention</button>
+            <button type="button" data-map-cat="Art. 51 / CE" onclick="setMapCategory('Art. 51 / CE')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Art. 51 / CE</button>
+          </div>
+        </div>
+
+        <div id="market-map-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: NOTES & THOUGHTS ==================== -->
+    <section id="view-notes" class="page-view">
+      <div class="mb-6">
+        <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">PERSONAL JOURNAL</p>
+        <h1 class="text-2xl font-semibold text-[#111111]">Notes &amp; Thoughts</h1>
+        <p class="text-sm text-[#444444] mt-2">
+          Chronological reflections, observations, and short-form essays on venture capital, healthcare, entrepreneurship, and emerging technologies.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5 mb-6">
+        <button type="button" data-note-cat="All" onclick="setNoteCategory('All')" class="pill-btn active px-3 py-1 text-xs font-mono-label">All</button>
+        <button type="button" data-note-cat="VC" onclick="setNoteCategory('VC')" class="pill-btn px-3 py-1 text-xs font-mono-label">VC</button>
+        <button type="button" data-note-cat="Healthcare" onclick="setNoteCategory('Healthcare')" class="pill-btn px-3 py-1 text-xs font-mono-label">Healthcare</button>
+        <button type="button" data-note-cat="Entrepreneurship" onclick="setNoteCategory('Entrepreneurship')" class="pill-btn px-3 py-1 text-xs font-mono-label">Entrepreneurship</button>
+        <button type="button" data-note-cat="Tech" onclick="setNoteCategory('Tech')" class="pill-btn px-3 py-1 text-xs font-mono-label">Tech</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+        <div id="notes-list" class="md:col-span-5 space-y-2.5"></div>
+        <article id="note-reader" class="md:col-span-7 box p-6"></article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: CV ==================== -->
+    <section id="view-cv" class="page-view">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+        <div>
+          <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">CURRICULUM VITAE</p>
+          <h1 class="text-2xl font-semibold text-[#111111]">Experience, Projects &amp; Background</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="https://www.linkedin.com/in/legrandjacques-ruben/" target="_blank" rel="noopener"
+            class="btn-solid px-3.5 py-1.5 text-xs font-mono-label inline-flex items-center gap-1.5">
+            LinkedIn Profile ↗
+          </a>
+          <button type="button" onclick="printCV()" class="btn-outline px-3.5 py-1.5 text-xs font-mono-label">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5 mb-5">
+        <button type="button" data-cv-filter="All" onclick="setCvSection('All')" class="pill-btn active px-2.5 py-1 text-xs font-mono-label">All Sections</button>
+        <button type="button" data-cv-filter="Professional" onclick="setCvSection('Professional')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Professional</button>
+        <button type="button" data-cv-filter="Entrepreneurship" onclick="setCvSection('Entrepreneurship')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Entrepreneurship</button>
+        <button type="button" data-cv-filter="Projects" onclick="setCvSection('Projects')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Key Projects</button>
+        <button type="button" data-cv-filter="Education" onclick="setCvSection('Education')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Education</button>
+        <button type="button" data-cv-filter="Skills" onclick="setCvSection('Skills')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Skills &amp; Achievements</button>
+      </div>
+
+      <div id="cv-printable" class="box p-6 sm:p-8"></div>
+    </section>
+
+    <!-- ==================== VIEW: COFFEE / CALL ==================== -->
+    <section id="view-coffee" class="page-view">
+      <div class="mb-6">
+        <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">CONNECT</p>
+        <h1 class="text-2xl font-semibold text-[#111111]">Coffee or Call</h1>
+        <p class="text-sm text-[#444444] mt-2">
+          Simple and direct—pick whether you'd like to grab a coffee or hop on a quick call, and share a few details below.
+        </p>
+      </div>
+
+      <form onsubmit="submitCoffeeForm(event)" class="box p-6 space-y-5">
+        <div>
+          <label class="block font-mono-label text-xs uppercase text-[#666666] mb-2">Option</label>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-contact-type onclick="selectContactType('Coffee', this)" class="pill-btn active px-4 py-1.5 text-xs font-mono-label">Coffee</button>
+            <button type="button" data-contact-type onclick="selectContactType('Call', this)" class="pill-btn px-4 py-1.5 text-xs font-mono-label">Call</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="c-name" class="block font-mono-label text-xs uppercase text-[#666666] mb-1">Name</label>
+            <input id="c-name" type="text" required placeholder="Your name" class="field-input" />
+          </div>
+          <div>
+            <label for="c-social" class="block font-mono-label text-xs uppercase text-[#666666] mb-1">Social profile / LinkedIn</label>
+            <input id="c-social" type="text" required placeholder="https://linkedin.com/in/..." class="field-input" />
+          </div>
+        </div>
+
+        <div>
+          <label for="c-datetime" class="block font-mono-label text-xs uppercase text-[#666666] mb-1">Preferred date and time</label>
+          <input id="c-datetime" type="text" required placeholder="e.g. Thursday Dec 17 around 10:30 CET" class="field-input" />
+        </div>
+
+        <div>
+          <label for="c-note" class="block font-mono-label text-xs uppercase text-[#666666] mb-1">Short note explaining the reason for reaching out</label>
+          <textarea id="c-note" rows="3" required placeholder="A quick sentence on what you'd like to talk about..." class="field-input"></textarea>
+        </div>
+
+        <div class="pt-1">
+          <button id="coffee-submit-btn" type="submit" class="btn-solid px-5 py-2 text-xs font-mono-label">Send request</button>
+        </div>
+
+        <p id="coffee-status" class="hidden text-xs font-mono-label text-[#111111] pt-2 border-t hairline"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t hairline py-6 mt-8">
+    <div class="max-w-3xl mx-auto px-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#666666]">
+      <span>Ruben Legrandjacques · Paris, France</span>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="copyEmail()" class="editorial-link">Email</button>
+        <a href="https://www.linkedin.com/in/legrandjacques-ruben/" target="_blank" rel="noopener" class="editorial-link">LinkedIn</a>
+        <a href="#coffee" class="editorial-link">Coffee / Call</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button id="back-to-top" type="button" onclick="scrollToTop()" aria-label="Back to top" title="Back to top">
+    ↑ Top
+  </button>
+
+  <!-- Dedicated Print Container -->
+  <div id="print-container"></div>
+
+  <!-- Minimal Toast -->
+  <div id="toast" class="fixed bottom-14 right-5 z-50 bg-[#111111] text-white font-mono-label text-xs px-3.5 py-2 opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
