@@ -279,6 +279,76 @@ input[type="range"]::-moz-range-thumb {
   border-color: #a3a3a3;
 }
 
+/* Market Visuals: Value Chain Nodes & Market Map Quadrants */
+.chain-node {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.chain-node:hover {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.chain-node.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.chain-node.active .chain-muted {
+  color: #d4d4d4;
+}
+
+.quadrant-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.quadrant-card:hover {
+  border-color: var(--ink);
+}
+
+.quadrant-card.active {
+  background: var(--surface);
+  border-color: var(--ink);
+}
+
+/* Private Workspace & Note '+' Icon Button */
+.note-plus-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.note-plus-btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.private-badge {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
 /* Floating Back to Top Button */
 #back-to-top {
   position: fixed;

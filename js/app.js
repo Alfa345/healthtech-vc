@@ -91,43 +91,39 @@ function toggleMobileMenu() {
   if (menu) menu.classList.toggle('hidden');
 }
 
-// ---------- BELIEFS (Q&A) ----------
+// ---------- CORE BELIEFS (WRITTEN PERSPECTIVE) ----------
 function renderBeliefs() {
-  const container = document.getElementById('beliefs-list');
-  if (!container) return;
-  container.innerHTML = PORTFOLIO_DATA.beliefsQA.map((item, idx) => `
-    <div class="qa-card" id="${item.id}" data-open="${idx === 0 ? 'true' : 'false'}">
-      <button type="button" onclick="toggleBeliefQA('${item.id}')"
-        class="w-full text-left p-5 flex items-start justify-between gap-4">
-        <div>
-          <div class="font-mono-label text-[11px] uppercase text-[#666666] mb-1">Q${idx + 1} · ${item.tag}</div>
-          <h3 class="text-base font-semibold text-[#111111] leading-snug">${item.question}</h3>
-        </div>
-        <span class="qa-icon font-mono-label text-sm text-[#111111] shrink-0 mt-1">${idx === 0 ? '−' : '+'}</span>
+  const introEl = document.getElementById('beliefs-intro');
+  const tocEl = document.getElementById('beliefs-toc');
+  const container = document.getElementById('beliefs-content');
+  if (!container || !PORTFOLIO_DATA.coreBeliefs) return;
+
+  const { intro, sections } = PORTFOLIO_DATA.coreBeliefs;
+  if (introEl) introEl.textContent = intro;
+
+  if (tocEl) {
+    tocEl.innerHTML = sections.map(s => `
+      <button type="button" onclick="scrollToBeliefSection('${s.id}')"
+        class="btn-outline px-2.5 py-1 text-xs font-mono-label">
+        ${s.order}. ${escapeHtml(s.title)}
       </button>
-      <div class="qa-answer px-5 pb-5 pt-1 border-t hairline">
-        <p class="text-sm text-[#222222] leading-relaxed mt-3">${item.answer}</p>
-        <p class="font-mono-label text-xs text-[#666666] mt-3">${item.takeaway}</p>
+    `).join('');
+  }
+
+  container.innerHTML = sections.map(s => `
+    <article id="belief-${s.id}" class="pb-7 border-b hairline last:border-b-0">
+      <div class="font-mono-label text-[11px] uppercase tracking-wider text-[#666666] mb-1">Conviction ${s.order}</div>
+      <h2 class="text-lg sm:text-xl font-semibold text-[#111111] mb-3">${escapeHtml(s.title)}</h2>
+      <div class="space-y-3.5 text-[15px] leading-relaxed text-[#222222]">
+        ${s.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
       </div>
-    </div>
+    </article>
   `).join('');
 }
 
-function toggleBeliefQA(id) {
-  const card = document.getElementById(id);
-  if (!card) return;
-  const isOpen = card.getAttribute('data-open') === 'true';
-  card.setAttribute('data-open', isOpen ? 'false' : 'true');
-  const icon = card.querySelector('.qa-icon');
-  if (icon) icon.textContent = isOpen ? '+' : '−';
-}
-
-function setAllBeliefsQA(open) {
-  document.querySelectorAll('.qa-card').forEach(card => {
-    card.setAttribute('data-open', open ? 'true' : 'false');
-    const icon = card.querySelector('.qa-icon');
-    if (icon) icon.textContent = open ? '−' : '+';
-  });
+function scrollToBeliefSection(id) {
+  const el = document.getElementById(`belief-${id}`);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // ---------- INVESTMENT MEMOS (CLEAN READY-TO-FILL STRUCTURE) ----------

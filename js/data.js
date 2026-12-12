@@ -5,44 +5,65 @@ const PORTFOLIO_DATA = {
   },
   linkedin: "https://www.linkedin.com/in/legrandjacques-ruben/",
 
-  // Core Beliefs (Q&A) grounded in Ruben's stated background & perspective
-  beliefsQA: [
-    {
-      id: "qa-1",
-      tag: "Clinical Adoption",
-      question: "Why does clinical adoption matter more than TAM at Seed?",
-      answer: "A large market size on paper does not translate into hospital adoption if a product adds friction to a clinician's routine. Three extra clicks during a consultation are enough to stall usage, regardless of how big the top-down TAM looks.",
-      takeaway: "Workflow fit comes before market spreadsheets."
-    },
-    {
-      id: "qa-2",
-      tag: "Hospital Ops vs. Diagnostic AI",
-      question: "Why do hospitals often adopt time-saving operational software before autonomous diagnostic AI?",
-      answer: "Operational tools that directly save staff time—such as front-desk workflow or bed-coordination software—have immediate, measurable ROI and lower clinical liability than autonomous diagnostic tools.",
-      takeaway: "Time-saving operations clear procurement faster."
-    },
-    {
-      id: "qa-3",
-      tag: "Translational Science",
-      question: "What draws you to translational science?",
-      answer: "What interests me most is helping promising technologies move beyond university labs, cross the 'valley of death,' and become meaningful solutions for doctors and patients.",
-      takeaway: "Bridging lab research and real-world care."
-    },
-    {
-      id: "qa-4",
-      tag: "European Reimbursement",
-      question: "Why treat reimbursement as part of the product from Day 1 in Europe?",
-      answer: "In European healthcare systems, pathways such as Art. 51, PECAN, HTNM, DiGA, mutuelles, or pharma Patient Support Programs determine whether a product can scale commercially. Waiting until Series A to design around payer rules creates structural bottlenecks.",
-      takeaway: "Reimbursement shapes product architecture early."
-    },
-    {
-      id: "qa-5",
-      tag: "Diligence Mindset",
-      question: "What did Junior ISEP and Vigie AI teach you about talking to founders?",
-      answer: "Credibility in front of a CEO does not mean pretending to know everything. An analyst's real job is listening closely and asking simple, direct questions—why, how, who—that uncover operational bottlenecks.",
-      takeaway: "Listen closely and ask simple, direct questions."
-    }
-  ],
+  // Core Beliefs: Written personal perspective, convictions, values, and worldview
+  coreBeliefs: {
+    intro: "A set of convictions shaped by biomedical engineering, international life across the US, Japan, South Korea, Prague, and Paris, and hands-on B2B execution.",
+    sections: [
+      {
+        id: "bridging-science-tech-business",
+        order: "01",
+        title: "Bridging Science, Technology and Business",
+        paragraphs: [
+          "What truly drives me is translational science: bringing innovation out of the lab and turning it into viable clinical solutions.",
+          "My guiding thread has always been bridging the gap between cutting-edge technology and its practical, real-world applications.",
+          "I am far from a purely theoretical profile. Through my experience working on both technical and commercial models, I have developed an essential engineering instinct: I am not afraid to dive into technical complexity. I know how to assess whether a technology actually works, understand its physical limitations, and evaluate how it fits into a physician's daily workflow.",
+          "However, technology alone does not build a company.",
+          "That is what drove me to understand and master the business side of innovation, with the ultimate ambition of becoming a strategic advisor and investor to healthcare leaders."
+        ]
+      },
+      {
+        id: "understanding-the-ecosystem",
+        order: "02",
+        title: "Understanding the Ecosystem",
+        paragraphs: [
+          "What particularly draws me in is understanding the ecosystem holistically: market trends, technological advancements, key players, startups, competitive landscapes, and investment opportunities at the crossroads of technology, business, and innovation.",
+          "I want to understand not just individual technologies or companies, but how the entire ecosystem interacts, evolves, and creates opportunities."
+        ]
+      },
+      {
+        id: "people-stories-entrepreneurship",
+        order: "03",
+        title: "People, Stories and Entrepreneurship",
+        paragraphs: [
+          "I genuinely love hearing people's stories. There is something extraordinary about understanding someone's journey, what drives them, the challenges they have overcome, and the vision they are trying to bring to life.",
+          "Listening to founders' stories, supporting the most compelling entrepreneurial ventures, and working alongside some of the brightest minds across France and Europe is something I find incredibly exciting.",
+          "Knowing that you have the opportunity to be part of the genesis of projects capable of becoming breakthrough solutions that fundamentally reshape healthcare is an exceptional privilege.",
+          "What I find particularly exciting about Venture Capital is the opportunity to provide founders with both capital and entrepreneurial guidance, helping them turn their projects into reality and ultimately bring meaningful solutions to patients."
+        ]
+      },
+      {
+        id: "dual-lens-engineering-business",
+        order: "04",
+        title: "The Dual Lens: Engineering & Business",
+        paragraphs: [
+          "Conducting such a rigorous screening process requires the ability to challenge founders on multiple dimensions: their technology and code, their clinical trials, and their Go-To-Market strategy.",
+          "It is precisely this dual perspective, combining engineering rigor with business acumen, that I want to bring to an investment team.",
+          "I believe that understanding both the technical foundations and the commercial realities of a startup is essential to assessing its true potential."
+        ]
+      },
+      {
+        id: "learning-by-doing",
+        order: "05",
+        title: "Learning by Doing",
+        paragraphs: [
+          "I want to be part of a dynamic team, learning hands-on alongside its members and tackling concrete healthcare challenges.",
+          "I want to uncover the industry's real-world dynamics, understand its stakes and inner workings, and learn how to transform complex technologies into robust, sustainable businesses.",
+          "Joining an ambitious investment team represents the best possible opportunity for me to achieve this goal.",
+          "I draw upon my core strengths: insatiable curiosity, active and rigorous listening, and the ability to ask precise questions to deeply understand a startup's operational reality."
+        ]
+      }
+    ]
+  },
 
   // Memos: clean empty structure ready for personal research & memos
   memos: [
@@ -98,6 +119,134 @@ const PORTFOLIO_DATA = {
       ]
     }
   ],
+
+  // Visual storytelling & ecosystem frameworks for Market Intelligence
+  marketVisuals: {
+    valueChain: [
+      {
+        id: "stage-1",
+        step: "01",
+        label: "Academic Discovery",
+        short: "Universities · Inserm · CNRS",
+        bottleneck: "Scientific breakthroughs rarely come with IP protection, regulatory framing, or commercial validation.",
+        actors: "University labs, hospital-university institutes (IHU), PhD researchers, principal investigators.",
+        levers: "Patent filing, translational grants (ERC Proof of Concept, ANR), early clinician co-design.",
+        vcLens: "Does the underlying biology or physics actually work outside idealized bench conditions?"
+      },
+      {
+        id: "stage-2",
+        step: "02",
+        label: "Valley of Death",
+        short: "Tech Transfer · Seed",
+        bottleneck: "Academic profiles and commercialization profiles require fundamentally different skill sets—most concepts stall here.",
+        actors: "SATT / TTOs, Pre-Seed & Seed VCs, Venture Studios, Bpifrance (i-Lab, Deeptech grants).",
+        levers: "Recruiting experienced pharma/medtech operators, non-dilutive R&D leverage, clear killer-experiment milestones.",
+        vcLens: "Can the team bridge lab science into a reproducible product before capital runs out?"
+      },
+      {
+        id: "stage-3",
+        step: "03",
+        label: "Clinical & Regulatory",
+        short: "Trials · CE MDR · FDA 510(k)",
+        bottleneck: "Clinical trials, EU MDR Class IIa/IIb/III, and EU AI Act requirements lengthen timelines and burn cash.",
+        actors: "ClinicalTrials.gov registries, CROs, Notified Bodies, FDA CDRH/CDER, ANSM / HAS.",
+        levers: "Predicates (510(k)), adaptive trial design, real-world clinical evidence inside partner hospitals.",
+        vcLens: "Is the clinical endpoint aligned with what regulators and buyers actually require?"
+      },
+      {
+        id: "stage-4",
+        step: "04",
+        label: "Reimbursement & Payers",
+        short: "PECAN · Art. 51 · DiGA · CPT",
+        bottleneck: "Great clinical data fails commercially if nobody has a budget line or billing code to pay for it.",
+        actors: "HAS / CNEDiMTS (France), BfArM (Germany), Mutuelles, Pharma PSPs, US CMS / Private Payers.",
+        levers: "Early market access (PECAN, DiGA), hospital-ROI operational pricing, pharma co-development.",
+        vcLens: "Who pays, from which budget silo, and how long does reimbursement take from Day 1?"
+      },
+      {
+        id: "stage-5",
+        step: "05",
+        label: "Workflow & Adoption",
+        short: "Hospitals · Clinicians · Patients",
+        bottleneck: "Three extra clicks in a consultation or broken EHR integration kills adoption regardless of top-down TAM.",
+        actors: "Hospital CIOs, department heads, nurses, GPs, outpatient clinics, patient associations.",
+        levers: "Zero-friction UX, measurable hours saved per clinician, HL7/FHIR interoperability.",
+        vcLens: "Does usage compound organically inside daily clinical routine without heroic change management?"
+      }
+    ],
+    sectorMap: [
+      {
+        id: "ops-ai",
+        title: "Hospital Ops & Workflow AI",
+        query: "digital health",
+        buyer: "Hospital Admin / Medical Directors",
+        salesCycle: "3–9 months",
+        regGate: "Low–Medium (GDPR, EU AI Act Admin)",
+        capitalNeed: "Low–Medium (Software margins)",
+        summary: "Ambient documentation, bed management, coding/billing, and scheduling tools with immediate, measurable time-saving ROI."
+      },
+      {
+        id: "techbio",
+        title: "TechBio & Translational Biotech",
+        query: "biotech",
+        buyer: "Pharma Partnerships / Specialists",
+        salesCycle: "Multi-year clinical / licensing",
+        regGate: "High (Phase I–III, EMA / FDA)",
+        capitalNeed: "High (Syndicated VC + Non-dilutive)",
+        summary: "AI-enabled target discovery, programmable biology, biomarkers, and novel modalities crossing the lab-to-clinic Valley of Death."
+      },
+      {
+        id: "diagnostics-medtech",
+        title: "Diagnostics & MedTech",
+        query: "AI radiology",
+        buyer: "Radiology / Pathology / Surgery Depts",
+        salesCycle: "6–18 months",
+        regGate: "Medium–High (CE MDR, FDA 510(k))",
+        capitalNeed: "Medium–High (Hardware / Clinical studies)",
+        summary: "Imaging AI, point-of-care diagnostics, and surgical hardware where regulatory clearance and clinical workflow integration gate scale."
+      },
+      {
+        id: "prevention-dtx",
+        title: "Prevention, DTx & Chronic Care",
+        query: "GLP-1 obesity",
+        buyer: "Payers, Mutuelles, Employers, Patients",
+        salesCycle: "6–15 months (Payer-dependent)",
+        regGate: "Medium (PECAN, DiGA, MDR Class IIa)",
+        capitalNeed: "Medium (Evidence + Distribution)",
+        summary: "Remote patient monitoring, digital therapeutics, and metabolic/preventive care pathways anchored in reimbursement and outcomes."
+      }
+    ],
+    reimbursementMatrix: [
+      {
+        pathway: "France · PECAN",
+        scope: "Digital Medical Devices & Telemonitoring",
+        timeline: "~12 mo bridge funding",
+        evidence: "Clinical or organizational benefit + CE mark",
+        note: "1-year transitional reimbursement while completing HAS evaluation for LPPR."
+      },
+      {
+        pathway: "France · Article 51",
+        scope: "Care Pathway & Payment Innovation",
+        timeline: "2–5 yr pilots",
+        evidence: "Real-world medico-economic impact",
+        note: "Tests bundled or outcome-based care models across hospital and outpatient care."
+      },
+      {
+        pathway: "Germany · DiGA",
+        scope: "Prescription Digital Therapeutics",
+        timeline: "Fast-track ~3 mo review",
+        evidence: "Positive healthcare effect (12-mo trial window)",
+        note: "Provisional reimbursement possible while final RCT results are generated."
+      },
+      {
+        pathway: "US · FDA 510(k) + CPT",
+        scope: "Medical Devices & SaMD",
+        timeline: "3–9 mo FDA + separate payer cycle",
+        evidence: "Substantial equivalence to predicate",
+        note: "FDA clearance opens marketing, but CPT codes & CMS/commercial coverage drive revenue."
+      }
+    ]
+  },
 
   // Market Intelligence: verified public sources + empty tracker ready for user-added deals
   marketAnalysis: {
@@ -213,6 +362,69 @@ const PORTFOLIO_DATA = {
              <p class="mt-3">Don't just show people what you know. Show them your motivation, curiosity, ability to think, and willingness to make things happen.</p>
              <p class="mt-3">In a world where AI can do more and more, being able to work with people, understand problems, and take initiative will matter enormously.</p>
              <p class="mt-3 font-semibold text-[#111111]">Don't just collect qualifications. Build capabilities.</p>`
+    },
+    {
+      id: "a-personal-habit",
+      order: "06",
+      category: "Conversations",
+      title: "A Personal Habit",
+      summary: "Understanding the person behind the role before getting into the discussion.",
+      body: `<p>A habit I have, for instance, is that at the beginning of a meeting, I always like to take the time to ask my counterpart to introduce themselves.</p>
+             <p class="mt-3">I believe it is important to understand the person behind the role, their background, and their perspective before getting into the discussion.</p>`
+    },
+    {
+      id: "learning-to-ask-the-right-questions",
+      order: "07",
+      category: "Entrepreneurship",
+      title: "Learning to Ask the Right Questions",
+      summary: "My role wasn't to pretend to have all the answers, but to ask the right questions.",
+      body: `<p>Early in my journey at Junior ISEP, my main weakness was believing that, to be credible in front of a CEO or director, I had to already know everything about their industry.</p>
+             <p class="mt-3">Whenever I didn't have an immediate answer to a question, I took it as a personal lack of competence. It was an unrealistic standard: I have neither 30 years of experience nor a PhD in every field.</p>
+             <p class="mt-3"><strong>The turning point:</strong> I realized that no one knows their business better than the founder themselves. My role wasn't to pretend to have all the answers, but to ask the right questions.</p>
+             <p class="mt-3">I learned to truly listen and dig deep across the entire value chain, seeking to understand the why, the how, and the who, in order to identify genuine operational bottlenecks.</p>`
+    },
+    {
+      id: "perspective-biotechnology-innovation",
+      order: "08",
+      category: "Ecosystem",
+      title: "Another Perspective on Biotechnology and Innovation",
+      summary: "Translating academic breakthroughs across the Valley of Death into real-world products.",
+      body: `<p>Naturally, during the COVID-19 crisis, there was a moment of realization when everyone grasped, if only for an instant, that at some point in our lives, healthcare and biotechnology may become the most critical sectors in the global economy for each of us.</p>
+             <p class="mt-3">Without the biotechnology industry, we are all in trouble. Yet, we go through life acting as though we will never need it. Until the day you find out you have cancer, or your father has cancer, or your child is diagnosed with a rare disease. And then you think: I really should have paid attention to this sooner.</p>
+             <p class="mt-3">I believe that is part of what people realized during COVID-19, at a time when we were all vulnerable and desperately seeking a solution.</p>
+             <p class="mt-3">The vast majority of these ideas emerge from universities and research infrastructure around the world, particularly in the United States. Of course, the same dynamic exists across Europe, China, India, and elsewhere.</p>
+             <p class="mt-3">Yet the real challenge lies in translating academic concepts into revenue-generating products. This is what is often referred to in our industry as the <strong>"Valley of Death."</strong></p>
+             <p class="mt-3">If you walk into any university, you will find an incredible number of exciting ideas. Yet only a tiny fraction will ever bridge that gap.</p>
+             <p class="mt-3">This is largely because the skill sets and profiles required for technology transfer and commercialization are fundamentally different from those needed to make the initial scientific breakthrough.</p>
+             <p class="mt-3">And that is precisely where large pharmaceutical companies hold distinct expertise. They train people for this transformational work: turning early scientific breakthroughs into tangible products.</p>`
+    },
+    {
+      id: "learning-space",
+      order: "09",
+      category: "Learning",
+      title: "Learning — Discoveries & Explorations",
+      summary: "A space to document new things I learn, interesting discoveries, and subjects I want to explore.",
+      body: `<p>A dedicated space to document new things I learn, interesting discoveries, technical papers, mental models, and subjects I want to explore.</p>
+             <p class="mt-3 font-medium text-[#111111]">Current subjects to explore:</p>
+             <ul class="list-disc pl-5 mt-2 space-y-1.5">
+               <li><strong>Translational Biotech &amp; Tech Transfer:</strong> How European SATTs, US university TTOs, and venture studios bridge the Valley of Death.</li>
+               <li><strong>Clinical AI &amp; Regulation:</strong> EU AI Act high-risk medical device obligations alongside MDR Class IIa/IIb conformity.</li>
+               <li><strong>Reimbursement Mechanics:</strong> Real-world adoption of France's PECAN, Article 51, and Germany's DiGA pathways.</li>
+             </ul>`
+    },
+    {
+      id: "languages-space",
+      order: "10",
+      category: "Languages",
+      title: "Languages — Learning Journey",
+      summary: "A space to track my language learning journey across Japanese, Arabic, French, and English.",
+      body: `<p>A dedicated space to track my language learning journey, study habits, milestones, and cultural immersion notes.</p>
+             <ul class="list-disc pl-5 mt-3 space-y-1.5">
+               <li><strong>French:</strong> Native.</li>
+               <li><strong>English:</strong> Bilingual (12 years growing up across the US, Japan, and South Korea).</li>
+               <li><strong>Japanese:</strong> Currently learning — revisiting grammar, kanji, and reading practice alongside an appreciation for Japanese discipline and philosophy.</li>
+               <li><strong>Arabic:</strong> Next on my list — building foundational familiarity with the script and core expressions.</li>
+             </ul>`
     }
   ],
 
