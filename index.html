@@ -1,1156 +1,391 @@
-<!DOCTYPE html>
-<html lang="en" data-crt="amber" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RUBEN.BIO // CRT HEALTHCARE VC WORKSTATION</title>
-  <meta name="description" content="Ruben Legrandjacques — Biomedical Engineer & Healthcare VC Analyst. Retro CRT Bio-Workstation with Live Market APIs, IC Memos & Sourcing.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23050402'/%3E%3Crect x='2' y='2' width='12' height='12' fill='none' stroke='%23ffb000' stroke-width='2'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23ffb000'/%3E%3C/svg%3E">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Homepage and VC desk</title>
+<meta name="claude:search" content="A black and white personal homepage with placeholder text and a terminal-style venture capital desk. It has a ticker, a fund multiples chart, a round math calculator, a deal flow table and a portfolio table, all using made-up sample data.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: ticker band, narrow homepage column, then a wide terminal desk sharing the same type and rules */
+:root{
+  --paper:#ffffff; --ink:#0a0a0a; --dim:#575757; --rule:#d4d4d4; --wash:#f4f4f4;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--paper:#050505;--ink:#f2f2f2;--dim:#a3a3a3;--rule:#2e2e2e;--wash:#121212;color-scheme:dark}
+}
+:root[data-theme="dark"]{--paper:#050505;--ink:#f2f2f2;--dim:#a3a3a3;--rule:#2e2e2e;--wash:#121212;color-scheme:dark}
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script defer src="/_vercel/insights/script.js"></script>
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body)}
+a{color:inherit;text-underline-offset:3px}
+a:hover{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1152px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.narrow{max-width:712px}
 
-  <style>
-    :root[data-crt="amber"] {
-      --room-bg: #030201;
-      --bezel-bg: #12100d;
-      --bezel-border: #2a241d;
-      --screen-bg: #080603;
-      --surface: #0e0a05;
-      --subtle: #140f07;
-      --fg: #ffb000;
-      --fg-bright: #ffd466;
-      --fg-dim: #9e6b00;
-      --fg-muted: #6e4a00;
-      --border: rgba(255, 176, 0, 0.28);
-      --border-strong: #ffb000;
-      --glow: rgba(255, 176, 0, 0.22);
-      --scanline: rgba(255, 176, 0, 0.045);
-      --badge-bg: #ffb000;
-      --badge-fg: #080603;
-    }
+/* ticker */
+.tape{background:var(--ink);color:var(--paper);overflow:hidden;font:500 12.5px/1 var(--mono);white-space:nowrap}
+.tape-track{display:flex;width:max-content;animation:roll 48s linear infinite}
+.tape:hover .tape-track{animation-play-state:paused}
+.tape-set{display:flex}
+.tape-set span{padding:10px 20px}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tape{overflow-x:auto}.tape-track{animation:none}}
 
-    :root[data-crt="green"] {
-      --room-bg: #020503;
-      --bezel-bg: #0d1310;
-      --bezel-border: #1b2b22;
-      --screen-bg: #040a06;
-      --surface: #07120b;
-      --subtle: #0a1910;
-      --fg: #34d399;
-      --fg-bright: #a7f3d0;
-      --fg-dim: #10b981;
-      --fg-muted: #065f46;
-      --border: rgba(52, 211, 153, 0.28);
-      --border-strong: #34d399;
-      --glow: rgba(52, 211, 153, 0.22);
-      --scanline: rgba(52, 211, 153, 0.04);
-      --badge-bg: #34d399;
-      --badge-fg: #040a06;
-    }
+/* shared type */
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding-block:20px;font:500 13px var(--mono);text-transform:uppercase}
+nav .spacer{flex:1}
+h1{font:700 clamp(3rem,11vw,6rem)/.95 var(--display);text-transform:uppercase;margin:40px 0 12px;text-wrap:balance}
+h2{font:700 1.35rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;border-bottom:3px solid var(--ink);padding-bottom:6px;margin:0 0 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+h2 small{font:400 12px var(--mono);color:var(--dim);letter-spacing:0;text-transform:none}
+h3{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:20px 0 6px}
+.stamp{font:400 13px var(--mono);color:var(--dim);margin:0 0 28px}
+.ph{border-bottom:1px dashed var(--dim)}
+.home section{margin-top:44px}
+ul.plain{list-style:square;margin:0;padding-left:20px}
+ul.plain li{padding-block:3px;overflow-wrap:anywhere}
+button{font:500 12px var(--mono);text-transform:uppercase;background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:6px 10px;cursor:pointer;border-radius:0}
+button:hover,button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+input{font:500 14px var(--mono);background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:0;padding:8px 10px;width:100%;min-width:0}
+input::placeholder{color:var(--dim)}
 
-    :root[data-crt="mono"] {
-      --room-bg: #0a0a0a;
-      --bezel-bg: #e8e6df;
-      --bezel-border: #cbc7bc;
-      --screen-bg: #09090b;
-      --surface: #111114;
-      --subtle: #17171b;
-      --fg: #f4f4f5;
-      --fg-bright: #ffffff;
-      --fg-dim: #a1a1aa;
-      --fg-muted: #71717a;
-      --border: rgba(244, 244, 245, 0.24);
-      --border-strong: #ffffff;
-      --glow: rgba(255, 255, 255, 0.14);
-      --scanline: rgba(255, 255, 255, 0.03);
-      --badge-bg: #ffffff;
-      --badge-fg: #09090b;
-    }
+/* desk */
+.desk{margin-top:72px;border-top:3px solid var(--ink)}
+.deskbar{background:var(--ink);color:var(--paper)}
+.deskbar .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between;padding-block:14px}
+.deskbar strong{font:700 1.8rem/1 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.deskbar span{font:500 12px var(--mono);text-transform:uppercase}
+.cmd{display:grid;grid-template-columns:1fr auto;margin-top:20px}
+.cmd button{padding-inline:20px;background:var(--ink);color:var(--paper)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.status{font:400 12px var(--mono);color:var(--dim);margin:8px 0 0;min-height:1.6em}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-block:20px 40px}
+.stats div{background:var(--paper);padding:12px}
+.stats dt{font:500 11px var(--mono);text-transform:uppercase;color:var(--dim)}
+.stats dd{margin:4px 0 0;font:600 1.5rem/1.2 var(--mono);font-variant-numeric:tabular-nums}
+@media (max-width:880px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:460px){.stats{grid-template-columns:repeat(2,1fr)}}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px}
+.grid>*{min-width:0}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{margin-bottom:48px;scroll-margin-top:12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tools input{max-width:240px;padding-block:5px}
 
-    body {
-      font-family: 'IBM Plex Mono', monospace;
-      background-color: var(--room-bg);
-      color: var(--fg);
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
+/* chart */
+#chart{position:relative;width:100%}
+#chart svg{display:block;width:100%;height:280px;touch-action:pan-y}
+#chart text{font:400 11px var(--mono);fill:var(--dim)}
+#chart text.lbl{fill:var(--ink);font-weight:600}
+.gridline{stroke:var(--rule);stroke-width:1}
+.par{stroke:var(--dim);stroke-width:1}
+.tvpi{fill:none;stroke:var(--ink);stroke-width:2.5}
+.dpi{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}
+.area{fill:var(--wash)}
+.cross{stroke:var(--ink);stroke-width:1}
+.readout{font:500 12px var(--mono);margin:6px 0 0}
 
-    .font-sans-clean { font-family: 'Space Grotesk', sans-serif; }
-    .font-serif-jp { font-family: 'Instrument Serif', Georgia, serif; }
+/* calculator */
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields label{font:500 11px var(--mono);text-transform:uppercase;color:var(--dim);display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.out{margin:16px 0 8px;border-top:1px solid var(--ink)}
+.out div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding-block:6px;font:500 13px var(--mono)}
+.out dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--dim);margin:0}
 
-    /* Classic Macintosh / CRT Hardware Frame */
-    .mac-chassis {
-      background: var(--bezel-bg);
-      border: 2px solid var(--bezel-border);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font:400 13px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:600;font-size:11px;text-transform:uppercase;color:var(--dim);border-bottom-color:var(--ink)}
+th button{border:0;padding:0;font:inherit;text-transform:uppercase;color:inherit}
+.num{text-align:right}
+tbody tr:hover{background:var(--wash)}
+tfoot td{font-weight:600;border-top:1px solid var(--ink)}
+.tag{display:inline-block;padding:1px 6px;border:1px solid var(--ink);font-size:11px;text-transform:uppercase}
+.tag.term{background:var(--ink);color:var(--paper)}
+.tag.screen{border-style:dashed}
+.tag.pass{border-color:transparent;color:var(--dim);text-decoration:line-through}
+.bar{position:relative;width:140px;height:10px;background:var(--wash)}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar b{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--dim)}
+.wire{list-style:none;margin:0;padding:0}
+.wire li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--rule);padding-block:10px;font-size:14px}
+.wire time{font:600 12px/1.9 var(--mono);text-transform:uppercase}
+footer{border-top:3px solid var(--ink);font:400 12px var(--mono);color:var(--dim)}
+footer .wrap{padding-block:20px 32px}
+</style>
 
-    .crt-screen {
-      background: var(--screen-bg);
-      border: 2px solid var(--border);
-      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.85), 0 0 40px var(--glow);
-      position: relative;
-      overflow: hidden;
-    }
+<div class="tape" aria-label="Sample portfolio ticker"><div class="tape-track" id="tape"></div></div>
 
-    /* Subtle CRT Scanline Overlay (pointer-events-none so everything is clickable) */
-    .crt-screen::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 2px,
-        var(--scanline) 3px,
-        transparent 4px
-      );
-      pointer-events: none;
-      z-index: 30;
-    }
+<div class="home wrap narrow" id="home">
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#desk">VC desk</a>
+    <span class="spacer"></span>
+    <button type="button" id="invert">Invert</button>
+  </nav>
 
-    .crt-box { background: var(--surface); border: 1px solid var(--border); }
-    .crt-sub { background: var(--subtle); border: 1px solid var(--border); }
-    .crt-line { border-color: var(--border); }
-    .crt-bright { color: var(--fg-bright); }
-    .crt-dim { color: var(--fg-dim); }
-    .crt-muted { color: var(--fg-muted); }
+  <h1>Your Name</h1>
+  <p class="stamp">Last updated December 12, 2026</p>
+  <p>Hello. I'm <span class="ph">Your Name</span>, an <span class="ph">early-stage investor and data person</span> based in <span class="ph">your city</span>. This is where I keep my work, my notes and the numbers I watch. Swap this paragraph for two or three sentences of your own.</p>
 
-    .crt-btn-active, .crt-btn:hover {
-      background: var(--badge-bg);
-      color: var(--badge-fg);
-      box-shadow: 0 0 16px var(--glow);
-    }
+  <section>
+    <h2>Contact</h2>
+    <ul class="plain">
+      <li>Email: <span class="ph" id="email">you@example.com</span> <button type="button" id="copy">Copy</button></li>
+      <li>Social: <span class="ph">@yourhandle</span></li>
+      <li>Writing: <span class="ph">yoursite.example/notes</span></li>
+      <li>Reading list: <span class="ph">yoursite.example/books</span></li>
+    </ul>
+  </section>
 
-    .dotted-leader {
-      flex: 1;
-      border-bottom: 1px dotted var(--fg-muted);
-      margin: 0 10px 4px 10px;
-    }
+  <section>
+    <h2>Selected work</h2>
+    <h3>Investing</h3>
+    <ul class="plain">
+      <li><span class="ph">Seed pricing tracker: what rounds cost each quarter</span></li>
+      <li><span class="ph">Investment memo template I use before every check</span></li>
+    </ul>
+    <h3>Building</h3>
+    <ul class="plain">
+      <li><span class="ph">A dashboard that flags portfolio companies short on runway</span></li>
+      <li><span class="ph">A small tool for comparing term sheets side by side</span></li>
+    </ul>
+    <h3>Writing and teaching</h3>
+    <ul class="plain">
+      <li><span class="ph">Essay: how I decide to pass</span></li>
+      <li><span class="ph">Workshop: cap tables for first-time founders</span></li>
+    </ul>
+  </section>
+</div>
 
-    .glow-text { text-shadow: 0 0 12px var(--glow); }
-
-    .page-view { display: none; animation: crtSnap 0.16s ease-out; }
-    .page-view.active { display: block; }
-    @keyframes crtSnap {
-      from { opacity: 0.35; filter: brightness(1.35); transform: scaleY(0.992); }
-      to { opacity: 1; filter: brightness(1); transform: scaleY(1); }
-    }
-
-    .ascii-org { cursor: pointer; transition: opacity 0.15s ease, text-shadow 0.15s ease; }
-    .ascii-org:hover, .ascii-org.org-selected {
-      color: var(--fg-bright);
-      text-shadow: 0 0 10px var(--fg);
-      font-weight: 700;
-    }
-
-    input[type="range"] {
-      -webkit-appearance: none; appearance: none; height: 4px;
-      background: var(--border); outline: none;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none; width: 12px; height: 16px;
-      background: var(--fg); cursor: pointer; border: 1px solid var(--screen-bg);
-    }
-
-    @media print {
-      body > *:not(#print-container) { display: none !important; }
-      #print-container { display: block !important; background: #fff !important; color: #09090b !important; padding: 28px !important; font-family: 'Space Grotesk', sans-serif !important; }
-      #print-container * { color: #09090b !important; border-color: #d4d4d8 !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important; }
-      .no-print { display: none !important; }
-    }
-  </style>
-</head>
-<body class="min-h-screen p-2 sm:p-5 flex flex-col items-center justify-center antialiased selection:bg-amber-400 selection:text-black">
-
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 px-4 py-2.5 crt-btn-active text-xs font-bold shadow-2xl border crt-line">
-    <span>[+]</span><span id="toast-msg">COPIED</span>
-  </div>
-
-  <!-- Print Container -->
-  <div id="print-container" class="hidden"></div>
-
-  <!-- Command Palette (⌘K) -->
-  <div id="cmd-palette" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 bg-black/80 p-4" onclick="if(event.target.id==='cmd-palette') closeCmd()">
-    <div class="crt-box w-full max-w-lg shadow-2xl">
-      <div class="flex items-center border-b crt-line px-4">
-        <span class="text-xs font-bold mr-3">CMD &gt;</span>
-        <input id="cmd-input" onkeyup="filterCmd()" type="text" placeholder="Type module, memo, API, or coffee..." class="w-full py-3 text-xs bg-transparent focus:outline-none crt-bright">
-        <button onclick="closeCmd()" class="text-[10px] px-2 py-0.5 crt-sub">[ESC]</button>
-      </div>
-      <div class="p-2 max-h-80 overflow-y-auto divide-y crt-line text-xs">
-        <button onclick="navigateTo('home'); closeCmd()" class="cmd-item w-full flex justify-between p-2.5 hover:opacity-75 text-left"><span>[1] DOSSIER // CELL SPECIMEN</span><span class="crt-muted">/#home</span></button>
-        <button onclick="navigateTo('market'); closeCmd()" class="cmd-item w-full flex justify-between p-2.5 hover:opacity-75 text-left"><span>[2] FR &amp; EU MARKET + LIVE APIs</span><span class="crt-muted">/#market</span></button>
-        <button onclick="navigateTo('memos/annette'); closeCmd()" class="cmd-item w-full flex justify-between p-2.5 hover:opacity-75 text-left"><span>[3] IC MEMO: ANNETTE (GLP-1)</span><span class="crt-muted">/#memos/annette</span></button>
-        <button onclick="navigateTo('memos/encarta'); closeCmd()" class="cmd-item w-full flex justify-between p-2.5 hover:opacity-75 text-left"><span>[3] IC MEMO: EN CARTA DIAGNOSTICS</span><span class="crt-muted">/#memos/encarta</span></button>
-        <button onclick="navigateTo('memos/oteo'); closeCmd()" class="cmd-item w-full flex justify-between p-2.5 hover:opacity-75 text-left"><span>[3] IC MEMO: OTEO CARE</span><span class="crt-muted">/#memos/oteo</span></button>
-        <button onclick="navigateTo('sourcing'); closeCmd()" class="cmd-item w-full flex justify-between p-2.5 hover:opacity-75 text-left"><span>[4] SOURCING + STARTUP RADAR</span><span class="crt-muted">/#sourcing</span></button>
-        <button onclick="navigateTo('beliefs'); closeCmd()" class="cmd-item w-full flex justify-between p-2.5 hover:opacity-75 text-left"><span>[5] BELIEFS + DILIGENCE SCORECARD</span><span class="crt-muted">/#beliefs</span></button>
-        <button onclick="navigateTo('cv'); closeCmd()" class="cmd-item w-full flex justify-between p-2.5 hover:opacity-75 text-left"><span>[6] EXECUTIVE CV (SAVE PDF)</span><span class="crt-muted">/#cv</span></button>
-        <button onclick="navigateTo('coffee'); closeCmd()" class="cmd-item w-full flex justify-between p-2.5 hover:opacity-75 text-left"><span>[7] GRAB A COFFEE // PARIS</span><span class="crt-bright">/#coffee</span></button>
-      </div>
+<main class="desk" id="desk">
+  <div class="deskbar"><div class="wrap"><strong>VC desk</strong><span>Sample data · fictional fund and companies · as of Sep 30, 2026</span></div></div>
+  <div class="wrap">
+    <form class="cmd" id="cmd" autocomplete="off">
+      <input id="cmdline" aria-label="Command line" placeholder="DEALS, PORT or a company">
+      <button type="submit">Go</button>
+    </form>
+    <div class="keys">
+      <button type="button" data-go="fund">1 Fund</button>
+      <button type="button" data-go="calc">2 Round math</button>
+      <button type="button" data-go="deals">3 Deals</button>
+      <button type="button" data-go="port">4 Portfolio</button>
+      <button type="button" data-go="notes">5 Notes</button>
     </div>
-  </div>
+    <p class="status" id="status" role="status">Press Enter to run a command. HELP lists them all.</p>
 
-  <!-- ==================== MACINTOSH HARDWARE CHASSIS ==================== -->
-  <div class="mac-chassis w-full max-w-6xl rounded-2xl p-2.5 sm:p-5 space-y-3">
+    <dl class="stats" id="stats"></dl>
 
-    <!-- Top Bezel Hardware Strip (Vintage Mac + Japanese Graphic Metadata) -->
-    <div class="flex flex-wrap items-center justify-between gap-2 px-2 text-[11px] font-bold tracking-wider uppercase" style="color: var(--fg-dim);">
-      <div class="flex items-center gap-3">
-        <span class="inline-flex items-center gap-1.5">
-          <span class="w-2.5 h-2.5 inline-block" style="background: var(--fg);"></span>
-          <span>BIO-WORKSTATION // MODEL RL-26</span>
-        </span>
-        <span class="hidden md:inline opacity-60">|</span>
-        <span class="hidden md:inline">PARIS · ISEP × PARIS CITÉ</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <button onclick="cycleColor()" class="px-2.5 py-1 crt-sub text-[10px] hover:opacity-80 transition">COLOR: <span id="color-label">AMBER</span> [C]</button>
-        <button onclick="openCmd()" class="px-2.5 py-1 crt-sub text-[10px] hover:opacity-80 transition">JUMP [⌘K]</button>
-      </div>
-    </div>
-
-    <!-- ==================== THE CRT SCREEN ==================== -->
-    <div class="crt-screen rounded-xl min-h-[78vh] flex flex-col justify-between">
-
-      <!-- Screen Top Marquee Banner (Ardor.cloud style) -->
-      <div class="border-b crt-line px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 crt-box">
-        <div class="flex items-center gap-3">
-          <button onclick="navigateTo('home')" class="text-xs sm:text-sm font-bold tracking-wider glow-text crt-bright hover:underline">
-            ↗ RUBEN LEGRANDJACQUES / HEALTHCARE VC
-          </button>
+    <div class="grid">
+      <section class="panel" id="fund">
+        <h2>Fund multiples <small>Solid: TVPI · Dashed: DPI</small></h2>
+        <div class="tools" id="ranges">
+          <button type="button" data-n="5" aria-pressed="false">1Y</button>
+          <button type="button" data-n="13" aria-pressed="false">3Y</button>
+          <button type="button" data-n="18" aria-pressed="true">All</button>
         </div>
+        <div id="chart"></div>
+        <p class="readout" id="readout"></p>
+      </section>
 
-        <nav class="flex flex-wrap items-center gap-1.5 text-[11px]">
-          <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-2 py-1 border crt-line transition">[1] HOME</button>
-          <button onclick="navigateTo('market')" data-nav="market" class="nav-btn px-2 py-1 border crt-line transition">[2] MARKET+API</button>
-          <button onclick="navigateTo('memos')" data-nav="memos" class="nav-btn px-2 py-1 border crt-line transition">[3] MEMOS</button>
-          <button onclick="navigateTo('sourcing')" data-nav="sourcing" class="nav-btn px-2 py-1 border crt-line transition">[4] SOURCING</button>
-          <button onclick="navigateTo('beliefs')" data-nav="beliefs" class="nav-btn px-2 py-1 border crt-line transition">[5] BELIEFS</button>
-          <button onclick="navigateTo('cv')" data-nav="cv" class="nav-btn px-2 py-1 border crt-line transition">[6] CV</button>
-          <button onclick="navigateTo('coffee')" data-nav="coffee" class="nav-btn px-2.5 py-1 border crt-line font-bold transition">[7] COFFEE</button>
-        </nav>
-      </div>
-
-      <!-- ?fund= Dynamic Tailored Signal -->
-      <div id="fund-banner" class="hidden items-center justify-between flex-wrap gap-3 px-6 py-2.5 border-b crt-line crt-btn-active text-xs font-bold">
-        <span>&gt;&gt; SIGNAL LOCKED FOR: <span id="fund-name-target" class="uppercase underline"></span></span>
-        <button onclick="navigateTo('memos/encarta')" class="underline">[OPEN EN CARTA MEMO]</button>
-      </div>
-
-      <!-- SCREEN VIEWPORT CONTENT -->
-      <div class="flex-1 p-5 sm:p-9 space-y-10">
-
-        <!-- ============================================================
-             VIEW 1: HOME (ARDOR CRT MENU + JAPANESE MOON POSTER CELL)
-             ============================================================ -->
-        <section id="page-home" class="page-view active space-y-10">
-
-          <!-- Ardor-Style Highlighted Banner -->
-          <div class="p-4 crt-btn-active space-y-1">
-            <div class="text-xs sm:text-sm font-bold tracking-wide uppercase">
-              BIOMEDICAL ENGINEER × B2B OPERATOR · SEEKING HEALTHCARE VC ANALYST ROLES (PARIS / EUROPE)
-            </div>
-            <div class="text-[11px] opacity-90">
-              ISEP × UNIVERSITÉ PARIS CITÉ / ARTS ET MÉTIERS · JUNIOR ISEP (€245K) · STATION F (VIGIE AI) · PRESS KEYS [1–7] OR CLICK TO EXPLORE.
-            </div>
-          </div>
-
-          <div class="grid lg:grid-cols-12 gap-8 items-center">
-            <!-- Left: Japanese Moon-Poster Concentric Geometry + Interactive ASCII Cell -->
-            <div class="lg:col-span-6 crt-box p-5 sm:p-6 relative overflow-hidden">
-              <div class="flex justify-between text-[10px] crt-dim mb-2">
-                <span>SPECIMEN // RUBEN.CELL</span>
-                <span>契約期間: VC-2026</span>
-              </div>
-
-              <!-- Concentric Poster Rings SVG behind Interactive ASCII Bio-Cell -->
-              <div class="relative flex items-center justify-center py-4">
-                <svg class="w-full max-w-[340px] opacity-35 pointer-events-none" viewBox="0 0 200 200">
-                  <g fill="none" stroke="currentColor" stroke-width="0.7">
-                    <circle cx="100" cy="100" r="18"/><circle cx="100" cy="100" r="26"/><circle cx="100" cy="100" r="34"/>
-                    <circle cx="100" cy="100" r="42"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="58"/>
-                    <circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="82"/>
-                    <circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="97"/>
-                  </g>
-                </svg>
-
-                <!-- Centered Interactive ASCII Biological Cell -->
-                <pre class="absolute text-[10px] sm:text-xs leading-tight select-none text-center crt-bright glow-text">
-        <span onclick="selectOrganelle('receptor')" id="asc-receptor" class="ascii-org">[📡 RECEPTOR]</span>
-       .---@@@@@@@@@---.
-    .-@@  <span onclick="selectOrganelle('ribo')" id="asc-ribo" class="ascii-org">[🧪 RIBO]</span>    @@-.
-   /@   .oO          Oo.  @\
-  |@   <span onclick="selectOrganelle('nucleus')" id="asc-nucleus" class="ascii-org org-selected">[🧬 NUCLEUS]</span>      @|
-  |@   <span onclick="selectOrganelle('mito')" id="asc-mito" class="ascii-org">[⚡ MITO]</span>          @|
-   \@                 Oo. @/
-    '-@@ <span onclick="selectOrganelle('membrane')" id="asc-membrane" class="ascii-org">[🛡️ MEMBRANE]</span> @@-'
-       '---@@@@@@@@@---'
-                </pre>
-              </div>
-
-              <!-- Organelle Readout Box -->
-              <div class="mt-3 p-3.5 crt-sub text-xs space-y-1.5">
-                <div class="flex justify-between font-bold crt-bright">
-                  <span id="org-title">[🧬 NUCLEUS] 12 YRS ABROAD (US / JP / KR)</span>
-                  <span id="org-stat">ADAPT: 99%</span>
-                </div>
-                <p id="org-desc" class="text-[11px] crt-dim leading-relaxed font-sans-clean">
-                  Raised 12 years across the US, Japan &amp; South Korea before studying in Prague &amp; Paris. Click any [ORGANELLE] above to inspect my clinical, commercial, and athletic DNA.
-                </p>
-              </div>
-            </div>
-
-            <!-- Right: Ardor-Style Keyboard-Navigable CRT Menu -->
-            <div class="lg:col-span-6 space-y-5">
-              <div class="space-y-2">
-                <div class="text-xs crt-dim tracking-widest">TERMINAL DIRECTORY // SELECT MODULE</div>
-                <h1 class="text-3xl sm:text-4xl font-bold font-sans-clean tracking-tight crt-bright glow-text">
-                  Bridging biology, capital, &amp; <span class="font-serif-jp italic font-normal">clinical reality.</span>
-                </h1>
-              </div>
-
-              <div class="space-y-1.5 text-xs sm:text-sm" id="crt-home-menu">
-                <button onclick="navigateTo('market')" data-menu-idx="0" class="home-menu-item w-full flex items-center px-3 py-2 border crt-line crt-btn-active text-left transition">
-                  <span class="font-bold">1. FR &amp; EU MARKET + LIVE APIs</span>
-                  <span class="dotted-leader"></span>
-                  <span class="text-[11px]">[KEY 2]</span>
-                </button>
-                <button onclick="navigateTo('memos')" data-menu-idx="1" class="home-menu-item w-full flex items-center px-3 py-2 border crt-line hover:opacity-80 text-left transition">
-                  <span>2. MOCK IC MEMOS (2-3 PG DEPTH)</span>
-                  <span class="dotted-leader"></span>
-                  <span class="text-[11px] crt-dim">[KEY 3]</span>
-                </button>
-                <button onclick="navigateTo('sourcing')" data-menu-idx="2" class="home-menu-item w-full flex items-center px-3 py-2 border crt-line hover:opacity-80 text-left transition">
-                  <span>3. SOURCING + STARTUP RADAR</span>
-                  <span class="dotted-leader"></span>
-                  <span class="text-[11px] crt-dim">[KEY 4]</span>
-                </button>
-                <button onclick="navigateTo('beliefs')" data-menu-idx="3" class="home-menu-item w-full flex items-center px-3 py-2 border crt-line hover:opacity-80 text-left transition">
-                  <span>4. CORE BELIEFS + DILIGENCE LAB</span>
-                  <span class="dotted-leader"></span>
-                  <span class="text-[11px] crt-dim">[KEY 5]</span>
-                </button>
-                <button onclick="navigateTo('cv')" data-menu-idx="4" class="home-menu-item w-full flex items-center px-3 py-2 border crt-line hover:opacity-80 text-left transition">
-                  <span>5. EXECUTIVE CV (EXPORT PDF)</span>
-                  <span class="dotted-leader"></span>
-                  <span class="text-[11px] crt-dim">[KEY 6]</span>
-                </button>
-                <button onclick="navigateTo('coffee')" data-menu-idx="5" class="home-menu-item w-full flex items-center px-3 py-2 border crt-line hover:opacity-80 text-left transition">
-                  <span>6. GRAB A COFFEE // PARIS</span>
-                  <span class="dotted-leader"></span>
-                  <span class="text-[11px] crt-bright">[KEY 7]</span>
-                </button>
-              </div>
-
-              <div class="flex flex-wrap justify-between gap-2 text-[11px] crt-muted pt-1">
-                <span>↑↓ SELECT / ↵ OPEN</span>
-                <span>[C] CYCLE PHOSPHOR</span>
-                <span>[⌘K] QUICK JUMP</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============================================================
-             VIEW 2: FRENCH & EUROPEAN MARKET ANALYSIS + LIVE PUBLIC APIs
-             ============================================================ -->
-        <section id="page-market" class="page-view space-y-10">
-          <div class="border-b pb-5 crt-line flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <div class="text-xs crt-dim uppercase">MODULE 02 // REAL-TIME INTELLIGENCE &amp; 2026 LANDSCAPE</div>
-              <h1 class="text-2xl sm:text-4xl font-bold font-sans-clean crt-bright mt-1">French &amp; European Healthcare Market Analysis</h1>
-            </div>
-            <button onclick="copyDirectLink('market')" class="px-3 py-1.5 crt-sub text-xs hover:opacity-80">[COPY LINK]</button>
-          </div>
-
-          <!-- Top Macro KPIs (Verified 2025/2026 Benchmarks) -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-            <div class="p-4 crt-box space-y-1">
-              <div class="crt-muted text-[10px]">FRANCE HEALTHTECH (2026)</div>
-              <div class="text-2xl font-bold crt-bright">~2,800 Firms</div>
-              <div class="text-[11px] crt-dim">€2.3B raised in 2025 · €1B+ VC (+15%) · #2 in Europe</div>
-            </div>
-            <div class="p-4 crt-box space-y-1">
-              <div class="crt-muted text-[10px]">EUROPE HEALTH VC (2026)</div>
-              <div class="text-2xl font-bold crt-bright">$13.9B Pace</div>
-              <div class="text-[11px] crt-dim">$703B sector value · $10.4B Q1–Q3 2026 (Dealroom)</div>
-            </div>
-            <div class="p-4 crt-box space-y-1">
-              <div class="crt-muted text-[10px]">AI SHARE OF EU HEALTH VC</div>
-              <div class="text-2xl font-bold crt-bright">48% in 2026</div>
-              <div class="text-[11px] crt-dim">Up from 22% in 2025 · 116 French Health AI startups</div>
-            </div>
-            <div class="p-4 crt-box space-y-1">
-              <div class="crt-muted text-[10px]">CAPITAL CONCENTRATION</div>
-              <div class="text-2xl font-bold crt-bright">+25% Mega</div>
-              <div class="text-[11px] crt-dim">$100M+ rounds up 25% · Sub-$15M rounds down 26%</div>
-            </div>
-          </div>
-
-          <!-- LIVE API SCANNER TERMINAL -->
-          <div class="crt-box p-5 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-3 crt-line">
-              <div>
-                <div class="text-xs font-bold crt-bright">&gt;_ LIVE PUBLIC HEALTHCARE API SCANNER (CORS-DIRECT)</div>
-                <div class="text-[11px] crt-dim">Queries real-time JSON directly from ClinicalTrials.gov API v2 &amp; Europe PMC REST API.</div>
-              </div>
-              <span class="text-[10px] px-2 py-0.5 crt-btn-active font-bold">LIVE ENDPOINTS</span>
-            </div>
-
-            <div class="flex flex-wrap gap-2">
-              <input type="text" id="api-query" value="artificial intelligence" placeholder="Keyword (e.g. GLP-1, oncology, Lyme, ambient AI)..." class="flex-1 min-w-[200px] px-3 py-2 crt-sub text-xs crt-bright focus:outline-none">
-              <button onclick="runLiveAPIs()" id="api-run-btn" class="px-5 py-2 crt-btn-active text-xs font-bold">[EXECUTE LIVE QUERY ↵]</button>
-            </div>
-
-            <div class="flex flex-wrap gap-2 text-[10px]">
-              <span class="crt-muted">PRESETS:</span>
-              <button onclick="setApiQuery('GLP-1 obesity')" class="underline hover:opacity-75">[GLP-1 OBESITY]</button>
-              <button onclick="setApiQuery('artificial intelligence radiology')" class="underline hover:opacity-75">[AI RADIOLOGY]</button>
-              <button onclick="setApiQuery('molecular diagnostics')" class="underline hover:opacity-75">[MOLECULAR DX]</button>
-              <button onclick="setApiQuery('cardiac telerehabilitation')" class="underline hover:opacity-75">[TELEREHAB]</button>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-4 pt-2">
-              <!-- Live ClinicalTrials.gov v2 Feed -->
-              <div class="crt-sub p-4 space-y-3">
-                <div class="flex justify-between text-[11px] font-bold border-b pb-2 crt-line">
-                  <span>CLINICALTRIALS.GOV v2 (FRANCE · RECRUITING)</span>
-                  <span id="ct-count" class="crt-dim">IDLE</span>
-                </div>
-                <div id="ct-results" class="space-y-2.5 text-xs font-sans-clean">
-                  <div class="crt-dim text-[11px]">Click [EXECUTE LIVE QUERY] to fetch active French clinical trials...</div>
-                </div>
-              </div>
-
-              <!-- Live Europe PMC Feed -->
-              <div class="crt-sub p-4 space-y-3">
-                <div class="flex justify-between text-[11px] font-bold border-b pb-2 crt-line">
-                  <span>EUROPE PMC REST API (LATEST BIOMED PAPERS)</span>
-                  <span id="epmc-count" class="crt-dim">IDLE</span>
-                </div>
-                <div id="epmc-results" class="space-y-2.5 text-xs font-sans-clean">
-                  <div class="crt-dim text-[11px]">Click [EXECUTE LIVE QUERY] to stream latest European papers...</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 8-Pillar Comprehensive Market Report -->
-          <div class="grid md:grid-cols-2 gap-6 text-xs font-sans-clean leading-relaxed">
-            <div class="crt-box p-5 space-y-2.5">
-              <div class="font-mono text-[11px] font-bold crt-bright">01 // MARKET SIZE &amp; FUNDING DYNAMICS</div>
-              <p class="crt-dim">Per <strong>France Biotech's Panorama 2026</strong>, France hosts ~2,800 HealthTech firms and raised <strong>€2.3B in 2025</strong> (with VC exceeding €1B, +15% YoY—#2 in Europe). Across Europe, <strong>Dealroom (Oct 2026)</strong> tracks a $703B ecosystem running at a <strong>$13.9B annual VC pace</strong>, while <strong>Galen Growth (H1 2026)</strong> confirms sharp bifurcation: deal volume dropped ~48% in Q1 2026 while average deal size surged to $48.9M as LPs concentrate into proven clinical/AI winners.</p>
-            </div>
-
-            <div class="crt-box p-5 space-y-2.5">
-              <div class="font-mono text-[11px] font-bold crt-bright">02 // KEY PLAYERS &amp; SPECIALIST CAPITAL</div>
-              <p class="crt-dim"><strong>French Leaders:</strong> Nabla, Vocca ($20M Series A Oct 2026), Doctolib, Resilience, Owkin, Surge, WhiteLab Genomics ($26M), En Carta Diagnostics (€5M), Annette (€2M), OTEO Care (€1.2M), Pixacare, Ensweet.<br><strong>Top Specialist VCs:</strong> Kurma Partners, Sofinnova Partners, Elaia, Karista, 50 Partners Santé, Bpifrance, Ring Capital, Heal Capital, Speedinvest, MTIP.</p>
-            </div>
-
-            <div class="crt-box p-5 space-y-2.5">
-              <div class="font-mono text-[11px] font-bold crt-bright">03 // EMERGING TRENDS &amp; GROWTH DRIVERS</div>
-              <p class="crt-dim"><strong>1. Operational &amp; Voice AI:</strong> Solving clinician burnout (40% admin time) and front-desk bottlenecks.<br><strong>2. Preventive Biomarkers, Sleep &amp; GLP-1:</strong> Fastest-growing Dealroom categories (3–8× surge).<br><strong>3. TechBio &amp; AI Drug Discovery:</strong> $5.3B globally across 209 rounds; France's 48 TechBio companies hold €1.06B cumulative equity.</p>
-            </div>
-
-            <div class="crt-box p-5 space-y-2.5">
-              <div class="font-mono text-[11px] font-bold crt-bright">04 // REGULATORY TIMELINE (EHDS, AI ACT, MDR)</div>
-              <p class="crt-dim"><strong>• EHDS (Reg. 2025/327):</strong> 3 implementing acts in force Oct 2026; general application <strong>26 Mar 2027</strong>; patient EHR rights &amp; secondary-use permits <strong>26 Mar 2029</strong>.<br><strong>• EU AI Act (amended Reg. 2026/1744):</strong> Transparency live Aug 2026; Annex III high-risk <strong>2 Dec 2027</strong>; Annex I MDR/IVDR AI medical devices <strong>2 Aug 2028</strong>.<br><strong>• France Market Access:</strong> Article 51 graduations (Ensweet), HTNM (OTEO), PECAN, and hospital-only GLP-1 reimbursement (June 2026).</p>
-            </div>
-
-            <div class="crt-box p-5 space-y-2.5">
-              <div class="font-mono text-[11px] font-bold crt-bright">05 // STRUCTURAL CHALLENGES</div>
-              <p class="crt-dim"><strong>Cash &amp; Fundraising Friction:</strong> 41% of French HealthTechs reported cash-flow strain in late 2025; average fundraising takes <strong>10 months</strong>, forcing 58% to rely on Bpifrance/EU non-dilutive grants. Fragmented country-by-country reimbursement (France PECAN vs. Germany DiGA vs. UK NHS) and 3–4 year MDR Class IIa/IIb queues slow scale-up.</p>
-            </div>
-
-            <div class="crt-box p-5 space-y-2.5">
-              <div class="font-mono text-[11px] font-bold crt-bright">06 // WHITE-SPACE OPPORTUNITIES &amp; PUBLIC DATA</div>
-              <p class="crt-dim"><strong>Opportunities:</strong> (1) EHDS FHIR interoperability middleware ahead of 2027–2029; (2) Deterministic hospital workflow &amp; HTNM bed-flow SaaS; (3) Pharmacy-triage Class IIb diagnostics; (4) GLP-1 adherence PSPs.<br><strong>Open FR Data APIs:</strong> FINESS+ (ANS), Base Publique des Médicaments (`data.gouv.fr`), Open Medic (CNAM).</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============================================================
-             VIEW 3: MOCK IC MEMOS (FULL 2-3 PAGE DEPTH)
-             ============================================================ -->
-        <section id="page-memos" class="page-view space-y-6">
-          <div class="border-b pb-4 crt-line flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <div class="text-xs crt-dim uppercase">MODULE 03 // INVESTMENT COMMITTEE MEMOS</div>
-              <h1 class="text-2xl sm:text-4xl font-bold font-sans-clean crt-bright mt-1">Deep-Dive Startup Diligence</h1>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="copyDirectLink('memos/' + activeMemoId)" class="px-3 py-1.5 crt-sub text-xs">[COPY MEMO LINK]</button>
-              <button onclick="printElement('memo-container')" class="px-3.5 py-1.5 crt-btn-active text-xs font-bold">[SAVE PDF]</button>
-            </div>
-          </div>
-
-          <div id="memo-tabs" class="flex flex-wrap gap-2"></div>
-          <article id="memo-container" class="crt-box p-5 sm:p-10 space-y-7 max-w-4xl font-sans-clean"></article>
-        </section>
-
-        <!-- ============================================================
-             VIEW 4: SOURCING + DISPATCHES + MARKET MAP
-             ============================================================ -->
-        <section id="page-sourcing" class="page-view space-y-12">
-          <div class="border-b pb-4 crt-line">
-            <div class="text-xs crt-dim uppercase">MODULE 04 // DEAL FLOW &amp; ECOSYSTEM RADAR</div>
-            <h1 class="text-2xl sm:text-4xl font-bold font-sans-clean crt-bright mt-1">Sourcing Exercise, Dispatches &amp; 2026 Radar</h1>
-          </div>
-
-          <!-- 3 Pre-Seed / Early Sourcing Targets -->
-          <div class="space-y-4">
-            <div class="text-xs font-bold tracking-wider">&gt; 3 UNDER-RADAR TARGETS MATCHED TO FUNDS</div>
-            <div id="sourcing-list" class="space-y-5"></div>
-          </div>
-
-          <!-- Dispatches (Blog / Newsletter) -->
-          <div class="space-y-4 pt-4 border-t crt-line">
-            <div class="text-xs font-bold tracking-wider">&gt; RESEARCH DISPATCHES (CLICK TO READ)</div>
-            <div id="blog-list-view" class="grid md:grid-cols-3 gap-4"></div>
-            <div id="blog-reader-view" class="hidden crt-box p-6 space-y-4 max-w-3xl font-sans-clean">
-              <button onclick="closeBlogPost()" class="font-mono text-xs underline">[← BACK TO DISPATCHES]</button>
-              <div id="blog-reader-content" class="space-y-3 text-sm crt-dim leading-relaxed"></div>
-            </div>
-          </div>
-
-          <!-- Searchable 12-Startup Map -->
-          <div class="space-y-4 pt-4 border-t crt-line">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
-              <div class="text-xs font-bold tracking-wider">&gt; FRENCH HEALTHTECH RADAR (2026)</div>
-              <input type="text" id="map-search" onkeyup="filterMap()" placeholder="Filter startup, investor, tag..." class="px-3 py-1.5 crt-sub text-xs w-full md:w-64 focus:outline-none">
-            </div>
-            <div class="flex flex-wrap gap-2 text-[11px]">
-              <button onclick="setMapCat('all', this)" class="filter-btn px-3 py-1 border crt-line crt-btn-active font-bold">ALL (12)</button>
-              <button onclick="setMapCat('ops', this)" class="filter-btn px-3 py-1 border crt-line crt-sub">OPS AI</button>
-              <button onclick="setMapCat('diag', this)" class="filter-btn px-3 py-1 border crt-line crt-sub">DIAG &amp; TECHBIO</button>
-              <button onclick="setMapCat('prev', this)" class="filter-btn px-3 py-1 border crt-line crt-sub">GLP-1 &amp; PREV</button>
-              <button onclick="setMapCat('reimb', this)" class="filter-btn px-3 py-1 border crt-line crt-sub">ART.51 / CE</button>
-            </div>
-            <div id="market-map-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-          </div>
-        </section>
-
-        <!-- ============================================================
-             VIEW 5: BELIEFS + SCORECARD + UNIT ECON SIMULATOR
-             ============================================================ -->
-        <section id="page-beliefs" class="page-view space-y-12">
-          <div class="border-b pb-4 crt-line">
-            <div class="text-xs crt-dim uppercase">MODULE 05 // THESES &amp; DILIGENCE TOOLS</div>
-            <h1 class="text-2xl sm:text-4xl font-bold font-sans-clean crt-bright mt-1">Core Beliefs &amp; Quantitative Assays</h1>
-          </div>
-
-          <div class="grid md:grid-cols-2 gap-5 text-xs font-sans-clean leading-relaxed">
-            <div class="crt-box p-5 space-y-2"><div class="font-mono font-bold crt-bright">01 // CLINICAL ADHESION &gt; TAM</div><p class="crt-dim">Startups with €10B slides die in pilot purgatory when they add 3 clicks to a nurse's shift. Workflow fit and MDR clarity beat TAM decks.</p></div>
-            <div class="crt-box p-5 space-y-2"><div class="font-mono font-bold crt-bright">02 // OPS ROI OVER AI DEMOS</div><p class="crt-dim">Voice front-desks (Vocca) and bed-flow arbitrage (OTEO) win budgets with lower clinical liability than black-box autonomous diagnosis.</p></div>
-            <div class="crt-box p-5 space-y-2"><div class="font-mono font-bold crt-bright">03 // CROSSING THE VALLEY OF DEATH</div><p class="crt-dim">Inserm, CNRS &amp; ESPCI produce world-class science; Seed funds and operator networks provide the missing commercial GTM catalyst.</p></div>
-            <div class="crt-box p-5 space-y-2"><div class="font-mono font-bold crt-bright">04 // REIMBURSEMENT &amp; GLP-1 STACK</div><p class="crt-dim">Whether via Art. 51 (Ensweet), HTNM (OTEO), or companion care around restricted GLP-1 coverage (Annette), payer engineering starts Day 1.</p></div>
-          </div>
-
-          <!-- Seed Scorecard -->
-          <div class="crt-box p-6 space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-3 crt-line">
-              <div class="text-xs font-bold crt-bright">&gt;_ INTERACTIVE SEED DILIGENCE SCORECARD</div>
-              <div class="flex flex-wrap gap-1.5 text-[10px]">
-                <button onclick="loadPreset('annette')" class="px-2.5 py-1 crt-sub hover:opacity-80">[ANNETTE]</button>
-                <button onclick="loadPreset('encarta')" class="px-2.5 py-1 crt-sub hover:opacity-80">[EN CARTA]</button>
-                <button onclick="loadPreset('oteo')" class="px-2.5 py-1 crt-sub hover:opacity-80">[OTEO]</button>
-                <button onclick="loadPreset('trap')" class="px-2.5 py-1 crt-sub hover:opacity-80">[PILOT TRAP]</button>
-              </div>
-            </div>
-            <div class="grid lg:grid-cols-12 gap-6 items-start">
-              <div class="lg:col-span-7 space-y-3.5 text-xs">
-                <div><div class="flex justify-between mb-1"><span>1. Clinical Workflow Friction (0–20)</span><span id="val-w1">16/20</span></div><input type="range" id="s-w1" min="0" max="20" value="16" class="w-full" oninput="updateScorecard()"></div>
-                <div><div class="flex justify-between mb-1"><span>2. Regulatory &amp; MDR/FDA Clarity (0–20)</span><span id="val-w2">18/20</span></div><input type="range" id="s-w2" min="0" max="20" value="18" class="w-full" oninput="updateScorecard()"></div>
-                <div><div class="flex justify-between mb-1"><span>3. Payer / Reimbursement Path (0–25)</span><span id="val-w3">19/25</span></div><input type="range" id="s-w3" min="0" max="25" value="19" class="w-full" oninput="updateScorecard()"></div>
-                <div><div class="flex justify-between mb-1"><span>4. Scientific / IP Moat (0–20)</span><span id="val-w4">19/20</span></div><input type="range" id="s-w4" min="0" max="20" value="19" class="w-full" oninput="updateScorecard()"></div>
-                <div><div class="flex justify-between mb-1"><span>5. GTM &amp; Distribution Wedge (0–15)</span><span id="val-w5">14/15</span></div><input type="range" id="s-w5" min="0" max="15" value="14" class="w-full" oninput="updateScorecard()"></div>
-              </div>
-              <div class="lg:col-span-5 crt-sub p-4 space-y-3 text-xs">
-                <div class="flex items-center justify-between border-b pb-3 crt-line">
-                  <div><div class="text-[10px] crt-muted">SCORE</div><div class="text-4xl font-bold crt-bright" id="total-score">86</div></div>
-                  <span id="verdict-badge" class="px-2.5 py-1 text-[11px] font-bold crt-btn-active">PASS: CONVICTION</span>
-                </div>
-                <div class="text-[11px] font-bold" id="preset-title">En Carta Diagnostics</div>
-                <p class="text-[11px] crt-dim font-sans-clean" id="verdict-summary"></p>
-                <div class="p-2.5 crt-box text-[11px]" id="verdict-flag"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Unit Economics Simulator -->
-          <div class="crt-box p-6 space-y-4">
-            <div class="text-xs font-bold crt-bright">&gt;_ UNIT ECONOMICS &amp; SOM SIMULATOR</div>
-            <div class="grid lg:grid-cols-12 gap-6 text-xs">
-              <div class="lg:col-span-7 grid sm:grid-cols-2 gap-3">
-                <div><label class="text-[10px] crt-muted block mb-1">ACV (€/yr)</label><input type="number" id="ue-acv" value="12000" oninput="updateUnitEcon()" class="w-full px-3 py-1.5 crt-sub"></div>
-                <div><label class="text-[10px] crt-muted block mb-1">Gross Margin (%)</label><input type="number" id="ue-gm" value="78" oninput="updateUnitEcon()" class="w-full px-3 py-1.5 crt-sub"></div>
-                <div><label class="text-[10px] crt-muted block mb-1">Monthly Churn (%)</label><input type="number" id="ue-churn" value="1.5" step="0.1" oninput="updateUnitEcon()" class="w-full px-3 py-1.5 crt-sub"></div>
-                <div><label class="text-[10px] crt-muted block mb-1">Blended CAC (€)</label><input type="number" id="ue-cac" value="9500" oninput="updateUnitEcon()" class="w-full px-3 py-1.5 crt-sub"></div>
-                <div class="sm:col-span-2"><label class="text-[10px] crt-muted block mb-1">Target 4-Yr Accounts (SOM)</label><input type="number" id="ue-clients" value="850" oninput="updateUnitEcon()" class="w-full px-3 py-1.5 crt-sub"></div>
-              </div>
-              <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-                <div class="p-3 crt-sub"><div class="text-[10px] crt-muted">GROSS LTV</div><div class="text-lg font-bold crt-bright mt-1" id="out-ltv">€52,000</div></div>
-                <div class="p-3 crt-sub"><div class="text-[10px] crt-muted">LTV : CAC</div><div class="text-lg font-bold crt-bright mt-1" id="out-ratio">5.5x</div></div>
-                <div class="p-3 crt-sub"><div class="text-[10px] crt-muted">PAYBACK</div><div class="text-lg font-bold crt-bright mt-1" id="out-payback">12.2 mo</div></div>
-                <div class="p-3 crt-sub"><div class="text-[10px] crt-muted">4-YR SOM</div><div class="text-lg font-bold crt-bright mt-1" id="out-som">€10.2M</div></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============================================================
-             VIEW 6: EXECUTIVE CV (EXPORTABLE PDF)
-             ============================================================ -->
-        <section id="page-cv" class="page-view space-y-6">
-          <div class="border-b pb-4 crt-line flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div><div class="text-xs crt-dim uppercase">MODULE 06 // CURRICULUM VITAE</div><h1 class="text-2xl sm:text-4xl font-bold font-sans-clean crt-bright mt-1">Ruben Legrandjacques</h1></div>
-            <div class="flex gap-2 no-print">
-              <button onclick="printElement('cv-printable')" class="px-4 py-2 crt-btn-active text-xs font-bold">[SAVE CV AS PDF]</button>
-              <button onclick="navigateTo('coffee')" class="px-4 py-2 crt-sub text-xs">[COFFEE CHAT]</button>
-            </div>
-          </div>
-
-          <div id="cv-printable" class="crt-box p-6 sm:p-10 space-y-8 font-sans-clean">
-            <div class="flex flex-col sm:flex-row justify-between gap-2 border-b pb-5 crt-line">
-              <div>
-                <h2 class="text-2xl font-bold crt-bright">Ruben Legrandjacques</h2>
-                <p class="text-xs crt-dim">Paris, France · Dual Degree Biomedical Engineering &amp; e-Health · Healthcare VC Analyst</p>
-              </div>
-              <div class="font-mono text-xs crt-dim sm:text-right space-y-0.5">
-                <div>linkedin.com/in/legrandjacques-ruben</div>
-                <div id="cv-email"></div>
-              </div>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8 text-xs leading-relaxed">
-              <div class="md:col-span-2 space-y-6">
-                <div class="space-y-4">
-                  <div class="font-mono font-bold border-b pb-1 crt-line crt-bright">EXPERIENCE</div>
-                  <div>
-                    <div class="flex justify-between font-bold crt-bright"><span>Vigie AI — Business Development (B2B Sales)</span><span class="font-mono crt-dim">Station F, Paris</span></div>
-                    <ul class="list-disc pl-5 mt-1.5 crt-dim space-y-1">
-                      <li>Owned end-to-end B2B SaaS sales cycle from outbound prospecting and discovery calls to contract closure.</li>
-                      <li>Translated technical AI architectures into clear enterprise ROI metrics.</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <div class="flex justify-between font-bold crt-bright"><span>Junior ISEP — Executive Board &amp; Commercial Leadership</span><span class="font-mono crt-dim">Top 3 JE France</span></div>
-                    <ul class="list-disc pl-5 mt-1.5 crt-dim space-y-1">
-                      <li>Managed operations across a <strong>€245k turnover</strong> Junior-Enterprise with <strong>27 project managers</strong>.</li>
-                      <li>Personally closed <strong>€18k in client contracts</strong>; co-hosted the <strong>Chronix Podcast</strong>.</li>
-                      <li><strong>Awards:</strong> Finalist, <em>Prix Innovation &amp; IA Saint-Gobain</em> &amp; <em>Prix Alten Meilleur Développement Commercial</em>.</li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div class="space-y-3">
-                  <div class="font-mono font-bold border-b pb-1 crt-line crt-bright">EDUCATION</div>
-                  <div>
-                    <div class="flex justify-between font-bold crt-bright"><span>Dual Engineering Degree — Biomedical &amp; e-Health</span><span class="font-mono crt-dim">ISEP × Paris Cité / Arts et Métiers</span></div>
-                    <p class="crt-dim mt-1">Translational biomedical engineering, clinical workflows, health data architectures, AI/ML &amp; MedTech regulations.</p>
-                  </div>
-                  <div>
-                    <div class="flex justify-between font-bold crt-bright"><span>International Upbringing &amp; Exchange</span><span class="font-mono crt-dim">12 Yrs Abroad · US / JP / KR / Prague</span></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="space-y-6">
-                <div><div class="font-mono font-bold border-b pb-1 crt-line crt-bright mb-2">VC TOOLKIT</div><ul class="crt-dim space-y-1"><li>• Clinical &amp; tech diligence</li><li>• MDR IIa/IIb &amp; FDA Breakthrough</li><li>• Art. 51, PECAN, HTNM, EHDS</li><li>• Bottom-up TAM &amp; Unit Econ</li></ul></div>
-                <div><div class="font-mono font-bold border-b pb-1 crt-line crt-bright mb-2">LANGUAGES</div><ul class="crt-dim space-y-1"><li>• French (Native)</li><li>• English (Bilingual · 12 yrs abroad)</li></ul></div>
-                <div><div class="font-mono font-bold border-b pb-1 crt-line crt-bright mb-2">ATHLETICS</div><ul class="crt-dim space-y-1"><li>• President: MMA / Jiu-Jitsu Club</li><li>• Departmental Climbing Champion</li><li>• Tournament Chess Player</li></ul></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============================================================
-             VIEW 7: GRAB A COFFEE (/API/COFFEE)
-             ============================================================ -->
-        <section id="page-coffee" class="page-view space-y-8">
-          <div class="border-b pb-4 crt-line">
-            <div class="text-xs crt-dim uppercase">MODULE 07 // DIRECT TRANSMISSION</div>
-            <h1 class="text-2xl sm:text-4xl font-bold font-sans-clean crt-bright mt-1">Grab a Coffee in Paris or Online</h1>
-          </div>
-
-          <div class="grid lg:grid-cols-12 gap-8 items-start text-xs">
-            <form onsubmit="submitCoffeeForm(event)" class="lg:col-span-7 crt-box p-6 space-y-5">
-              <div class="space-y-2">
-                <div class="crt-dim font-bold">01 // SELECT FORMAT</div>
-                <div class="grid grid-cols-2 gap-3">
-                  <button type="button" onclick="selectCoffeeOption('format', '☕ In-Person Coffee in Paris (15–20 min)', this)" class="coffee-format p-3 border crt-line crt-btn-active text-left font-bold">☕ PARIS COFFEE<span class="block text-[10px] font-normal opacity-80">Station F / Sentier / 8e</span></button>
-                  <button type="button" onclick="selectCoffeeOption('format', '💻 20-Min Video Call (Meet / Zoom)', this)" class="coffee-format p-3 border crt-line crt-sub text-left font-bold">💻 VIDEO CALL<span class="block text-[10px] font-normal crt-dim">20-min intro</span></button>
-                </div>
-              </div>
-
-              <div class="space-y-2">
-                <div class="crt-dim font-bold">02 // SELECT TOPIC</div>
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" onclick="selectCoffeeOption('topic', 'Healthcare VC Analyst Role / Internship', this)" class="coffee-topic px-3 py-1.5 border crt-line crt-btn-active font-bold">VC ANALYST ROLE</button>
-                  <button type="button" onclick="selectCoffeeOption('topic', 'Discussing a HealthTech Memo or Deal', this)" class="coffee-topic px-3 py-1.5 border crt-line crt-sub">MEMO / DEAL FLOW</button>
-                  <button type="button" onclick="selectCoffeeOption('topic', 'Founder / Research Collaboration', this)" class="coffee-topic px-3 py-1.5 border crt-line crt-sub">FOUNDER / LAB</button>
-                </div>
-              </div>
-
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div><label class="crt-muted block mb-1">NAME &amp; FUND *</label><input required type="text" id="c-name" placeholder="Camille @ Elaia" class="w-full px-3 py-2 crt-sub focus:outline-none"></div>
-                <div><label class="crt-muted block mb-1">EMAIL *</label><input required type="email" id="c-email" placeholder="camille@fund.com" class="w-full px-3 py-2 crt-sub focus:outline-none"></div>
-              </div>
-
-              <div><label class="crt-muted block mb-1">PREFERRED WINDOW</label><select id="c-time" class="w-full px-3 py-2 crt-sub focus:outline-none"><option>Morning Coffee (8:30 – 10:30 CET)</option><option>Lunch Window (12:30 – 14:30 CET)</option><option>Late Afternoon (16:30 – 18:30 CET)</option></select></div>
-              <div><label class="crt-muted block mb-1">MESSAGE</label><textarea id="c-note" rows="3" placeholder="Any memo, deal, or question..." class="w-full px-3 py-2 crt-sub focus:outline-none"></textarea></div>
-
-              <div id="coffee-success" class="hidden p-3 crt-btn-active font-bold">[+] TRANSMISSION COMPLETE — RUBEN WILL REPLY SHORTLY.</div>
-
-              <div class="flex flex-wrap gap-3">
-                <button id="coffee-submit-btn" type="submit" class="px-5 py-2.5 crt-btn-active font-bold">[TRANSMIT REQUEST ↵]</button>
-                <button type="button" onclick="copyCoffeeDM()" class="px-4 py-2.5 crt-sub hover:opacity-80">[COPY LINKEDIN DM]</button>
-              </div>
-            </form>
-
-            <div class="lg:col-span-5 space-y-4">
-              <div class="crt-box p-5 space-y-3">
-                <div class="font-bold crt-bright">DIRECT CHANNELS</div>
-                <a href="https://www.linkedin.com/in/legrandjacques-ruben/" target="_blank" class="flex justify-between p-3 crt-sub hover:opacity-80"><span>LINKEDIN</span><span class="crt-bright">/in/legrandjacques-ruben ↗</span></a>
-                <div onclick="copyEmail()" class="cursor-pointer flex justify-between p-3 crt-sub hover:opacity-80"><span>DIRECT EMAIL</span><span class="crt-bright">[COPY ADDRESS]</span></div>
-              </div>
-              <div class="crt-box p-5 space-y-2 font-sans-clean">
-                <div class="font-mono text-[11px] font-bold crt-bright">🇫🇷 PITCH PARISIEN</div>
-                <p class="crt-dim leading-relaxed">« Double cursus ingénieur biomédical &amp; e-santé (ISEP × Paris Cité / Arts et Métiers), ex-bureau de Junior ISEP (245 k€ CA) et vente B2B à Station F (Vigie AI). Disponible autour d'un café à Paris pour échanger sur l'amorçage HealthTech et vos prochains deals. »</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-      </div>
-
-      <!-- Screen Bottom Status Footer -->
-      <div class="border-t crt-line px-4 sm:px-6 py-2.5 crt-box flex flex-wrap items-center justify-between gap-2 text-[10px] crt-dim">
-        <span>STATUS: READY // PARIS CET</span>
-        <span>KEYS [1-7] SWITCH · [C] COLOR · [⌘K] JUMP</span>
-        <a href="https://www.linkedin.com/in/legrandjacques-ruben/" target="_blank" class="hover:underline crt-bright">LINKEDIN.COM/IN/LEGRANDJACQUES-RUBEN ↗</a>
-      </div>
+      <section class="panel" id="calc">
+        <h2>Round math <small>$ millions</small></h2>
+        <div class="fields">
+          <label>Pre-money<input id="pre" type="number" min="0" step="1" value="20" inputmode="decimal"></label>
+          <label>Round size<input id="raise" type="number" min="0" step="0.5" value="5" inputmode="decimal"></label>
+          <label>Your check<input id="check" type="number" min="0" step="0.25" value="1" inputmode="decimal"></label>
+          <label>Exit value<input id="exit" type="number" min="0" step="10" value="250" inputmode="decimal"></label>
+          <label>Later dilution %<input id="dil" type="number" min="0" max="100" step="5" value="40" inputmode="decimal"></label>
+        </div>
+        <dl class="out" id="out" aria-live="polite"></dl>
+        <p class="note" id="calcnote"></p>
+      </section>
     </div>
 
-    <!-- Hardware Floppy Slot Accent on Bezel -->
-    <div class="flex items-center justify-between px-4 pt-1 text-[10px] crt-muted">
-      <div class="flex items-center gap-3">
-        <span class="inline-block w-24 h-1.5 rounded-full bg-black/50 border crt-line"></span>
-        <span class="hidden sm:inline">DISK: EU-HEALTHTECH-2026</span>
-      </div>
-      <span>© 2026 RUBEN LEGRANDJACQUES</span>
-    </div>
+    <section class="panel" id="deals">
+      <h2>Deal flow <small id="count"></small></h2>
+      <div class="tools" id="stages"></div>
+      <div class="tools"><input id="search" type="search" aria-label="Search deals" placeholder="Search company or sector"></div>
+      <div class="scroll"><table>
+        <thead><tr id="dealhead"></tr></thead>
+        <tbody id="dealrows"></tbody>
+      </table></div>
+    </section>
+
+    <section class="panel" id="port">
+      <h2>Portfolio <small>Line on each bar marks 1.0x cost</small></h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Company</th><th>Sector</th><th>Entry</th><th class="num">Cost $M</th><th class="num">Value $M</th><th class="num">Multiple</th><th>0x to 3.5x</th></tr></thead>
+        <tbody id="portrows"></tbody>
+        <tfoot id="portfoot"></tfoot>
+      </table></div>
+    </section>
+
+    <section class="panel" id="notes">
+      <h2>Desk notes</h2>
+      <ul class="wire">
+        <li><time>Sep 30</time><span>Q3 marks posted. Quillmoor Labs accounts for the largest share of the gain.</span></li>
+        <li><time>Sep 22</time><span>Term sheet out to Nightjar Security for its Series A.</span></li>
+        <li><time>Sep 09</time><span>Passed on Glasswort Bio. The round is too large for this fund's check size.</span></li>
+        <li><time>Aug 28</time><span>Morrowgate references came back strong. Moving to terms.</span></li>
+      </ul>
+    </section>
   </div>
+</main>
 
-  <!-- ==================== SYSTEM ENGINE ==================== -->
-  <script>
-    const PORTFOLIO_DATA = {
-      emailEncoded: "bGVncmFuZGphY3F1ZXMucnViZW5AZ21haWwuY29t",
-      get email() { return atob(this.emailEncoded); },
-      organelles: {
-        nucleus:  { title: "[🧬 NUCLEUS] 12 YRS ABROAD (US / JP / KR)", stat: "ADAPT: 99%", desc: "Raised 12 years across the United States, Japan, and South Korea before studying in Prague and Paris. Native English/French bilingualism and instant adaptability to global biotech/healthtech ecosystems." },
-        mito:     { title: "[⚡ MITOCHONDRIA] JUNIOR ISEP (€245K) & STATION F", stat: "ATP: €245K", desc: "Board member of Junior ISEP (Top 3 JE in France, €245k turnover, 27 PMs managed, €18k signed personally; Saint-Gobain IA & Alten Awards Finalist) + end-to-end B2B sales at Vigie AI (Station F)." },
-        ribo:     { title: "[🧪 RIBOSOMES] TRANSLATIONAL BIOMEDICAL ENG.", stat: "LAB->CARE", desc: "Dual engineering degree between ISEP and Université Paris Cité / Arts et Métiers. Fluent with CNRS researchers, physicians, and CTOs on clinical feasibility and MDR/FDA constraints." },
-        membrane: { title: "[🛡️ MEMBRANE] MMA · CHESS · CLIMBING CHAMPION", stat: "GRIT: MAX", desc: "President of school combat sports club (MMA/Jiu-Jitsu), former departmental climbing champion, and tournament chess player. Built for analytical composure under pressure." },
-        receptor: { title: "[📡 RECEPTOR] CHRONIX PODCAST & SURGICAL DILIGENCE", stat: "SIGNAL: +95", desc: "Co-hosted Chronix Podcast interviewing founders. Learned at Junior ISEP that an analyst's edge is asking surgical questions across the value chain rather than pretending to know everything." }
-      },
-      memos: {
-        annette: {
-          id: "annette", tabLabel: "[01] ANNETTE (GLP-1)", tag: "Metabolic Care & GLP-1 Infrastructure",
-          verdict: "STRONG SEED WATCH",
-          title: "Annette (annette.care) — Europe's Clinical Wrapper Around GLP-1 Therapies",
-          meta: [{ label: "HQ", val: "Paris (Hexa HX24)" }, { label: "Round", val: "€2M Seed (Dec 2025)" }, { label: "Backers", val: "Ring, Redstone, AFI, Clover" }, { label: "Analyst", val: "Ruben Legrandjacques" }],
-          sections: [
-            { heading: "01. Executive Summary & The \"Why Now\"", body: `<p>Annette is a Paris-based digital care platform delivering structured medical, nutritional, and behavioral follow-up for patients undergoing GLP-1 obesity treatment (Wegovy, Mounjaro). Incubated inside Hexa's HX24 cohort alongside CPTO Gwen Le Calvez and CEO FX Trancart (co-founder of Artsper), Annette addresses the acute gap around GLP-1 adherence.</p><p class="mt-2">Real-world evidence shows <strong>84.4% of non-diabetic patients discontinue GLP-1 therapy within 24 months</strong>, triggering rebound weight regain. At launch, Annette hit <strong>1,000+ active patients with 90% 3-month retention and +70 NPS</strong>.</p>` },
-            { heading: "02. The Problem", body: `<p>Obesity affects ~18% of French adults (48.8% overweight or obese per the 2024 OFÉO study), yet primary care MDs lack 45-minute windows to manage GI titration side effects, protein targets, and resistance training.</p>` },
-            { heading: "03. Technology & Product Moat", body: `<ul class="list-disc pl-5 space-y-1.5"><li><strong>Multimodal Telemetry:</strong> Combines weight trajectories with satiety, fatigue, and GI side-effect curves.</li><li><strong>Async Care Routing:</strong> Coordinates obesity MDs, dietitians, and behavioral coaches in one dashboard.</li><li><strong>European RWD Moat:</strong> Longitudinal tolerance dataset creates high strategic value for pharma PSPs.</li></ul>` },
-            { heading: "04. Regulatory & Reimbursement Path", body: `<p>On <strong>June 15, 2026</strong>, France approved statutory Wegovy/Mounjaro reimbursement strictly for <strong>BMI ≥ 40 (or ≥ 35 with comorbidities)</strong> initiated inside specialized CSO/CHU centers. Most patients remain out-of-pocket—validating Annette's Phase 1 non-prescribing private model before Phase 2 expansion into <em>mutuelles</em> and pharma Patient Support Programs (PSPs).</p>` }
-          ],
-          market: [
-            { label: "TAM · EU5 Obesity", val: "€18B+ / yr", desc: "~45M obese adults across EU5 × ~€400/yr digital care." },
-            { label: "SAM · FR GLP-1", val: "~€450M / yr", desc: "~750k–1M active French GLP-1 patients by 2028 × €600/yr." },
-            { label: "SOM · 3–4 Yr", val: "€15M–€20M ARR", desc: "3.5%–4.5% of French SAM (~25k–33k subscribers)." }
-          ],
-          comps: [
-            { name: "Oviva", geo: "CH/DE/UK", model: "DiGA / NHS", diff: "Late-stage payer incumbent; slower UX iteration." },
-            { name: "Yazen", geo: "Nordics", model: "Sub + Rx", diff: "Strong Nordic base; lacks French MD density." },
-            { name: "Annette", geo: "France", model: "Companion", diff: "Native French ethics/HDS compliance; 90% 3-mo retention.", highlight: true }
-          ],
-          verdictItems: [
-            "<strong>Margin Risk:</strong> Human coaching compresses SaaS multiples unless AI triage drives ratios &gt;150:1.",
-            "<strong>Churn Risk:</strong> Out-of-pocket €200–€300/mo drug costs require a seamless post-medication maintenance tier.",
-            "<strong>Diligence Qs:</strong> (1) Month-12 cohort retention? (2) Clinical labor share of COGS? (3) Novo/Lilly PSP status?"
-          ]
-        },
-        encarta: {
-          id: "encarta", tabLabel: "[02] EN CARTA (TECHBIO)", tag: "Translational TechBio & Diagnostics",
-          verdict: "HIGH-CONVICTION TRANSLATIONAL ASSET",
-          title: "En Carta Diagnostics — Decentralizing PCR-Grade Diagnostics via Synthetic Biology",
-          meta: [{ label: "HQ", val: "Paris Biotech Santé (Cochin)" }, { label: "Round", val: "€5M (July 2026)" }, { label: "Backers", val: "Blue Forest, Ring, 50 Partners" }, { label: "Analyst", val: "Ruben Legrandjacques" }],
-          sections: [
-            { heading: "01. Executive Summary & \"Why Now\"", body: `<p>En Carta decentralizes central-lab PCR accuracy into 30-minute point-of-need and home tests using cell-free synthetic biology. Founded by Margot Karlikow (PhD, CTO) and Guillaume Horréard (CEO) out of DARPA-funded research (Alex Green &amp; Keith Pardee) and incubated at ESPCI PC'UP &amp; 50 Partners Santé, En Carta raised <strong>€5M in July 2026</strong> (€3M equity + €2M Bpifrance) after earning <strong>FDA Breakthrough Device Designation (Jan 2026)</strong> and a <strong>€13M commercial deal with AAZ-LMB (May 2026)</strong>.</p>` },
-            { heading: "02. The Problem", body: `<p>Lateral-flow strips miss early infections, while PCR requires lab cold-chains. Standard Lyme antibody serology misses up to 50% of acute cases because antibodies take weeks to appear.</p>` },
-            { heading: "03. Science & Industrial Moat", body: `<ul class="list-disc pl-5 space-y-1.5"><li><strong>Freeze-Dried Synthetic Biology:</strong> Reprogrammable RNA circuitry detects pathogen genetic material without thermal cyclers.</li><li><strong>Fabless Scale-Up:</strong> Partnered with <strong>Circum Medical</strong> for ISO 13485 cartridge manufacturing.</li></ul>` },
-            { heading: "04. Regulatory & GTM Edge", body: `<p>Dual-track strategy: US <strong>FDA Breakthrough Designation</strong> (Boston/Poland clinical trials) paired with a pre-wired <strong>€13M AAZ-LMB partnership</strong> targeting European pharmacy self-test distribution for millions of rapid molecular STI tests.</p>` }
-          ],
-          market: [
-            { label: "TAM · POC Molecular", val: "$12B+ / yr", desc: "Global decentralized molecular infectious diagnostics." },
-            { label: "SAM · US+EU Lyme/STI", val: "~€1.4B / yr", desc: "~35M annual screenings × €40 avg ASP." },
-            { label: "SOM · Contracted", val: "€25M–€40M", desc: "Anchored by €13M AAZ-LMB contract + US Lyme rollout." }
-          ],
-          comps: [
-            { name: "Cepheid / BioMérieux", geo: "Global", model: "Benchtop PCR", diff: "$20k+ capital hardware; restricted to hospitals/labs." },
-            { name: "Visby Medical", geo: "US", model: "Single-use PCR", diff: "Higher BOM/COGS; lacks European pharmacy distribution." },
-            { name: "En Carta Diagnostics", geo: "FR / US", model: "Cell-free SynBio", diff: "Low-cost freeze-dried cartridges, FDA Breakthrough, €13M AAZ deal.", highlight: true }
-          ],
-          verdictItems: [
-            "<strong>Unit COGS:</strong> Synthetic reagents must hit sub-€6/unit via Circum Medical to protect pharmacy retail margins.",
-            "<strong>Sensitivity Catalyst:</strong> Lyme spirochetes circulate at ultra-low copy numbers—Boston/Poland readout is key."
-          ]
-        },
-        oteo: {
-          id: "oteo", tabLabel: "[03] OTEO CARE (OPS)", tag: "Hospital Capacity & HTNM Reimbursement",
-          verdict: "HIGH-ROI INFRASTRUCTURE",
-          title: "OTEO Care — Unlocking Surgical Capacity via Hospital-to-Hotel Software",
-          meta: [{ label: "HQ", val: "Annecy, France" }, { label: "Round", val: "€1.2M Seed (Sept 2026)" }, { label: "Backers", val: "makesense, 50 Partners Santé" }, { label: "Analyst", val: "Ruben Legrandjacques" }],
-          sections: [
-            { heading: "01. Executive Summary", body: `<p>Founded by Léa Jakubowicz and Elsa Kiefer, OTEO Care digitizes France's <em>Hébergement Temporaire Non Médicalisé (HTNM)</em>—shifting stable pre/post-op patients from €500–€5,000/night hospital beds into ~€80/night partner hotels. Backed by makesense seed II and <strong>50 Partners Santé</strong> (€1.2M Seed, Sept 2026).</p>` },
-            { heading: "02. The Problem", body: `<p>Hospitals cancel high-margin surgeries because inpatient beds are blocked by stable patients. Ward nurses manually phone hotels on spreadsheets, leaving HTNM budgets underutilized.</p>` },
-            { heading: "03. Product & Regulatory Wedge", body: `<p>Zero MDR clinical device drag (HDS/GDPR only) while tapping directly into statutory Assurance Maladie HTNM tariffs—freeing surgical throughput with zero nurse charting friction.</p>` }
-          ],
-          market: [
-            { label: "TAM · FR Bed Nights", val: "~€320M / yr", desc: "~4M eligible nights/yr × €80 HTNM tariff." },
-            { label: "SAM · Private + CHUs", val: "~€60M / yr", desc: "High-volume surgical hospital networks." },
-            { label: "SOM · 3–4 Yr", val: "€6M–€10M ARR", desc: "10%–15% penetration in FR & Benelux." }
-          ],
-          comps: [
-            { name: "Manual Hospital Desk", geo: "France", model: "Phone + Excel", diff: "Wastes 30–45 min of nursing time per booking." },
-            { name: "OTEO Care", geo: "France", model: "HTNM SaaS", diff: "Automated eligibility, hotel network & Assurance Maladie billing.", highlight: true }
-          ],
-          verdictItems: [
-            "<strong>Procurement Speed:</strong> Private clinics (Ramsay, Elsan) close faster than public CHU tenders.",
-            "<strong>Margin Mix:</strong> Ensure SaaS software fees dominate over hospitality pass-through."
-          ]
-        }
-      },
-      dispatches: {
-        1: { tag: "POLICY & ACCESS", title: "France's 2026 Reimbursement Inflection: Art. 51, HTNM & GLP-1", summary: "Ensweet's statutory Sécu win (Feb 2026), OTEO's HTNM ramp, and June 2026 GLP-1 hospital limits.", html: `<p>In February 2026, Lille-based cardiac telerehab startup <strong>Ensweet</strong> converted its Article 51 pilots (<em>Walk Hop</em>, <em>Read'hy</em>) into permanent statutory Assurance Maladie coverage.</p><p>Meanwhile, <strong>OTEO Care</strong> captured statutory HTNM hospital-hotel tariffs without waiting on MDR trials, and France's June 2026 Wegovy/Mounjaro reimbursement was gated to BMI ≥ 40 (or ≥ 35 w/ comorbidities) via CSO/CHU centers—reinforcing why companion platforms like <strong>Annette</strong> pair private revenue with pharma PSPs.</p>` },
-        2: { tag: "MEGA-ROUNDS & AI", title: "Vocca's $20M Series A: Why Voice Agents Beat Generic Scribes", summary: "Deterministic scheduling guardrails unlocking 300-MD deployments at Rothschild Hospital.", html: `<p>In Oct 2026, <strong>Vocca</strong> raised a $20M Series A (Norrsken, Heal Capital, Speedinvest, Firstminute) handling 1M+ patient phone calls/mo across 15,000 practitioners and Rothschild Hospital.</p><p>Key architectural insight: Vocca isolates the conversational LLM from a deterministic specialty rules engine, preventing hallucinated bookings and requiring zero behavior change from doctors.</p>` },
-        3: { tag: "FDA & EU MDR", title: "FDA Breakthrough vs. EU MDR Class IIa/IIb (2026–2028)", summary: "Balancing Pixacare's 4-yr CE IIa climb, Huvy's IIb triage, and En Carta's FDA sprint.", html: `<p>Under the 2026 Digital Omnibus on AI (Reg. 2026/1744), AI embedded in MDR/IVDR devices (Annex I) faces high-risk compliance on <strong>August 2, 2028</strong>. Founders hedge notified-body queues via pharmacy-triage Class IIb wedges (Huvy) or parallel FDA Breakthrough Designation (En Carta).</p>` }
-      },
-      marketMap: [
-        { cat: "ops", tag: "AMBIENT AI", stage: "SERIES B+", name: "Nabla", desc: "Ambient AI copilot structuring clinical EHR notes." },
-        { cat: "ops", tag: "VOICE AI", stage: "$20M A", name: "Vocca", desc: "1M+ patient calls/mo; Rothschild Hospital & 15k MDs." },
-        { cat: "ops", tag: "HOSP OPS", stage: "€1.2M SEED", name: "OTEO Care", desc: "HTNM hospital-hotel SaaS; 50 Partners Santé." },
-        { cat: "diag", tag: "SURGICAL AI", stage: "50 PARTNERS", name: "Surge", desc: "Immune profiling predicting post-op complications." },
-        { cat: "diag", tag: "SYNBIO DX", stage: "€5M · FDA", name: "En Carta", desc: "30-min home PCR-level tests; FDA Breakthrough." },
-        { cat: "diag", tag: "DERM AI", stage: "CE IIb", name: "Huvy", desc: "Pharmacy melanoma triage (14k+ patients, 96% sens)." },
-        { cat: "diag", tag: "NEURO TWIN", stage: "$5.5M", name: "GeodAIsics", desc: "BrainGML-AD 3D MRI Alzheimer's screening w/ Vidi." },
-        { cat: "diag", tag: "ANTIVIRAL", stage: "€500K", name: "Astremiha", desc: "Inserm spinout: host-directed broad antivirals." },
-        { cat: "prev", tag: "GLP-1 CARE", stage: "€2M SEED", name: "Annette", desc: "Hexa GLP-1 clinical companion (Ring, Redstone)." },
-        { cat: "prev", tag: "BIOMARKERS", stage: "SEED", name: "Lucis", desc: "110+ preventive blood biomarkers + MD review." },
-        { cat: "reimb", tag: "TELEREHAB", stage: "STAT. REIMB", name: "Ensweet", desc: "Graduated Article 51 to statutory Sécu (Feb 2026)." },
-        { cat: "reimb", tag: "WOUND AI", stage: "CE IIa", name: "Pixacare", desc: "WoundTrack II in 70+ hospitals (Elaia, 50 Partners)." }
-      ],
-      sourcing: [
-        { num: "01", badge: "€500K PRE-SEED · INSERM", loc: "Paris Biotech Santé", name: "Astremiha Therapeutics", what: "15 years of Inserm research + 3 patents: host-directed antivirals penetrating HIV & Long COVID reservoirs.", fund: "Kurma Partners / Sofinnova", rationale: "IP-creation Seed entry prior to Phase I/IIa value inflection.", q1: "Verify CNS PK/PD penetration & tox budget." },
-        { num: "02", badge: "PRE-SERIES A · CE CLASS IIb", loc: "La Rochelle", name: "Huvy (huvy.fr)", what: "CE Class IIb melanoma risk-triage AI in PharmaVie pharmacies (14,000+ patients, 96% sensitivity across 5 CHU Nantes studies).", fund: "Karista / Elaia", rationale: "MDR Class IIb already cleared with live pharmacy traction; capital scales EU chains.", q1: "Audit monthly active pharmacy scan retention." },
-        { num: "03", badge: "€1.2M EARLY SEED · HTNM", loc: "Annecy (Sept 2026)", name: "OTEO Care", what: "Hospital-to-hotel software shifting €500–€5,000 hospital nights to €80 HTNM hotel stays under Assurance Maladie tariffs.", fund: "Heal Capital / Speedinvest", rationale: "Zero MDR drag; pan-European bed-arbitrage Series A thesis.", q1: "Separate SaaS net margin from booking GMV." }
-      ]
-    };
+<footer><div class="wrap">Every company, price and return on this page is invented for layout. Nothing here is investment advice.</div></footer>
 
-    const validPages = ['home', 'market', 'memos', 'sourcing', 'beliefs', 'cv', 'coffee'];
-    const colorModes = ['amber', 'green', 'mono'];
-    let activeMemoId = 'annette', activeCat = 'all', menuIdx = 0;
-    let coffeeState = { format: '☕ In-Person Coffee in Paris (15–20 min)', topic: 'Healthcare VC Analyst Role / Internship' };
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const m=v=>'$'+v.toFixed(1)+'M';
+const x=v=>v.toFixed(2)+'x';
 
-    // ---------- CRT COLOR CYCLE ----------
-    function applyColor(mode) {
-      document.documentElement.setAttribute('data-crt', mode);
-      localStorage.setItem('rl-crt-color', mode);
-      document.getElementById('color-label').textContent = mode.toUpperCase();
-    }
-    function cycleColor() {
-      const cur = document.documentElement.getAttribute('data-crt') || 'amber';
-      applyColor(colorModes[(colorModes.indexOf(cur) + 1) % colorModes.length]);
-    }
+const portfolio=[
+  ['Quillmoor Labs','QUIL','Data infra','Seed, Q2 2022',3.0,9.6,0.20],
+  ['Tessellate Grid','TESS','Climate','Series A, Q4 2022',5.0,8.5,-0.10],
+  ['Orrery Health','ORRY','Health','Seed, Q1 2023',2.5,5.5,0.15],
+  ['Palewire','PALE','Security','Series A, Q3 2023',4.5,7.2,0.10],
+  ['Mosswork Robotics','MOSS','Robotics','Seed, Q4 2023',3.0,4.2,0.00],
+  ['Ledgerfen','LFEN','Fintech','Series A, Q2 2024',4.0,6.0,0.05],
+  ['Harbor Finch','FNCH','Dev tools','Seed, Q4 2024',2.5,3.5,-0.05],
+  ['Brindle Freight','BRDL','Logistics','Seed, Q2 2025',3.5,3.5,0.00]
+];
+const fund={size:50,called:32,dist:6.4};
+const cost=portfolio.reduce((a,p)=>a+p[4],0), value=portfolio.reduce((a,p)=>a+p[5],0);
 
-    // ---------- KEYBOARD NAVIGATION (1-7, C, ARROWS, ⌘K) ----------
-    document.addEventListener('keydown', e => {
-      const tag = document.activeElement.tagName;
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); return; }
-      if (e.key === 'Escape') { closeCmd(); return; }
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+/* ticker */
+const item=p=>{const d=p[6];return '<span>'+p[1]+' '+x(p[5]/p[4])+' '+(d>0?'▲ '+d.toFixed(2):d<0?'▼ '+Math.abs(d).toFixed(2):'— 0.00')+'</span>'};
+const set='<div class="tape-set">'+portfolio.map(item).join('')+portfolio.map(item).join('')+'</div>';
+$('tape').innerHTML=set+set.replace('tape-set"','tape-set" aria-hidden="true"');
 
-      const keyMap = { '1':'home', '2':'market', '3':'memos', '4':'sourcing', '5':'beliefs', '6':'cv', '7':'coffee' };
-      if (keyMap[e.key]) { navigateTo(keyMap[e.key]); return; }
-      if (e.key.toLowerCase() === 'c') { cycleColor(); return; }
+/* stats */
+$('stats').innerHTML=[['Fund size',m(fund.size)],['Called',m(fund.called)],['Distributed',m(fund.dist)],['Value held',m(value)],['TVPI',x((value+fund.dist)/fund.called)],['DPI',x(fund.dist/fund.called)]]
+  .map(s=>'<div><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>').join('');
 
-      if (document.getElementById('page-home').classList.contains('active')) {
-        const items = document.querySelectorAll('.home-menu-item');
-        if (e.key === 'ArrowDown') { e.preventDefault(); menuIdx = (menuIdx + 1) % items.length; updateHomeMenuFocus(); }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); menuIdx = (menuIdx - 1 + items.length) % items.length; updateHomeMenuFocus(); }
-        else if (e.key === 'Enter') { items[menuIdx].click(); }
-      }
-    });
+/* portfolio */
+$('portrows').innerHTML=portfolio.map(p=>{const k=p[5]/p[4];return '<tr><td>'+p[0]+'</td><td>'+p[2]+'</td><td>'+p[3]+'</td><td class="num">'+p[4].toFixed(1)+'</td><td class="num">'+p[5].toFixed(1)+'</td><td class="num">'+x(k)+'</td><td><div class="bar"><i style="width:'+(k/3.5*100)+'%"></i><b style="left:'+(1/3.5*100)+'%"></b></div></td></tr>'}).join('');
+$('portfoot').innerHTML='<tr><td>Total</td><td></td><td></td><td class="num">'+cost.toFixed(1)+'</td><td class="num">'+value.toFixed(1)+'</td><td class="num">'+x(value/cost)+'</td><td></td></tr>';
 
-    function updateHomeMenuFocus() {
-      document.querySelectorAll('.home-menu-item').forEach((el, idx) => {
-        el.classList.toggle('crt-btn-active', idx === menuIdx);
-        el.classList.toggle('font-bold', idx === menuIdx);
-      });
-    }
+/* chart */
+const Q=[],T=[1,.96,.93,.95,.98,1.04,1.08,1.12,1.19,1.22,1.27,1.31,1.38,1.44,1.49,1.57,1.63,1.70],
+      D=[0,0,0,0,0,0,0,0,0,0,0,0,0,.08,.08,.14,.14,.20];
+for(let i=0,q=2,y=22;i<18;i++){Q.push('Q'+q+' '+y);if(++q>4){q=1;y++}}
+let span=18;
+const say=i=>{$('readout').textContent=Q[i]+' · TVPI '+x(T[i])+' · DPI '+x(D[i])};
+function draw(){
+  const W=Math.max(280,$('chart').clientWidth),H=280,L=40,R=48,Tp=12,B=26,from=18-span;
+  const X=i=>L+(i-from)/(span-1)*(W-L-R), Y=v=>Tp+(1-v/2)*(H-Tp-B);
+  const idx=Array.from({length:span},(_,i)=>from+i);
+  const path=a=>idx.map((i,k)=>(k?'L':'M')+X(i).toFixed(1)+' '+Y(a[i]).toFixed(1)).join('');
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sample fund TVPI and DPI by quarter">';
+  s+='<path class="area" d="'+path(T)+'L'+X(17)+' '+Y(0)+'L'+X(from)+' '+Y(0)+'Z"/>';
+  [0,.5,1,1.5,2].forEach(v=>{s+='<line class="'+(v===1?'par':'gridline')+'" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text x="0" y="'+(Y(v)+4)+'">'+v.toFixed(1)+'x</text>'});
+  const step=Math.ceil(span/Math.max(2,Math.floor((W-L-R)/70)));
+  idx.forEach(i=>{if((17-i)%step===0){const a=i===from?'start':'middle';s+='<text text-anchor="'+a+'" x="'+X(i)+'" y="'+(H-6)+'">'+Q[i]+'</text>'}});
+  s+='<path class="tvpi" d="'+path(T)+'"/><path class="dpi" d="'+path(D)+'"/>';
+  [T,D].forEach(a=>{s+='<circle cx="'+X(17)+'" cy="'+Y(a[17])+'" r="3.5" fill="currentColor"/><text class="lbl" x="'+(X(17)+8)+'" y="'+(Y(a[17])+4)+'">'+x(a[17])+'</text>'});
+  s+='<line class="cross" id="cross" y1="'+Tp+'" y2="'+Y(0)+'" x1="0" x2="0" visibility="hidden"/></svg>';
+  $('chart').innerHTML=s;
+  const svg=$('chart').firstChild;
+  svg.addEventListener('pointermove',e=>{
+    const px=(e.clientX-svg.getBoundingClientRect().left)/svg.getBoundingClientRect().width*W;
+    const i=Math.min(17,Math.max(from,Math.round(from+(px-L)/(W-L-R)*(span-1))));
+    const c=$('cross');c.setAttribute('x1',X(i));c.setAttribute('x2',X(i));c.setAttribute('visibility','visible');say(i);
+  });
+  svg.addEventListener('pointerleave',()=>{$('cross').setAttribute('visibility','hidden');say(17)});
+}
+$('ranges').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;span=+b.dataset.n;[...$('ranges').children].forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+draw();say(17);
+let last=$('chart').clientWidth;
+addEventListener('resize',()=>{if($('chart').clientWidth!==last){last=$('chart').clientWidth;draw()}});
 
-    // ---------- ORGANELLE INSPECTOR ----------
-    function selectOrganelle(k) {
-      const o = PORTFOLIO_DATA.organelles[k]; if (!o) return;
-      document.getElementById('org-title').textContent = o.title;
-      document.getElementById('org-stat').textContent = o.stat;
-      document.getElementById('org-desc').textContent = o.desc;
-      document.querySelectorAll('.ascii-org').forEach(el => el.classList.remove('org-selected'));
-      document.getElementById('asc-' + k).classList.add('org-selected');
-    }
+/* calculator */
+function calc(){
+  const [pre,raise,check,exit,dil]=['pre','raise','check','exit','dil'].map(id=>parseFloat($(id).value));
+  let err='';
+  if([pre,raise,check,exit,dil].some(v=>!(v>=0)))err='Fill every field with a number of zero or more.';
+  else if(pre+raise<=0)err='Pre-money plus round size must be above zero.';
+  else if(check>raise)err="Your check can't be larger than the round.";
+  else if(dil>100)err="Dilution can't be more than 100%.";
+  const post=pre+raise, own=check/post, later=own*(1-dil/100), back=later*exit;
+  const rows=[['Post-money',err?'—':m(post)],['Ownership at entry',err?'—':(own*100).toFixed(2)+'%'],['Ownership at exit',err?'—':(later*100).toFixed(2)+'%'],['Your proceeds',err?'—':m(back)],['Multiple on check',err||check===0?'—':x(back/check)]];
+  $('out').innerHTML=rows.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('');
+  $('calcnote').textContent=err||'Simple model. It ignores liquidation preferences and follow-on checks.';
+}
+['pre','raise','check','exit','dil'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
 
-    // ---------- ROUTER & ⌘K ----------
-    function openCmd() { const el = document.getElementById('cmd-palette'); el.classList.remove('hidden'); el.classList.add('flex'); const i = document.getElementById('cmd-input'); i.value = ''; filterCmd(); setTimeout(() => i.focus(), 30); }
-    function closeCmd() { const el = document.getElementById('cmd-palette'); el.classList.add('hidden'); el.classList.remove('flex'); }
-    function filterCmd() { const q = document.getElementById('cmd-input').value.toLowerCase(); document.querySelectorAll('.cmd-item').forEach(x => x.style.display = x.innerText.toLowerCase().includes(q) ? 'flex' : 'none'); }
+/* deals: company, sector, stage, raise, pre, status */
+const deals=[
+  ['Nightjar Security','Security','Series A',12,48,'Term sheet'],
+  ['Morrowgate','Dev tools','Seed',5,22,'Term sheet'],
+  ['Calder Stack','Data infra','Seed',4,16,'Diligence'],
+  ['Kilnworth Energy','Climate','Series A',15,55,'Diligence'],
+  ['Tidewren','Logistics','Seed',3,12,'Diligence'],
+  ['Wickerby AI','Dev tools','Seed',6,30,'Diligence'],
+  ['Fernway Health','Health','Seed',3.5,14,'Screening'],
+  ['Sablefield','Fintech','Pre-seed',1.2,6,'Screening'],
+  ['Lumen Orchard','Data infra','Pre-seed',1.5,7.5,'Screening'],
+  ['Ashgrove Pay','Fintech','Series A',9,36,'Screening'],
+  ['Plinth Robotics','Robotics','Series A',10,40,'Passed'],
+  ['Glasswort Bio','Health','Series B',28,140,'Passed']
+];
+const cols=[['Company',d=>d[0]],['Sector',d=>d[1]],['Stage',d=>['Pre-seed','Seed','Series A','Series B'].indexOf(d[2])],['Raise $M',d=>d[3],1],['Pre $M',d=>d[4],1],['Dilution',d=>d[3]/(d[3]+d[4]),1],['Status',d=>['Term sheet','Diligence','Screening','Passed'].indexOf(d[5])]];
+let stage='All',sort=6,dir=1;
+$('stages').innerHTML=['All','Pre-seed','Seed','Series A','Series B'].map((s,i)=>'<button type="button" aria-pressed="'+!i+'">'+s+'</button>').join('');
+$('dealhead').innerHTML=cols.map((c,i)=>'<th'+(c[2]?' class="num"':'')+'><button type="button" data-i="'+i+'">'+c[0]+'</button></th>').join('');
+const cls={'Term sheet':'term','Diligence':'','Screening':'screen','Passed':'pass'};
+function renderDeals(){
+  const q=$('search').value.trim().toLowerCase();
+  const list=deals.filter(d=>(stage==='All'||d[2]===stage)&&(d[0]+' '+d[1]+' '+d[5]).toLowerCase().includes(q))
+    .sort((a,b)=>{const u=cols[sort][1](a),v=cols[sort][1](b);return (u>v?1:u<v?-1:0)*dir});
+  $('dealrows').innerHTML=list.length?list.map(d=>'<tr><td>'+d[0]+'</td><td>'+d[1]+'</td><td>'+d[2]+'</td><td class="num">'+d[3].toFixed(1)+'</td><td class="num">'+d[4].toFixed(1)+'</td><td class="num">'+(d[3]/(d[3]+d[4])*100).toFixed(1)+'%</td><td><span class="tag '+cls[d[5]]+'">'+d[5]+'</span></td></tr>').join(''):'<tr><td colspan="7">No deals match. Clear the search or pick All.</td></tr>';
+  $('count').textContent=list.length+' of '+deals.length+' deals';
+  [...$('dealhead').children].forEach((th,i)=>th.setAttribute('aria-sort',i===sort?(dir>0?'ascending':'descending'):'none'));
+  return list.length;
+}
+function pickStage(name){stage=name;[...$('stages').children].forEach(c=>c.setAttribute('aria-pressed',c.textContent===name))}
+$('stages').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pickStage(b.textContent);renderDeals()}});
+$('dealhead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;dir=i===sort?-dir:1;sort=i;renderDeals()});
+$('search').addEventListener('input',renderDeals);
+renderDeals();
 
-    function initFundPersonalization() {
-      const fund = new URLSearchParams(window.location.search).get('fund');
-      if (!fund) return;
-      const b = document.getElementById('fund-banner');
-      document.getElementById('fund-name-target').textContent = fund;
-      b.classList.remove('hidden'); b.classList.add('flex');
-    }
+/* theme */
+const root=document.documentElement;
+try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
+function invert(){
+  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme=dark?'light':'dark';
+  try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}
+}
+$('invert').addEventListener('click',invert);
 
-    function navigateTo(route, pushHash = true) {
-      const [raw, sub] = route.split('/');
-      const pageId = validPages.includes(raw) ? raw : 'home';
-      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
-      document.getElementById('page-' + pageId).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('crt-btn-active', btn.dataset.nav === pageId));
-      if (pageId === 'memos' && sub && PORTFOLIO_DATA.memos[sub]) renderMemo(sub);
-      if (pushHash) window.location.hash = route;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function initRoute() { navigateTo(window.location.hash.replace('#', '') || 'home', false); }
-    window.addEventListener('hashchange', initRoute);
+/* commands */
+const go=id=>$(id).scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+document.querySelector('.keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.go)});
+const places={HOME:'home',DESK:'desk',FUND:'fund',CALC:'calc',DEALS:'deals',PORT:'port',NOTES:'notes'};
+$('cmd').addEventListener('submit',e=>{
+  e.preventDefault();
+  const q=$('cmdline').value.trim(),k=q.toUpperCase();
+  let msg='Commands: HOME, FUND, CALC, DEALS, PORT, NOTES, INVERT. Anything else searches the deals.';
+  if(places[k]){go(places[k]);msg='Opened '+k+'.'}
+  else if(k==='INVERT'){invert();msg='Colors inverted.'}
+  else if(q&&k!=='HELP'){$('search').value=q;pickStage('All');const n=renderDeals();msg=n+(n===1?' deal matches ':' deals match ')+'"'+q+'".';go('deals')}
+  $('status').textContent=msg;$('cmdline').value='';
+});
 
-    // ---------- LIVE PUBLIC HEALTHCARE APIs (ClinicalTrials.gov v2 + Europe PMC) ----------
-    function setApiQuery(q) { document.getElementById('api-query').value = q; runLiveAPIs(); }
+$('copy').addEventListener('click',()=>{
+  const b=$('copy'),el=$('email');
+  const select=()=>{const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected'};
+  try{navigator.clipboard.writeText(el.textContent).then(()=>b.textContent='Copied',select)}catch(e){select()}
+});
+})();
+</script>
 
-    async function runLiveAPIs() {
-      const q = document.getElementById('api-query').value.trim() || 'artificial intelligence';
-      const btn = document.getElementById('api-run-btn');
-      btn.textContent = '[SCANNING...]'; btn.disabled = true;
-      document.getElementById('ct-count').textContent = 'FETCHING...';
-      document.getElementById('epmc-count').textContent = 'FETCHING...';
-
-      // 1. ClinicalTrials.gov API v2
-      const ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(q)}&query.locn=France&filter.overallStatus=RECRUITING&pageSize=4&format=json`;
-      fetch(ctUrl).then(r => r.json()).then(data => {
-        const studies = data.studies || [];
-        document.getElementById('ct-count').textContent = `${studies.length} SHOWN`;
-        document.getElementById('ct-results').innerHTML = studies.length ? studies.map(s => {
-          const p = s.protocolSection || {};
-          const id = p.identificationModule?.nctId || 'NCT';
-          const title = p.identificationModule?.briefTitle || 'Clinical Study';
-          const sponsor = p.sponsorCollaboratorsModule?.leadSponsor?.name || 'Sponsor N/A';
-          return `<a href="https://clinicaltrials.gov/study/${id}" target="_blank" class="block p-2.5 crt-box hover:opacity-80 transition">
-            <div class="font-mono text-[10px] crt-bright">${id} · ${sponsor} ↗</div>
-            <div class="text-[11px] crt-dim mt-0.5 line-clamp-2">${title}</div>
-          </a>`;
-        }).join('') : `<div class="crt-dim text-[11px]">No recruiting French trials found for "${q}". Try "oncology" or "cardiac".</div>`;
-      }).catch(() => {
-        document.getElementById('ct-count').textContent = 'ERR';
-        document.getElementById('ct-results').innerHTML = `<div class="crt-dim text-[11px]">Network blocked or rate-limited.</div>`;
-      });
-
-      // 2. Europe PMC REST API
-      const epUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(q)}&format=json&pageSize=4&sort_date=y`;
-      fetch(epUrl).then(r => r.json()).then(data => {
-        const hits = data.resultList?.result || [];
-        document.getElementById('epmc-count').textContent = `${(data.hitCount || 0).toLocaleString()} HITS`;
-        document.getElementById('epmc-results').innerHTML = hits.length ? hits.map(h => {
-          const link = h.pmid ? `https://europepmc.org/article/MED/${h.pmid}` : `https://europepmc.org`;
-          return `<a href="${link}" target="_blank" class="block p-2.5 crt-box hover:opacity-80 transition">
-            <div class="font-mono text-[10px] crt-bright">${h.pubYear || '2026'} · ${h.journalTitle || 'Preprint'} ↗</div>
-            <div class="text-[11px] crt-dim mt-0.5 line-clamp-2">${h.title}</div>
-          </a>`;
-        }).join('') : `<div class="crt-dim text-[11px]">No papers returned.</div>`;
-      }).catch(() => {
-        document.getElementById('epmc-count').textContent = 'ERR';
-      }).finally(() => {
-        btn.textContent = '[EXECUTE LIVE QUERY ↵]'; btn.disabled = false;
-      });
-    }
-
-    // ---------- COPY / PRINT / RENDERERS ----------
-    function showToast(msg) { const t = document.getElementById('toast'); document.getElementById('toast-msg').textContent = msg; t.classList.remove('hidden'); t.classList.add('flex'); setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2400); }
-    function copyEmail() { navigator.clipboard.writeText(PORTFOLIO_DATA.email); showToast('EMAIL COPIED'); }
-    function copyDirectLink(path) { navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}#${path}`); showToast('DIRECT LINK COPIED'); }
-    function printElement(id) { document.getElementById('print-container').innerHTML = document.getElementById(id).innerHTML; window.print(); }
-
-    function renderMemoTabs() {
-      document.getElementById('memo-tabs').innerHTML = Object.values(PORTFOLIO_DATA.memos).map(m =>
-        `<button onclick="navigateTo('memos/${m.id}')" class="px-3.5 py-2 border crt-line text-xs font-bold transition ${m.id === activeMemoId ? 'crt-btn-active' : 'crt-sub'}">${m.tabLabel}</button>`
-      ).join('');
-    }
-    function renderMemo(id) {
-      activeMemoId = id; renderMemoTabs();
-      const m = PORTFOLIO_DATA.memos[id];
-      document.getElementById('memo-container').innerHTML = `
-        <header class="border-b pb-5 crt-line space-y-3">
-          <div class="flex flex-wrap justify-between gap-2 font-mono text-[11px] crt-dim"><span>${m.tag}</span><span class="crt-bright font-bold">${m.verdict}</span></div>
-          <h2 class="text-2xl sm:text-3xl font-bold crt-bright">${m.title}</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-xs pt-1">
-            ${m.meta.map(i => `<div class="p-2.5 crt-sub"><span class="text-[10px] crt-muted block">${i.label}</span>${i.val}</div>`).join('')}
-          </div>
-        </header>
-        ${m.sections.map(s => `<section class="space-y-2 text-xs sm:text-sm crt-dim leading-relaxed"><h3 class="font-mono text-xs font-bold crt-bright">${s.heading}</h3>${s.body}</section>`).join('')}
-        <section class="space-y-2 text-xs">
-          <h3 class="font-mono font-bold crt-bright">05. Bottom-Up Market Size</h3>
-          <div class="grid sm:grid-cols-3 gap-3">${m.market.map(k => `<div class="p-3 crt-sub"><div class="text-[10px] crt-muted">${k.label}</div><div class="text-base font-bold crt-bright mt-0.5">${k.val}</div><p class="crt-dim mt-1">${k.desc}</p></div>`).join('')}</div>
-        </section>
-        <section class="space-y-2 text-xs">
-          <h3 class="font-mono font-bold crt-bright">06. Competitive Matrix</h3>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="border-b crt-line font-mono crt-muted"><th class="py-2 pr-3">Player</th><th class="py-2 pr-3">Geo</th><th class="py-2 pr-3">Model</th><th class="py-2">Edge</th></tr></thead><tbody class="divide-y crt-line">${m.comps.map(c => `<tr><td class="py-2 pr-3 font-bold ${c.highlight ? 'crt-bright' : 'crt-dim'}">${c.name}</td><td class="py-2 pr-3 crt-dim">${c.geo}</td><td class="py-2 pr-3 crt-dim">${c.model}</td><td class="py-2 crt-dim">${c.diff}</td></tr>`).join('')}</tbody></table></div>
-        </section>
-        <section class="p-4 crt-sub space-y-2 text-xs">
-          <div class="font-mono font-bold crt-bright">07. KEY RISKS &amp; DILIGENCE QUESTIONS</div>
-          <ul class="list-disc pl-5 space-y-1 crt-dim">${m.verdictItems.map(x => `<li>${x}</li>`).join('')}</ul>
-        </section>`;
-    }
-
-    function renderSourcing() {
-      document.getElementById('sourcing-list').innerHTML = PORTFOLIO_DATA.sourcing.map(s => `
-        <div class="crt-box p-5 grid lg:grid-cols-12 gap-5 text-xs">
-          <div class="lg:col-span-1 font-bold text-2xl crt-bright">${s.num}</div>
-          <div class="lg:col-span-7 space-y-2 font-sans-clean">
-            <div class="font-mono text-[10px] crt-dim">${s.badge} · ${s.loc}</div>
-            <h2 class="text-xl font-bold crt-bright">${s.name}</h2>
-            <p class="crt-dim leading-relaxed">${s.what}</p>
-          </div>
-          <div class="lg:col-span-4 crt-sub p-4 space-y-2">
-            <div class="text-[10px] crt-muted">TARGET FUND MATCH</div>
-            <div class="text-sm font-bold crt-bright">${s.fund}</div>
-            <p class="text-[11px] crt-dim font-sans-clean">${s.rationale}</p>
-            <div class="text-[10px] crt-muted border-t pt-2 crt-line">Q1: ${s.q1}</div>
-          </div>
-        </div>`).join('');
-    }
-
-    function renderDispatchesList() {
-      document.getElementById('blog-list-view').innerHTML = Object.entries(PORTFOLIO_DATA.dispatches).map(([id, d]) => `
-        <article onclick="openBlogPost(${id})" class="cursor-pointer crt-box p-4 space-y-2 hover:opacity-80 transition">
-          <div class="text-[10px] crt-muted">${d.tag}</div>
-          <h3 class="text-sm font-bold font-sans-clean crt-bright">${d.title}</h3>
-          <p class="text-[11px] crt-dim font-sans-clean">${d.summary}</p>
-          <div class="text-[11px] font-bold pt-1">[READ ESSAY →]</div>
-        </article>`).join('');
-    }
-    function openBlogPost(id) {
-      const p = PORTFOLIO_DATA.dispatches[id]; if (!p) return;
-      document.getElementById('blog-list-view').classList.add('hidden');
-      document.getElementById('blog-reader-view').classList.remove('hidden');
-      document.getElementById('blog-reader-content').innerHTML = `<div class="font-mono text-[11px] crt-muted">${p.tag}</div><h2 class="text-xl font-bold crt-bright">${p.title}</h2>${p.html}`;
-    }
-    function closeBlogPost() { document.getElementById('blog-reader-view').classList.add('hidden'); document.getElementById('blog-list-view').classList.remove('hidden'); }
-
-    function renderMarketMap() {
-      document.getElementById('market-map-grid').innerHTML = PORTFOLIO_DATA.marketMap.map(i => `
-        <div class="map-card p-3.5 crt-box text-xs" data-cat="${i.cat}">
-          <div class="flex justify-between text-[10px] crt-muted"><span>${i.tag}</span><span class="crt-bright">${i.stage}</span></div>
-          <div class="font-bold font-sans-clean text-sm crt-bright mt-1">${i.name}</div>
-          <p class="text-[11px] crt-dim font-sans-clean mt-1">${i.desc}</p>
-        </div>`).join('');
-    }
-    function setMapCat(cat, btn) {
-      activeCat = cat;
-      document.querySelectorAll('.filter-btn').forEach(b => { b.className = 'filter-btn px-3 py-1 border crt-line crt-sub'; });
-      btn.className = 'filter-btn px-3 py-1 border crt-line crt-btn-active font-bold';
-      filterMap();
-    }
-    function filterMap() {
-      const q = document.getElementById('map-search').value.toLowerCase();
-      document.querySelectorAll('.map-card').forEach(c => { c.style.display = ((activeCat === 'all' || c.dataset.cat === activeCat) && c.innerText.toLowerCase().includes(q)) ? 'block' : 'none'; });
-    }
-
-    // ---------- SCORECARD & UNIT ECON ----------
-    const presets = {
-      annette: { w1: 17, w2: 18, w3: 17, w4: 13, w5: 14, name: "Annette (GLP-1)" },
-      encarta: { w1: 16, w2: 18, w3: 19, w4: 19, w5: 14, name: "En Carta Diagnostics" },
-      oteo:    { w1: 18, w2: 19, w3: 22, w4: 12, w5: 12, name: "OTEO Care (HTNM)" },
-      trap:    { w1: 7,  w2: 9,  w3: 8,  w4: 15, w5: 6,  name: "Hospital Pilot Trap" }
-    };
-    function loadPreset(k) { const p = presets[k]; ['w1','w2','w3','w4','w5'].forEach(f => document.getElementById('s-' + f).value = p[f]); document.getElementById('preset-title').textContent = p.name; updateScorecard(true); }
-    function updateScorecard(fromPreset = false) {
-      if (!fromPreset) document.getElementById('preset-title').textContent = "Custom Evaluation";
-      const w1 = +document.getElementById('s-w1').value, w2 = +document.getElementById('s-w2').value, w3 = +document.getElementById('s-w3').value, w4 = +document.getElementById('s-w4').value, w5 = +document.getElementById('s-w5').value;
-      document.getElementById('val-w1').textContent = `${w1}/20`; document.getElementById('val-w2').textContent = `${w2}/20`; document.getElementById('val-w3').textContent = `${w3}/25`; document.getElementById('val-w4').textContent = `${w4}/20`; document.getElementById('val-w5').textContent = `${w5}/15`;
-      const total = w1 + w2 + w3 + w4 + w5;
-      document.getElementById('total-score').textContent = total;
-      const badge = document.getElementById('verdict-badge'), sum = document.getElementById('verdict-summary');
-      if (total >= 78) { badge.textContent = "PASS: CONVICTION"; sum.textContent = "High alignment across workflow, regulatory path, and payer economics."; }
-      else if (total >= 58) { badge.textContent = "HOLD: DILIGENCE"; sum.textContent = "Promising asset with 1–2 structural bottlenecks (procurement or payer clarity)."; }
-      else { badge.textContent = "ALERT: PILOT TRAP"; sum.textContent = "High risk of unpaid pilot purgatory or severe clinician friction."; }
-      const ratios = [
-        { s: w1/20, m: "FLAG: Audit clicks added to MD/nurse routine & EHR integration." },
-        { s: w2/20, m: "FLAG: Audit MDR Class IIa/IIb queue or FDA 510(k) timeline." },
-        { s: w3/25, m: "FLAG: Test payer willingness outside temporary innovation grants." },
-        { s: w4/20, m: "FLAG: Audit IP defensibility vs. incumbent EHR/MedTech." },
-        { s: w5/15, m: "FLAG: Audit CAC payback across fragmented EU hospital buyers." }
-      ].sort((a,b) => a.s - b.s);
-      document.getElementById('verdict-flag').textContent = ratios[0].m;
-    }
-
-    function updateUnitEcon() {
-      const acv = +document.getElementById('ue-acv').value, gm = +document.getElementById('ue-gm').value / 100, churn = +document.getElementById('ue-churn').value / 100, cac = +document.getElementById('ue-cac').value, clients = +document.getElementById('ue-clients').value;
-      const monthlyRev = acv / 12, ltv = (monthlyRev * gm) / Math.max(churn, 0.005);
-      document.getElementById('out-ltv').textContent = `€${Math.round(ltv).toLocaleString()}`;
-      document.getElementById('out-ratio').textContent = `${(ltv / Math.max(cac, 1)).toFixed(1)}x`;
-      document.getElementById('out-payback').textContent = `${(cac / Math.max(monthlyRev * gm, 1)).toFixed(1)} mo`;
-      document.getElementById('out-som').textContent = `€${((acv * clients) / 1e6).toFixed(1)}M`;
-    }
-
-    // ---------- COFFEE FORM (/API/COFFEE) ----------
-    function selectCoffeeOption(type, val, btn) {
-      coffeeState[type] = val;
-      document.querySelectorAll(type === 'format' ? '.coffee-format' : '.coffee-topic').forEach(b => { b.classList.remove('crt-btn-active'); b.classList.add('crt-sub'); });
-      btn.classList.remove('crt-sub'); btn.classList.add('crt-btn-active');
-    }
-    function buildCoffeeMessage() {
-      const name = document.getElementById('c-name').value || '[Your Name / Fund]', time = document.getElementById('c-time').value, note = document.getElementById('c-note').value;
-      return `Hi Ruben,\n\nI saw your Bio-Workstation VC portfolio and would love to connect for a ${coffeeState.format}.\n\n• Topic: ${coffeeState.topic}\n• Preferred Window: ${time}\n${note ? '• Note: ' + note + '\n' : ''}\nBest,\n${name}`;
-    }
-    async function submitCoffeeForm(e) {
-      e.preventDefault();
-      const email = document.getElementById('c-email').value, name = document.getElementById('c-name').value || 'Visitor', msg = buildCoffeeMessage(), btn = document.getElementById('coffee-submit-btn');
-      btn.textContent = '[TRANSMITTING...]'; btn.disabled = true;
-      try {
-        const res = await fetch('/api/coffee', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, topic: coffeeState.topic, message: msg }) });
-        if (res.ok) { document.getElementById('coffee-success').classList.remove('hidden'); showToast('TRANSMISSION COMPLETE'); return; }
-        const data = await res.json().catch(() => ({}));
-        if (data.fallback) { window.location.href = `mailto:${PORTFOLIO_DATA.email}?subject=${encodeURIComponent(`Coffee / Intro — ${coffeeState.topic}`)}&body=${encodeURIComponent(msg)}`; showToast('OPENING EMAIL CLIENT'); return; }
-        throw new Error();
-      } catch {
-        navigator.clipboard.writeText(msg); showToast('INVITE COPIED FOR LINKEDIN');
-      } finally { btn.textContent = '[TRANSMIT REQUEST ↵]'; btn.disabled = false; }
-    }
-    function copyCoffeeDM() { navigator.clipboard.writeText(buildCoffeeMessage()); showToast('LINKEDIN DM COPIED'); }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      applyColor(localStorage.getItem('rl-crt-color') || 'amber');
-      initFundPersonalization();
-      document.getElementById('cv-email').textContent = PORTFOLIO_DATA.email;
-      renderMemo('annette'); renderSourcing(); renderDispatchesList(); renderMarketMap();
-      updateScorecard(true); updateUnitEcon(); initRoute();
-    });
-  </script>
-</body>
-</html>
+</body></html>
