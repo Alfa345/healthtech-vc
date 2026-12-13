@@ -575,6 +575,61 @@
     ↑ Top
   </button>
 
+  <!-- Private Note Modal Editor -->
+  <div id="note-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-[#111111] max-w-lg w-full p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between pb-3 border-b hairline mb-4">
+        <div class="flex items-center gap-2">
+          <span class="font-mono-label text-xs uppercase tracking-wider text-[#111111] font-semibold" id="modal-title-heading">New Private Note</span>
+          <span class="private-badge">Private</span>
+        </div>
+        <button type="button" onclick="closeNoteEditor()" class="font-mono-label text-sm text-[#666666] hover:text-[#111111]" aria-label="Close">✕</button>
+      </div>
+
+      <form id="note-form" onsubmit="saveNoteFromEditor(event)" class="space-y-3.5">
+        <input type="hidden" id="edit-note-id" value="" />
+
+        <div>
+          <label for="edit-note-title" class="block font-mono-label text-[11px] uppercase text-[#666666] mb-1">Title</label>
+          <input id="edit-note-title" type="text" required placeholder="Note title..." class="field-input" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="edit-note-cat" class="block font-mono-label text-[11px] uppercase text-[#666666] mb-1">Category</label>
+            <select id="edit-note-cat" class="field-input">
+              <option value="Learning">Learning</option>
+              <option value="Languages">Languages</option>
+              <option value="Conversations">Conversations</option>
+              <option value="Ecosystem">Ecosystem</option>
+              <option value="Entrepreneurship">Entrepreneurship</option>
+              <option value="Reflection">Reflection</option>
+              <option value="AI & Education">AI &amp; Education</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+          <div>
+            <label for="edit-note-summary" class="block font-mono-label text-[11px] uppercase text-[#666666] mb-1">Summary (1-sentence)</label>
+            <input id="edit-note-summary" type="text" placeholder="Key takeaway or brief note..." class="field-input" />
+          </div>
+        </div>
+
+        <div>
+          <label for="edit-note-body" class="block font-mono-label text-[11px] uppercase text-[#666666] mb-1">Content</label>
+          <textarea id="edit-note-body" rows="7" required placeholder="Write your private note, reflections, ideas, or discoveries here..." class="field-input font-mono text-xs"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t hairline">
+          <p class="font-mono-label text-[10px] text-[#666666]">Saved to this device only (localStorage).</p>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeNoteEditor()" class="btn-outline px-3 py-1.5 text-xs font-mono-label">Cancel</button>
+            <button type="submit" class="btn-solid px-4 py-1.5 text-xs font-mono-label">Save Note</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Dedicated Print Container -->
   <div id="print-container"></div>
 
